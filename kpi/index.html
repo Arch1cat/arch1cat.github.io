@@ -573,7 +573,7 @@
       const card = h('article', { 
         class: 'candle-card', 
         role: 'listitem',
-        style: `--bg: ${theme.bg}; --border: ${theme.border}; --text: ${theme.text}; --accent: ${theme.accent}; --track: ${theme.track || theme.border}; --fill-pct: ${pct}%; --status-color: ${statusColor}; --status-shadow: ${statusShadow};`
+        style: `--bg: ${theme.bg}; --border: ${theme.border}; --text: ${theme.text}; --accent: ${theme.accent}; --track: ${theme.track || theme.border}; --fill-pct: ${fillPct}; --status-color: ${statusColor}; --status-shadow: ${statusShadow};`
       });
 
       const targetText = metric.target + (metric.unit ? ' ' + metric.unit : '');
@@ -584,7 +584,7 @@
         <div class="candle-track-wrap">
           <div class="candle-track" aria-hidden="true"></div>
           <div class="candle-fill-track" style="height: ${pct}%;" aria-hidden="true"></div>
-          <div class="candle-progress-bar" style="bottom: calc(60px + ${pct}%); background: ${metric.isPending ? '#94a3b8' : theme.accent};" aria-label="Прогрес: ${metric.current} з ${metric.target}">
+          <div class="candle-progress-bar" style="bottom: ${barBottom}; background: ${metric.isPending ? '#94a3b8' : theme.accent};" aria-label="Прогрес: ${metric.current} з ${metric.target}">
             ${formatNum(metric.current)}/${formatNum(metric.target)}
           </div>
         </div>
@@ -677,7 +677,7 @@
       });
       
       // Bar cards
-      document.querySelectorAll('.kpi-card[style*="--bar-color"]').forEach((card, i) => {
+      document.query.querySelectorAll('.kpi-card[style*="--bar-color"]').forEach((card, i) => {
         let found = false;
         ['clients', 'deals'].forEach(secId => {
           const sec = state.data.sections.find(s => s.id === secId);
