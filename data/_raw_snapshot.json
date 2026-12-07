@@ -1,13 +1,6 @@
 {
- "snapshot": "2026-11-25",
+ "snapshot": "2026-12-07",
  "openrouter": [
-  {
-   "id": "baidu/ernie-5.5-flash-preview:free",
-   "ctx": 1024000,
-   "out": 921600,
-   "tools": true,
-   "name": "Baidu: ERNIE-5.5-Flash-Preview (free)"
-  },
   {
    "id": "google/gemma-4-26b-a4b-it:free",
    "ctx": 262144,
@@ -35,13 +28,6 @@
    "out": 65536,
    "tools": false,
    "name": "Google: Lyria 3 Pro Preview"
-  },
-  {
-   "id": "inclusionai/ling-3.2-flash:free",
-   "ctx": 1048576,
-   "out": 262144,
-   "tools": true,
-   "name": "inclusionAI: Ling 3.2 Flash (free)"
   },
   {
    "id": "liquid/lfm-3-1.7b:free",
@@ -88,104 +74,51 @@
   {
    "id": "particle-ai/particle-1:free",
    "ctx": 1048576,
-   "out": 131072,
+   "out": 943718,
    "tools": true,
    "name": "Particle AI: Particle-1 (free)"
   },
   {
-   "id": "recursive/flint-v1.0:free",
+   "id": "recursive/flint-v1.1:free",
    "ctx": 262144,
    "out": 235929,
    "tools": true,
-   "name": "Recursive: Flint (free)"
+   "name": "Recursive: Flint 1.1 (free)"
+  },
+  {
+   "id": "scaledown/toolcall:free",
+   "ctx": 1000000,
+   "out": 900000,
+   "tools": true,
+   "name": "ScaleDown: Toolcall (free)"
+  },
+  {
+   "id": "stealth/tinsel-alpha",
+   "ctx": 1048576,
+   "out": 943718,
+   "tools": true,
+   "name": "Tinsel Alpha"
+  },
+  {
+   "id": "~recursive/flint-latest:free",
+   "ctx": 262144,
+   "out": 235929,
+   "tools": true,
+   "name": "Recursive: Flint Latest (free)"
   }
  ],
  "nous": [
   {
-   "id": "stepfun/step-3.7-flash:free",
-   "ctx": 256000,
-   "out": 230400,
-   "tools": true,
-   "name": "StepFun: Step 3.7 Flash (free)"
-  },
-  {
-   "id": "tencent/hy4-flash:free",
-   "ctx": 1048576,
-   "out": 65536,
-   "tools": true,
-   "name": "Tencent: Hy4 flash (free)"
-  },
-  {
-   "id": "upstage/solar-mini4:free",
+   "id": "upstage/solar-mini-4-5:free",
    "ctx": 524288,
    "out": 131072,
    "tools": true,
-   "name": "Upstage: Solar Mini 4 (free)"
+   "name": "Upstage: Solar Mini 4.5 (free)"
   }
  ],
  "omniroute": {
-  "total": 1289,
-  "prefixes": {
-   "auto": 45,
-   "agy": 46,
-   "no-think": 63,
-   "antigravity": 36,
-   "dva": 110,
-   "oc": 10,
-   "ddgw": 6,
-   "cfp": 20,
-   "veoaifree-web": 2,
-   "veo-free": 2,
-   "aug": 28,
-   "zc": 14,
-   "cxa": 45,
-   "unc": 1,
-   "aihorde": 124,
-   "openrouter": 737
-  },
-  "noauth_free": [
-   {
-    "id": "ddgw/gpt-5.4-mini",
-    "name": "GPT-5.4 mini",
-    "ctx": null,
-    "out": null,
-    "family": "GPT-5.4"
-   },
-   {
-    "id": "ddgw/gpt-5.6-luna",
-    "name": "GPT-5.6 Luna",
-    "ctx": null,
-    "out": null,
-    "family": "GPT-5.6"
-   },
-   {
-    "id": "ddgw/claude-haiku-4-5",
-    "name": "Claude Haiku 4.5",
-    "ctx": 200000,
-    "out": null,
-    "family": "Claude Haiku 4.5"
-   },
-   {
-    "id": "ddgw/mistral-small-2603",
-    "name": "Mistral Small 2603",
-    "ctx": null,
-    "out": null,
-    "family": "Mistral Small"
-   },
-   {
-    "id": "ddgw/tinfoil/gpt-oss-120b",
-    "name": "GPT-OSS 120B (Tinfoil)",
-    "ctx": 131072,
-    "out": null,
-    "family": "GPT-OSS"
-   },
-   {
-    "id": "ddgw/tinfoil/gemma4-31b",
-    "name": "Gemma 4 31B (Tinfoil)",
-    "ctx": 262144,
-    "out": null,
-    "family": "Gemma 4"
-   }
-  ]
+  "total": 0,
+  "prefixes": {},
+  "noauth_free": []
  }
 }
