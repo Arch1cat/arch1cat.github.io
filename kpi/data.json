@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "title": "Yotei CRM — KPI Dashboard",
+    "subtitle": "Місячний план / факт для ріелторів",
+    "updated": "2026-12-07T12:00:00Z",
+    "version": "1.0.0"
+  },
+  "sections": [
+    {
+      "id": "objects",
+      "icon": "🏠",
+      "title": "Робота з об'єктом",
+      "theme": "blue",
+      "type": "ring",
+      "metrics": [
+        { "id": "calls", "label": "Вхідні дзвінки", "target": 100, "current": 87, "unit": "шт", "icon": "📞" },
+        { "id": "crm_objects", "label": "Об'єкти в CRM", "target": 25, "current": 18, "unit": "шт", "icon": "🏠" },
+        { "id": "meetings_owners", "label": "Зустрічі з власниками", "target": 10, "current": 7, "unit": "шт", "icon": "🤝" },
+        { "id": "contracts", "label": "Договори продажу", "target": 2, "current": 1, "unit": "шт", "icon": "📄" }
+      ]
+    },
+    {
+      "id": "clients",
+      "icon": "👥",
+      "title": "Робота з клієнтами",
+      "theme": "green",
+      "type": "bar",
+      "metrics": [
+        { "id": "leads", "label": "Заявки в CRM", "target": 30, "current": 22, "unit": "шт", "icon": "📝" },
+        { "id": "matching", "label": "Підбір об'єктів", "target": 15, "current": 11, "unit": "шт", "icon": "🎯" },
+        { "id": "viewings", "label": "Перегляди з клієнтами", "target": 8, "current": 5, "unit": "шт", "icon": "👁" }
+      ]
+    },
+    {
+      "id": "marketing",
+      "icon": "📱",
+      "title": "Маркетинг — Соцмережі",
+      "theme": "purple",
+      "type": "candle",
+      "metrics": [
+        { "id": "olx", "label": "OLX", "target": 20, "current": 14, "unit": "оголошень", "subLabel": "" },
+        { "id": "domria", "label": "Dom Ria", "target": 20, "current": 18, "unit": "оголошень", "subLabel": "" },
+        { "id": "realtor_ua", "label": "Realtor UA", "target": 20, "current": 12, "unit": "оголошень", "subLabel": "" },
+        { "id": "instagram", "label": "Instagram", "target": 60, "current": 38, "unit": "сторіс", "subLabel": "20 posts · 5 reels · 60 stories" },
+        { "id": "tiktok", "label": "TikTok", "target": 60, "current": 25, "unit": "відео", "subLabel": "20 posts · 5 videos · 60 stories" },
+        { "id": "facebook", "label": "Facebook", "target": 60, "current": 30, "unit": "постів", "subLabel": "20 posts · 5 videos · 60 stories" },
+        { "id": "youtube", "label": "YouTube", "target": 5, "current": 3, "unit": "відео", "subLabel": "" },
+        { "id": "twitter", "label": "X/Twitter", "target": 60, "current": 0, "unit": "коментарів", "subLabel": "20 posts · 5 videos · 60 comments", "isPending": true }
+      ]
+    },
+    {
+      "id": "deals",
+      "icon": "🤝",
+      "title": "Угоди",
+      "theme": "orange",
+      "type": "bar",
+      "metrics": [
+        { "id": "rent", "label": "Оренда", "target": 5, "current": 3, "unit": "угод", "icon": "🏠" },
+        { "id": "deposit", "label": "Завдаток", "target": 2, "current": 1, "unit": "шт", "icon": "💰" },
+        { "id": "sale", "label": "Продаж", "target": 1, "current": 0, "unit": "угода", "icon": "📝" }
+      ]
+    }
+  ],
+  "themes": {
+    "blue": { "bg": "#eff6ff", "border": "#bfdbfe", "text": "#1e3a8a", "accent": "#3b82f6", "success": "#10b981", "progressBg": "#dbeafe" },
+    "green": { "bg": "#ecfdf5", "border": "#d1fae5", "text": "#064e3b", "accent": "#10b981", "success": "#10b981", "progressBg": "#d1fae5" },
+    "purple": { "bg": "#faf5ff", "border": "#e9d5ff", "text": "#5b21b6", "accent": "#8b5cf6", "success": "#10b981", "progressBg": "#e9d5ff", "track": "#e9d5ff" },
+    "orange": { "bg": "#fffbeb", "border": "#fed7aa", "text": "#92400e", "accent": "#f59e0b", "success": "#f59e0b", "progressBg": "#fed7aa" }
+  }
+}
