@@ -13,10 +13,10 @@
       "theme": "blue",
       "type": "ring",
       "metrics": [
-        { "id": "calls", "label": "Вхідні дзвінки", "target": 100, "current": 87, "unit": "шт", "icon": "📞" },
-        { "id": "crm_objects", "label": "Об'єкти в CRM", "target": 25, "current": 18, "unit": "шт", "icon": "🏠" },
-        { "id": "meetings_owners", "label": "Зустрічі з власниками", "target": 10, "current": 7, "unit": "шт", "icon": "🤝" },
-        { "id": "contracts", "label": "Договори продажу", "target": 2, "current": 1, "unit": "шт", "icon": "📄" }
+        { "id": "calls", "label": "Вхідні дзвінки", "target": 100, "current": 0, "unit": "шт", "icon": "📞" },
+        { "id": "crm_objects", "label": "Додавання об'єктів у CRM", "target": 25, "current": 0, "unit": "шт", "icon": "🏠" },
+        { "id": "meetings_owners", "label": "Зустрічі з власниками", "target": 10, "current": 0, "unit": "шт", "icon": "🤝" },
+        { "id": "contracts", "label": "Договори продажу", "target": 2, "current": 0, "unit": "шт", "icon": "📄" }
       ]
     },
     {
@@ -26,26 +26,26 @@
       "theme": "green",
       "type": "bar",
       "metrics": [
-        { "id": "leads", "label": "Заявки в CRM", "target": 30, "current": 22, "unit": "шт", "icon": "📝" },
-        { "id": "matching", "label": "Підбір об'єктів", "target": 15, "current": 11, "unit": "шт", "icon": "🎯" },
-        { "id": "viewings", "label": "Перегляди з клієнтами", "target": 8, "current": 5, "unit": "шт", "icon": "👁" }
+        { "id": "leads", "label": "Додавання заявок у CRM", "target": 30, "current": 0, "unit": "шт", "icon": "📝" },
+        { "id": "matching", "label": "Підбір під клієнта", "target": 15, "current": 0, "unit": "шт", "icon": "🎯" },
+        { "id": "viewings", "label": "Зустріч з клієнтом на перегляді", "target": 8, "current": 0, "unit": "шт", "icon": "👁" }
       ]
     },
     {
       "id": "marketing",
       "icon": "📱",
-      "title": "Маркетинг — Соцмережі",
+      "title": "Маркетинг",
       "theme": "purple",
       "type": "candle",
       "metrics": [
-        { "id": "olx", "label": "OLX", "target": 20, "current": 14, "unit": "оголошень", "subLabel": "" },
-        { "id": "domria", "label": "Dom Ria", "target": 20, "current": 18, "unit": "оголошень", "subLabel": "" },
-        { "id": "realtor_ua", "label": "Realtor UA", "target": 20, "current": 12, "unit": "оголошень", "subLabel": "" },
-        { "id": "instagram", "label": "Instagram", "target": 60, "current": 38, "unit": "сторіс", "subLabel": "20 posts · 5 reels · 60 stories" },
-        { "id": "tiktok", "label": "TikTok", "target": 60, "current": 25, "unit": "відео", "subLabel": "20 posts · 5 videos · 60 stories" },
-        { "id": "facebook", "label": "Facebook", "target": 60, "current": 30, "unit": "постів", "subLabel": "20 posts · 5 videos · 60 stories" },
-        { "id": "youtube", "label": "YouTube", "target": 5, "current": 3, "unit": "відео", "subLabel": "" },
-        { "id": "twitter", "label": "X/Twitter", "target": 60, "current": 0, "unit": "коментарів", "subLabel": "20 posts · 5 videos · 60 comments", "isPending": true }
+        { "id": "olx", "label": "ОЛХ", "target": 20, "current": 0, "unit": "оголошень", "subLabel": "", "color": "purple" },
+        { "id": "domria", "label": "Дом Ріа", "target": 20, "current": 0, "unit": "оголошень", "subLabel": "", "color": "purple" },
+        { "id": "realtor_ua", "label": "Рієлтор UA", "target": 20, "current": 0, "unit": "оголошень", "subLabel": "", "color": "purple" },
+        { "id": "instagram", "label": "Інстаграм", "target": 60, "current": 0, "unit": "сторіс", "subLabel": "20 постов · 5 відео · 60 сторис", "color": "purple" },
+        { "id": "tiktok", "label": "Тік Ток", "target": 60, "current": 0, "unit": "відео", "subLabel": "20 постов · 5 відео · 60 сторис", "color": "purple" },
+        { "id": "facebook", "label": "Фейсбук", "target": 60, "current": 0, "unit": "постів", "subLabel": "20 постов · 5 відео · 60 сторис", "color": "purple" },
+        { "id": "youtube", "label": "Ютуб", "target": 5, "current": 0, "unit": "відео", "subLabel": "", "color": "purple" },
+        { "id": "twitter", "label": "X", "target": 60, "current": 0, "unit": "коментарів", "subLabel": "20 постов · 5 відео · 60 коментарів", "color": "purple", "isPending": true }
       ]
     },
     {
@@ -55,9 +55,9 @@
       "theme": "orange",
       "type": "bar",
       "metrics": [
-        { "id": "rent", "label": "Оренда", "target": 5, "current": 3, "unit": "угод", "icon": "🏠" },
-        { "id": "deposit", "label": "Завдаток", "target": 2, "current": 1, "unit": "шт", "icon": "💰" },
-        { "id": "sale", "label": "Продаж", "target": 1, "current": 0, "unit": "угода", "icon": "📝" }
+        { "id": "rent", "label": "Оренда", "target": 5, "current": 0, "unit": "угод", "icon": "🏠" },
+        { "id": "deposit", "label": "Завдаток", "target": 2, "current": 0, "unit": "шт", "icon": "💰" },
+        { "id": "sale", "label": "Угода", "target": 1, "current": 0, "unit": "угода", "icon": "📝" }
       ]
     }
   ],

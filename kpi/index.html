@@ -89,6 +89,13 @@
     /* ============================================
        SECTIONS
        ============================================ */
+    .main { max-width: 1440px; margin: 0 auto; padding: 40px 24px; }
+    .page-header { margin-bottom: 40px; }
+    .page-title { font-size: clamp(28px, 4vw, 36px); font-weight: 800; color: #0f172a; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .page-sub { font-size: 16px; color: #64748b; margin: 0; }
+    .meta-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; font-size: 13px; color: #94a3b8; }
+    .meta-item { display: flex; align-items: center; gap: 6px; background: #f1f5f9; padding: 6px 12px; border-radius: 999px; }
+
     .sections { display: flex; flex-direction: column; gap: 48px; }
     .section { animation: fadeInUp 0.5s ease forwards; opacity: 0; }
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
@@ -142,20 +149,110 @@
     .progress-bar { height: 100%; background: var(--bar-color); border-radius: 6px; width: 0%; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
 
     /* ============================================
-       CANDLE CHART
+       CANDLE CHART - FIXED VERSION
        ============================================ */
-    .candle-card { width: 140px; height: 360px; flex-shrink: 0; border-radius: 16px; padding: 20px 16px; background: var(--bg); border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.06); display: flex; flex-direction: column; align-items: center; position: relative; transition: transform 0.2s, box-shadow 0.2s; }
+    .candle-card { 
+      width: 130px; 
+      height: 380px; 
+      flex-shrink: 0; 
+      border-radius: 16px; 
+      padding: 20px 16px; 
+      background: var(--bg); 
+      border: 1px solid var(--border); 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06); 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      position: relative; 
+      transition: transform 0.2s, box-shadow 0.2s; 
+    }
     .candle-card:hover { transform: translateY(-6px); box-shadow: 0 12px 24px rgba(0,0,0,0.12); }
     .candle-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--accent); }
 
     .candle-target { font-size: 13px; font-weight: 800; color: var(--accent); margin-bottom: 8px; text-align: center; }
-    .candle-track-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; padding-top: 20px; min-height: 260px; }
-    .candle-track { position: absolute; left: 50%; top: 24px; bottom: 60px; width: 6px; background: var(--track, var(--border)); border-radius: 3px; transform: translateX(-50%); }
-    .candle-fill-track { position: absolute; left: 50%; bottom: 60px; width: 6px; border-radius: 3px; background: linear-gradient(to top, var(--accent) var(--fill-pct, 0%), var(--track, var(--border)) var(--fill-pct, 0%)); transform: translateX(-50%); transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
-    .candle-progress-bar { position: absolute; left: 50%; bottom: calc(60px + var(--fill-pct, 0%)); transform: translateX(-50%); width: 80px; height: 10px; background: var(--accent); border-radius: 5px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 800; box-shadow: 0 2px 8px rgba(139,92,246,0.3); transition: bottom 0.8s cubic-bezier(0.4, 0, 0.2, 1); z-index: 2; }
-    .candle-sub { position: absolute; bottom: 84px; left: 50%; transform: translateX(-50%); width: 100%; text-align: center; font-size: 10px; color: var(--accent); line-height: 1.3; font-family: monospace; white-space: pre-line; }
-    .candle-label { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); font-size: 13px; font-weight: 800; color: var(--text); text-align: center; white-space: nowrap; }
-    .candle-status { position: absolute; bottom: 4px; right: 12px; width: 12px; height: 12px; border-radius: 50%; background: var(--status-color); box-shadow: var(--status-shadow, none); }
+    .candle-track-wrap { 
+      flex: 1; 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      justify-content: flex-end; 
+      position: relative; 
+      padding-top: 20px; 
+      min-height: 280px; 
+    }
+    .candle-track { 
+      position: absolute; 
+      left: 50%; 
+      top: 24px; 
+      bottom: 60px; 
+      width: 6px; 
+      background: var(--track, var(--border)); 
+      border-radius: 3px; 
+      transform: translateX(-50%); 
+    }
+    .candle-fill-track { 
+      position: absolute; 
+      left: 50%; 
+      bottom: 60px; 
+      width: 6px; 
+      border-radius: 3px; 
+      background: linear-gradient(to top, var(--accent) var(--fill-pct, 0%), var(--track, var(--border)) var(--fill-pct, 0%)); 
+      transform: translateX(-50%); 
+      transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1); 
+    }
+    .candle-progress-bar { 
+      position: absolute; 
+      left: 50%; 
+      bottom: calc(60px + var(--fill-pct, 0%)); 
+      transform: translateX(-50%); 
+      width: 80px; 
+      height: 10px; 
+      background: var(--accent); 
+      border-radius: 5px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      color: #fff; 
+      font-size: 11px; 
+      font-weight: 800; 
+      box-shadow: 0 2px 8px rgba(139,92,246,0.3); 
+      transition: bottom 0.8s cubic-bezier(0.4, 0, 0.2, 1); 
+      z-index: 2; 
+    }
+    .candle-sub { 
+      position: absolute; 
+      bottom: 84px; 
+      left: 50%; 
+      transform: translateX(-50%); 
+      width: 100%; 
+      text-align: center; 
+      font-size: 10px; 
+      color: var(--accent); 
+      line-height: 1.3; 
+      font-family: monospace; 
+      white-space: pre-line; 
+    }
+    .candle-label { 
+      position: absolute; 
+      bottom: 20px; 
+      left: 50%; 
+      transform: translateX(-50%); 
+      font-size: 13px; 
+      font-weight: 800; 
+      color: var(--text); 
+      text-align: center; 
+      white-space: nowrap; 
+    }
+    .candle-status { 
+      position: absolute; 
+      bottom: 4px; 
+      right: 12px; 
+      width: 12px; 
+      height: 12px; 
+      border-radius: 50%; 
+      background: var(--status-color); 
+      box-shadow: var(--status-shadow, none); 
+    }
     .sub-label { font-size: 10px; color: var(--accent); line-height: 1.3; font-family: monospace; white-space: pre-line; text-align: center; margin-top: 4px; }
 
     /* ============================================
@@ -202,7 +299,7 @@
       .candle-card { width: 120px; height: 320px; }
       .toolbar { flex-direction: column; align-items: stretch; }
       .btn { width: 100%; justify-content: center; }
-      .site-header .nav { display: none; } /* Could add hamburger menu */
+      .site-header .nav { display: none; }
     }
   </style>
 </head>
@@ -346,6 +443,8 @@
     // ============================================
     const formatNumber = (n) => n.toLocaleString('uk-UA');
     const formatDate = (iso) => new Date(iso).toLocaleString('uk-UA', { dateStyle: 'medium', timeStyle: 'short' });
+    const getPercent = (m) => m.target > 0 ? Math.min(100, Math.round((m.current / m.target) * 100)) : 0;
+    const isComplete = (m) => getPercent(m) >= 100;
 
     function h(tag, attrs = {}, ...children) {
       const el = document.createElement(tag);
@@ -461,7 +560,7 @@
     }
 
     // ============================================
-    // CANDLE CARD (Marketing section)
+    // CANDLE CARD (Marketing section) - FIXED
     // ============================================
     function renderCandle(metric, theme) {
       const pct = getPercent(metric);
@@ -474,18 +573,18 @@
       const card = h('article', { 
         class: 'candle-card', 
         role: 'listitem',
-        style: `--bg: ${theme.bg}; --border: ${theme.border}; --text: ${theme.text}; --accent: ${theme.accent}; --track: ${theme.track || theme.border}; --fill-pct: ${fillPct}; --status-color: ${statusColor}; --status-shadow: ${statusShadow};`
+        style: `--bg: ${theme.bg}; --border: ${theme.border}; --text: ${theme.text}; --accent: ${theme.accent}; --track: ${theme.track || theme.border}; --fill-pct: ${pct}%; --status-color: ${statusColor}; --status-shadow: ${statusShadow};`
       });
 
       const targetText = metric.target + (metric.unit ? ' ' + metric.unit : '');
       const barBottom = `calc(60px + ${pct}%)`;
 
       card.innerHTML = `
-        <div class="candle-target">${targetText}</div>
+        <div class="candle-target">${metric.target}${metric.unit ? ' ' + metric.unit : ''}</div>
         <div class="candle-track-wrap">
           <div class="candle-track" aria-hidden="true"></div>
           <div class="candle-fill-track" style="height: ${pct}%;" aria-hidden="true"></div>
-          <div class="candle-progress-bar" style="bottom: ${calc(60px + ${pct}%)}; background: ${metric.isPending ? '#94a3b8' : theme.accent};" aria-label="Прогрес: ${metric.current} з ${metric.target}">
+          <div class="candle-progress-bar" style="bottom: calc(60px + ${pct}%); background: ${metric.isPending ? '#94a3b8' : theme.accent};" aria-label="Прогрес: ${metric.current} з ${metric.target}">
             ${formatNum(metric.current)}/${formatNum(metric.target)}
           </div>
         </div>
