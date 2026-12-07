@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
   <style>
     /* ============================================
        CSS VARIABLES & RESET
@@ -149,7 +149,7 @@
     .progress-bar { height: 100%; background: var(--bar-color); border-radius: 6px; width: 0%; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
 
     /* ============================================
-       CANDLE CHART - FIXED VERSION
+       CANDLE CHART
        ============================================ */
     .candle-card { 
       width: 130px; 
@@ -256,14 +256,161 @@
     .sub-label { font-size: 10px; color: var(--accent); line-height: 1.3; font-family: monospace; white-space: pre-line; text-align: center; margin-top: 4px; }
 
     /* ============================================
-       FOOTER
+       LOADING STATE
        ============================================ */
+    .sections { display: flex; flex-direction: column; gap: 48px; }
+    .section { animation: fadeInUp 0.5s ease forwards; opacity: 0; }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .section:nth-child(1) { animation-delay: 0.05s; }
+    .section:nth-child(2) { animation-delay: 0.1s; }
+    .section:nth-child(3) { animation-delay: 0.15s; }
+    .section:nth-child(4) { animation-delay: 0.2s; }
+
+    .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid var(--accent-20, #e2e8f0); }
+    .header-bar { width: 4px; height: 32px; border-radius: 2px; background: var(--accent); flex-shrink: 0; }
+    .header-title { font-size: clamp(20px, 3vw, 24px); font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+    .candle-row { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 16px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+    .candle-row::-webkit-scrollbar { height: 8px; }
+    .candle-row::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+    .candle-row::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+    .kpi-card { border-radius: 16px; padding: 24px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); border: 1px solid var(--border); background: var(--bg); transition: transform 0.2s, box-shadow 0.2s; position: relative; overflow: hidden; }
+    .kpi-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .kpi-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--accent); }
+
+    .kpi-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .kpi-value { font-size: clamp(28px, 4vw, 32px); font-weight: 800; color: var(--text); line-height: 1.1; }
+    .kpi-target { font-size: 14px; color: #64748b; margin-top: 4px; }
+    .kpi-status { margin-top: 16px; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 3px rgba(16,185,129,0.2); }
+    .status-dot.pending { background: #94a3b8; box-shadow: none; }
+
+    .progress-ring { width: 100px; height: 100px; margin: 16px auto; transform: rotate(-90deg); }
+    .progress-ring-bg { fill: none; stroke: var(--progress-bg); stroke-width: 8; }
+    .progress-ring-fill { fill: none; stroke: var(--ring-color); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 251.2; stroke-dashoffset: 251.2; stroke-linecap: round; transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+    .ring-content { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(90deg); text-align: center; pointer-events: none; }
+    .ring-value { font-size: 24px; font-weight: 800; color: var(--text); line-height: 1; }
+    .ring-pct { font-size: 12px; font-weight: 700; color: var(--success); margin-top: 2px; display: block; }
+
+    .progress-bar-wrap { height: 12px; background: var(--progress-bg); border-radius: 6px; overflow: hidden; margin-top: 8px; }
+    .progress-bar { height: 100%; background: var(--bar-color); border-radius: 6px; width: 0%; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+
+    .candle-card { 
+      width: 130px; 
+      height: 380px; 
+      flex-shrink: 0; 
+      border-radius: 16px; 
+      padding: 20px 16px; 
+      background: var(--bg); 
+      border: 1px solid var(--border); 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06); 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      position: relative; 
+      transition: transform 0.2s, box-shadow 0.2s; 
+    }
+    .candle-card:hover { transform: translateY(-6px); box-shadow: 0 12px 24px rgba(0,0,0,0.12); }
+    .candle-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--accent); }
+
+    .candle-target { font-size: 13px; font-weight: 800; color: var(--accent); margin-bottom: 8px; text-align: center; }
+    .candle-track-wrap { 
+      flex: 1; 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      justify-content: flex-end; 
+      position: relative; 
+      padding-top: 20px; 
+      min-height: 280px; 
+    }
+    .candle-track { 
+      position: absolute; 
+      left: 50%; 
+      top: 24px; 
+      bottom: 60px; 
+      width: 6px; 
+      background: var(--track, var(--border)); 
+      border-radius: 3px; 
+      transform: translateX(-50%); 
+    }
+    .candle-fill-track { 
+      position: absolute; 
+      left: 50%; 
+      bottom: 60px; 
+      width: 6px; 
+      border-radius: 3px; 
+      background: linear-gradient(to top, var(--accent) var(--fill-pct, 0%), var(--track, var(--border)) var(--fill-pct, 0%)); 
+      transform: translateX(-50%); 
+      transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1); 
+    }
+    .candle-progress-bar { 
+      position: absolute; 
+      left: 50%; 
+      bottom: calc(60px + var(--fill-pct, 0%)); 
+      transform: translateX(-50%); 
+      width: 80px; 
+      height: 10px; 
+      background: var(--accent); 
+      border-radius: 5px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      color: #fff; 
+      font-size: 11px; 
+      font-weight: 800; 
+      box-shadow: 0 2px 8px rgba(139,92,246,0.3); 
+      transition: bottom 0.8s cubic-bezier(0.4, 0, 0.2, 1); 
+      z-index: 2; 
+    }
+    .candle-sub { 
+      position: absolute; 
+      bottom: 84px; 
+      left: 50%; 
+      transform: translateX(-50%); 
+      width: 100%; 
+      text-align: center; 
+      font-size: 10px; 
+      color: var(--accent); 
+      line-height: 1.3; 
+      font-family: monospace; 
+      white-space: pre-line; 
+    }
+    .candle-label { 
+      position: absolute; 
+      bottom: 20px; 
+      left: 50%; 
+      transform: translateX(-50%); 
+      font-size: 13px; 
+      font-weight: 800; 
+      color: var(--text); 
+      text-align: center; 
+      white-space: nowrap; 
+    }
+    .candle-status { 
+      position: absolute; 
+      bottom: 4px; 
+      right: 12px; 
+      width: 12px; 
+      height: 12px; 
+      border-radius: 50%; 
+      background: var(--status-color); 
+      box-shadow: var(--status-shadow, none); 
+    }
+    .sub-label { font-size: 10px; color: var(--accent); line-height: 1.3; font-family: monospace; white-space: pre-line; text-align: center; margin-top: 4px; }
+
+    /* ============================================
+       FALLBACK CONTENT (shown before JS loads)
+       ============================================ */
+    .fallback-content { display: block; padding: 24px; text-align: center; color: #64748b; }
+    .js-loaded .fallback-content { display: none; }
+
     .footer { margin-top: 64px; padding: 32px 0; border-top: 1px solid #e2e8f0; text-align: center; color: #94a3b8; font-size: 13px; }
     .footer a { color: var(--accent); text-decoration: underline; }
 
-    /* ============================================
-       DARK MODE
-       ============================================ */
     @media (prefers-color-scheme: dark) {
       :root { --bg-dark: #0f172a; --text-dark: #f8fafc; --muted-dark: #94a3b8; }
       body { background: #0f172a; color: #f8fafc; }
@@ -282,12 +429,9 @@
       .btn-ghost { color: #94a3b8; }
       .btn-ghost:hover { background: #1e293b; }
       .kpi-card, .candle-card { background: #1e293b; border-color: #334155; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
-      .kpi-card:hover, .candle-card:hover { box-shadow: 0 12px 24px rgba(0,0,0,0.4); }
+      .kpi-card:hover, .candle_card:hover { box-shadow: 0 12px 24px rgba(0,0,0,0.4); }
     }
 
-    /* ============================================
-       ACCESSIBILITY & RESPONSIVE
-       ============================================ */
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     :focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
@@ -304,7 +448,6 @@
   </style>
 </head>
 <body>
-  <!-- ============================================ HEADER ============================================ -->
   <header class="site-header" role="banner">
     <a href="/" class="logo" aria-label="arch1cat — головна">arch1cat</a>
     <nav class="nav" role="navigation" aria-label="Основна навігація">
@@ -322,7 +465,6 @@
     </button>
   </header>
 
-  <!-- ============================================ MAIN ============================================ -->
   <main class="main" role="main">
     <header class="page-header">
       <h1 class="page-title">KPI Dashboard — Yotei CRM</h1>
@@ -346,188 +488,201 @@
       </div>
     </div>
 
-    <section class="sections" id="sections" role="main"></section>
+    <section class="sections" id="sections" role="main">
+      <!-- FALLBACK CONTENT - shown before JS loads -->
+      <div class="fallback-content">
+        <div style="font-size: 48px; margin-bottom: 16px;">📊</div>
+        <h2 style="font-size: 24px; color: #1e293b; margin-bottom: 8px;">KPI Dashboard — Yotei CRM</h2>
+        <p style="color: #64748b; margin-bottom: 24px;">Завантаження даних...</p>
+        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; max-width: 600px; margin: 0 auto;">
+          <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 16px 24px; min-width: 180px;">
+            <div style="font-size: 12px; color: #1e40af; font-weight: 600; margin-bottom: 4px;">🏠 Робота з об'єктом</div>
+            <div style="font-size: 24px; font-weight: 700; color: #1e3a8a;">Дзвінки: 100 | CRM: 25 | Зустрічі: 10 | Договори: 2</div>
+          </div>
+          <div style="background: #ecfdf5; border: 1px solid #d1fae5; border-radius: 12px; padding: 16px 24px; min-width: 180px;">
+            <div style="font-size: 12px; color: #064e3b; font-weight: 600; margin-bottom: 4px;">👥 Робота з клієнтами</div>
+            <div style="font-size: 24px; font-weight: 700; color: #064e3b;">Заявки: 30 | Підбір: 15 | Перегляди: 8</div>
+          </div>
+          <div style="background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 12px; padding: 16px 24px; min-width: 180px;">
+            <div style="font-size: 12px; color: #5b21b6; font-weight: 600; margin-bottom: 4px;">📱 Маркетинг</div>
+            <div style="font-size: 20px; font-weight: 700; color: #5b21b6;">ОЛХ: 20 | Dom Ria: 20 | Рієлтор: 20 | Insta: 60 | TikTok: 60 | FB: 60 | YT: 5 | X: 60</div>
+          </div>
+          <div style="background: #fffbeb; border: 1px solid #fed7aa; border-radius: 12px; padding: 16px 24px; min-width: 180px;">
+            <div style="font-size: 12px; color: #92400e; font-weight: 600; margin-bottom: 4px;">🤝 Угоди</div>
+            <div style="font-size: 24px; font-weight: 700; color: #92400e;">Оренда: 5 | Завдаток: 2 | Продаж: 1</div>
+          </div>
+        </div>
+        <p style="margin-top: 24px; color: #94a3b8; font-size: 13px;">Якщо дані не завантажилися автоматично, натисніть <button onclick="location.reload()" style="background: #3b82f6; color: white; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer;">🔄 Оновити сторінку</button></p>
+      </div>
+    </section>
 
     <footer class="footer" role="contentinfo">
       Yotei CRM KPI Dashboard • Дані оновлюються в реальному часі • <a href="https://github.com/Arch1cat/arch1cat.github.io" target="_blank" rel="noopener">arch1cat.github.io</a>
     </footer>
   </main>
 
-  <script type="module">
+  <script>
     // ============================================
-    // YOTEI KPI DASHBOARD - VANILLA JS MODULE
+    // YOTEI KPI DASHBOARD - VANILLA JS (non-module for compatibility)
     // ============================================
+    (function() {
+      'use strict';
 
-    // ============================================
-    // STATE
-    // ============================================
-    let state = {
-      data: null,
-      editMode: false,
-      darkMode: false
-    };
+      // ============================================
+      // STATE
+      // ============================================
+      const state = {
+        data: null,
+        editMode: false,
+        darkMode: false
+      };
 
-    // ============================================
-    // DOM ELEMENTS
-    // ============================================
-    const sectionsEl = document.getElementById('sections');
-    const metaDate = document.getElementById('meta-date');
-    const metaSource = document.getElementById('meta-source');
-    const btnRefresh = document.getElementById('btn-refresh');
-    const btnEdit = document.getElementById('btn-edit');
-    const btnReset = document.getElementById('btn-reset');
-    const btnExport = document.getElementById('btn-export');
-    const themeToggle = document.getElementById('theme-toggle');
-    const themeIcon = document.getElementById('theme-icon');
-    const themeText = document.getElementById('theme-text');
+      // ============================================
+      // DOM ELEMENTS
+      // ============================================
+      const sectionsEl = document.getElementById('sections');
+      const metaDate = document.getElementById('meta-date');
+      const metaSource = document.getElementById('meta-source');
+      const btnRefresh = document.getElementById('btn-refresh');
+      const btnEdit = document.getElementById('btn-edit');
+      const btnReset = document.getElementById('btn-reset');
+      const btnExport = document.getElementById('btn-export');
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeText = document.getElementById('theme-text');
 
-    // ============================================
-    // UTILITIES
-    // ============================================
-    const formatNumber = (n) => n.toLocaleString('uk-UA');
-    const formatDate = (iso) => new Date(iso).toLocaleString('uk-UA', { dateStyle: 'medium', timeStyle: 'short' });
-    const getPercent = (m) => m.target > 0 ? Math.min(100, Math.round((m.current / m.target) * 100)) : 0;
-    const isComplete = (m) => getPercent(m) >= 100;
+      // ============================================
+      // UTILITIES
+      // ============================================
+      const formatNumber = (n) => n.toLocaleString('uk-UA');
+      const formatDate = (iso) => new Date(iso).toLocaleString('uk-UA', { dateStyle: 'medium', timeStyle: 'short' });
+      const getPercent = (m) => m.target > 0 ? Math.min(100, Math.round((m.current / m.target) * 100)) : 0;
+      const isComplete = (m) => getPercent(m) >= 100;
 
-    // ============================================
-    // THEME HANDLING
-    // ============================================
-    function initTheme() {
-      const saved = localStorage.getItem('yotei-kpi-theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      state.darkMode = saved ? JSON.parse(saved) : prefersDark;
-      applyTheme();
-    }
-    function applyTheme() {
-      if (state.darkMode) {
-        document.body.classList.add('dark');
-        themeIcon.textContent = '☀️';
-        themeText.textContent = 'Світла тема';
-      } else {
-        document.body.classList.remove('dark');
-        themeIcon.textContent = '🌙';
-        themeText.textContent = 'Темна тема';
+      // ============================================
+      // THEME HANDLING
+      // ============================================
+      function initTheme() {
+        const saved = localStorage.getItem('yotei-kpi-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        state.darkMode = saved ? JSON.parse(saved) : prefersDark;
+        applyTheme();
       }
-    }
-    function toggleTheme() {
-      state.darkMode = !state.darkMode;
-      localStorage.setItem('yotei-kpi-theme', JSON.stringify(state.darkMode));
-      applyTheme();
-    }
-
-    // ============================================
-    // DATA LOADING
-    // ============================================
-    async function loadData() {
-      try {
-        const saved = localStorage.getItem('yotei-kpi-data');
-        if (saved) {
-          state.data = JSON.parse(saved);
-          metaSource.textContent = '📊 Джерело: localStorage (редаговано)';
+      function applyTheme() {
+        if (state.darkMode) {
+          document.body.classList.add('dark');
+          themeIcon.textContent = '☀️';
+          themeText.textContent = 'Світла тема';
         } else {
-          const res = await fetch('data.json');
-          state.data = await res.json();
-          metaSource.textContent = '📊 Джерело: data.json';
-          localStorage.setItem('yotei-kpi-data', JSON.stringify(state.data));
+          document.body.classList.remove('dark');
+          themeIcon.textContent = '🌙';
+          themeText.textContent = 'Темна тема';
         }
-        metaDate.textContent = `📅 Оновлено: ${formatDate(state.data.meta.updated)}`;
-        renderDashboard();
-      } catch (err) {
-        console.error('Failed to load data:', err);
-        sectionsEl.innerHTML = '<div style="padding: 40px; text-align: center; color: #ef4444;">Помилка завантаження даних: ' + err.message + '</div>';
       }
-    }
-
-    // ============================================
-    // RENDER HELPERS
-    // ============================================
-    const formatNumber = (n) => n.toLocaleString('uk-UA');
-    const formatDate = (iso) => new Date(iso).toLocaleString('uk-UA', { dateStyle: 'medium', timeStyle: 'short' });
-    const getPercent = (m) => m.target > 0 ? Math.min(100, Math.round((m.current / m.target) * 100)) : 0;
-    const isComplete = (m) => getPercent(m) >= 100;
-
-    function h(tag, attrs = {}, ...children) {
-      const el = document.createElement(tag);
-      Object.entries(attrs).forEach(([k, v]) => {
-        if (k === 'class') el.className = v;
-        else if (k === 'style') Object.assign(el.style, v);
-        else if (k.startsWith('on')) el.addEventListener(k.slice(2).toLowerCase(), v);
-        else if (k === 'dataset') Object.entries(v).forEach(([dk, dv]) => el.dataset[dk] = dv);
-        else el.setAttribute(k, v);
-      });
-      children.flat().forEach(c => {
-        if (c == null) return;
-        if (typeof c === 'string' || typeof c === 'number') el.appendChild(document.createTextNode(c));
-        else el.appendChild(c);
-      });
-      return el;
-    }
-
-    const formatNum = (n) => n.toLocaleString('uk-UA');
-    const getPercent = (m) => m.target > 0 ? Math.min(100, Math.round((m.current / m.target) * 100)) : 0;
-    const isComplete = (m) => getPercent(m) >= 100;
-
-    // ============================================
-    // SECTION RENDERERS
-    // ============================================
-    function renderSection(section) {
-      const theme = state.data.themes[section.theme];
-      const sectionEl = h('section', { class: 'section', role: 'region', 'aria-labelledby': `sec-${section.id}` });
-
-      // Header
-      sectionEl.append(h('div', { class: 'section-header', style: `--accent: ${theme.accent}; --accent-20: ${theme.accent}33;` }, [
-        h('div', { class: 'header-bar' }),
-        h('h2', { class: 'header-title', id: `sec-${section.id}` }, [section.icon, ' ', section.title])
-      ]));
-
-      let container;
-      if (section.type === 'candle') {
-        container = h('div', { class: 'candle-row', role: 'list', 'aria-label': section.title });
-        section.metrics.forEach(m => container.appendChild(renderCandle(m, theme)));
-      } else if (section.type === 'ring') {
-        container = h('div', { class: 'grid-4', role: 'list' });
-        section.metrics.forEach(m => container.appendChild(renderRingCard(m, theme)));
-      } else {
-        container = h('div', { class: 'grid-3', role: 'list' });
-        section.metrics.forEach(m => container.appendChild(renderBarCard(m, theme)));
+      function toggleTheme() {
+        state.darkMode = !state.darkMode;
+        localStorage.setItem('yotei-kpi-theme', JSON.stringify(state.darkMode));
+        applyTheme();
       }
 
-      sectionEl.append(container);
-      return sectionEl;
-    }
+      // ============================================
+      // DATA LOADING
+      // ============================================
+      async function loadData() {
+        try {
+          const saved = localStorage.getItem('yotei-kpi-data');
+          if (saved) {
+            state.data = JSON.parse(saved);
+            metaSource.textContent = '📊 Джерело: localStorage (редаговано)';
+          } else {
+            const res = await fetch('data.json');
+            if (!res.ok) throw new Error('Failed to fetch data.json');
+            state.data = await res.json();
+            metaSource.textContent = '📊 Джерело: data.json';
+            localStorage.setItem('yotei-kpi-data', JSON.stringify(state.data));
+          }
+          metaDate.textContent = '📅 Оновлено: ' + formatDate(state.data.meta.updated);
+          document.body.classList.add('js-loaded');
+          renderDashboard();
+        } catch (err) {
+          console.error('Failed to load data:', err);
+          sectionsEl.innerHTML = '<div style="padding: 40px; text-align: center; color: #ef4444;">Помилка завантаження даних: ' + err.message + '<br><button onclick="location.reload()" style="margin-top: 16px; padding: 10px 20px; background: #3b82f6; color: white; border: none; border-radius: 8px; cursor: pointer;">🔄 Спробувати знову</button></div>';
+        }
+      }
 
-    // ============================================
-    // RING CARD (Blue section)
-    // ============================================
-    function renderRingCard(metric, theme) {
-      const pct = getPercent(metric);
-      const complete = isComplete(metric);
-      const ringColor = complete ? theme.success : theme.accent;
-      const circumference = 2 * Math.PI * 40;
+      // ============================================
+      // RENDER HELPERS
+      // ============================================
+      const formatNumber = (n) => n.toLocaleString('uk-UA');
+      const formatDate = (iso) => new Date(iso).toLocaleString('uk-UA', { dateStyle: 'medium', timeStyle: 'short' });
+      const getPercent = (m) => m.target > 0 ? Math.min(100, Math.round((m.current / m.target) * 100)) : 0;
+      const isComplete = (m) => getPercent(m) >= 100;
 
-      const card = h('article', { 
-        class: 'kpi-card', 
-        role: 'listitem',
-        style: `--bg: ${theme.bg}; --border: ${theme.border}; --text: ${theme.text}; --accent: ${theme.accent}; --success: ${theme.success}; --progress-bg: ${theme.progressBg}; --ring-color: ${ringColor};`
-      });
+      function h(tag, attrs = {}, ...children) {
+        const el = document.createElement(tag);
+        Object.entries(attrs).forEach(([k, v]) => {
+          if (k === 'class') el.className = v;
+          else if (k === 'style') Object.assign(el.style, v);
+          else if (k.startsWith('on')) el.addEventListener(k.slice(2).toLowerCase(), v);
+          else if (k === 'dataset') Object.entries(v).forEach(([dk, dv]) => el.dataset[dk] = dv);
+          else el.setAttribute(k, v);
+        });
+        children.flat().forEach(c => {
+          if (c == null) return;
+          if (typeof c === 'string' || typeof c === 'number') el.appendChild(document.createTextNode(c));
+          else el.appendChild(c);
+        });
+        return el;
+      }
 
-      card.innerHTML = `
-        <div class="kpi-title">${metric.icon} ${metric.label}</div>
-        <div style="position: relative; width: 100px; height: 100px; margin: 16px auto;">
-          <svg class="progress-ring" width="100" height="100" style="transform: rotate(-90deg);" aria-hidden="true">
-            <circle class="progress-ring-bg" cx="50" cy="50" r="40" fill="none" stroke="${theme.progressBg}" stroke-width="8"/>
-            <circle class="progress-ring-fill" cx="50" cy="50" r="40" fill="none" stroke="${ringColor}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${circumference}" stroke-dashoffset="${circumference * (1 - pct / 100)}" style="transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);"/>
-          </svg>
-          <div class="ring-content" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none;">
-            <div class="ring-value" style="font-size: 24px; font-weight: 800; color: ${theme.text};">${formatNum(metric.current)}/${formatNum(metric.target)}</div>
-            <div class="ring-pct" style="font-size: 12px; font-weight: 700; color: ${theme.success}; margin-top: 2px;">${pct}% ${complete ? '✓' : ''}</div>
-          </div>
-        </div>
-        <div class="kpi-status" style="color: ${complete ? theme.success : theme.accent};">
-          <span class="status-dot ${complete ? '' : 'pending'}" style="background: ${complete ? theme.success : '#94a3b8'}; box-shadow: ${complete ? '0 0 0 3px ' + theme.success + '33' : 'none'};"></span>
-          <span>${complete ? '100% ✓ Виконано' : pct + '% в процесі'}</span>
-        </div>
-      `;
+      const formatNum = (n) => n.toLocaleString('uk-UA');
+      const getPercent = (m) => m.target > 0 ? Math.min(100, Math.round((m.current / m.target) * 100)) : 0;
+      const isComplete = (m) => getPercent(m) >= 100;
+
+      // ============================================
+      // SECTION RENDERERS
+      // ============================================
+      function renderSection(section) {
+        const theme = state.data.themes[section.theme];
+        const sectionEl = h('section', { class: 'section', role: 'region', 'aria-labelledby': 'sec-' + section.id });
+
+        sectionEl.append(h('div', { class: 'section-header', style: '--accent: ' + theme.accent + '; --accent-20: ' + theme.accent + '33;' }, [
+          h('div', { class: 'header-bar' }),
+          h('h2', { class: 'header-title', id: 'sec-' + section.id }, [section.icon, ' ', section.title])
+        ]));
+
+        let container;
+        if (section.type === 'candle') {
+          container = h('div', { class: 'candle-row', role: 'list', 'aria-label': section.title });
+          section.metrics.forEach(m => container.appendChild(renderCandle(m, theme)));
+        } else if (section.type === 'ring') {
+          container = h('div', { class: 'grid-4', role: 'list' });
+          section.metrics.forEach(m => container.appendChild(renderRingCard(m, theme)));
+        } else {
+          container = h('div', { class: 'grid-3', role: 'list' });
+          section.metrics.forEach(m => container.appendChild(renderBarCard(m, theme)));
+        }
+
+        sectionEl.append(container);
+        return sectionEl;
+      }
+
+      // ============================================
+      // RING CARD (Blue section)
+      // ============================================
+      function renderRingCard(metric, theme) {
+        const pct = getPercent(metric);
+        const complete = isComplete(metric);
+        const ringColor = complete ? theme.success : theme.accent;
+        const circumference = 2 * Math.PI * 40;
+
+        const card = h('article', { 
+          class: 'kpi-card', 
+          role: 'listitem',
+          style: '--bg: ' + theme.bg + '; --border: ' + theme.border + '; --text: ' + theme.text + '; --accent: ' + theme.accent + '; --success: ' + theme.success + '; --progress-bg: ' + theme.progressBg + '; --ring-color: ' + ringColor + ';'
+        });
+
+        card.innerHTML = '\n        <div class="kpi-title">' + metric.icon + ' ' + metric.label + '</div>\n        <div style="position: relative; width: 100px; height: 100px; margin: 16px auto;">\n          <svg class="progress-ring" width="100" height="100" style="transform: rotate(-90deg);" aria-hidden="true">\n            <circle class="progress-ring-bg" cx="50" cy="50" r="40" fill="none" stroke="' + theme.progressBg + '" stroke-width="8"/>\n            <circle class="progress-ring-fill" cx="50" cy="50" r="40" fill="none" stroke="' + ringColor + '" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + circumference + '" stroke-dashoffset="' + (circumference * (1 - pct / 100)) + '" style="transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);"/>\n          </svg>\n          <div class="ring-content" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none;">\n            <div class="ring-value" style="font-size: 24px; font-weight: 800; color: ' + theme.text + ';">' + formatNum(metric.current) + '/' + formatNum(metric.target) + '</div>\n            <div class="ring-pct" style="font-size: 12px; font-weight: 700; color: ' + theme.success + '; margin-top: 2px;">' + pct + '% ' + (complete ? '✓' : '') + '</div>\n          </div>\n        </div>\n        <div class="kpi-status" style="color: ' + (complete ? theme.success : theme.accent) + ';">\n          <span class="status-dot ' + (complete ? '' : 'pending') + '" style="background: ' + (complete ? theme.success : '#94a3b8') + '; box-shadow: ' + (complete ? '0 0 0 3px ' + theme.success + '33' : 'none') + ';"></span>\n          <span>' + (complete ? '100% ✓ Виконано' : pct + '% в процесі') + '</span>\n        </div>\n      ';
       return card;
     }
 
@@ -542,56 +697,35 @@
       const card = h('article', { 
         class: 'kpi-card', 
         role: 'listitem',
-        style: `--bg: ${theme.bg}; --border: ${theme.border}; --text: ${theme.text}; --accent: ${theme.accent}; --success: ${theme.success}; --progress-bg: ${theme.progressBg}; --bar-color: ${barColor};`
+        style: '--bg: ' + theme.bg + '; --border: ' + theme.border + '; --text: ' + theme.text + '; --accent: ' + theme.accent + '; --success: ' + theme.success + '; --progress-bg: ' + theme.progressBg + '; --bar-color: ' + barColor + ';'
       });
 
-      card.innerHTML = `
-        <div class="kpi-title">${metric.icon} ${metric.label}</div>
-        <div class="kpi-value">${formatNum(metric.current)} / ${formatNum(metric.target)}</div>
-        <div class="progress-bar-wrap">
-          <div class="progress-bar" style="width: ${pct}%; background: ${barColor};"></div>
-        </div>
-        <div class="kpi-status" style="color: ${complete ? theme.success : theme.accent};">
-          <span class="status-dot ${complete ? '' : 'pending'}" style="background: ${complete ? theme.success : '#94a3b8'}; box-shadow: ${complete ? '0 0 0 3px ' + theme.success + '33' : 'none'};"></span>
-          <span>${complete ? '100% ✓ Виконано' : pct + '% в процесі'}</span>
-        </div>
-      `;
+      card.innerHTML = '\n        <div class="kpi-title">' + metric.icon + ' ' + metric.label + '</div>\n        <div class="kpi-value">' + formatNum(metric.current) + ' / ' + formatNum(metric.target) + '</div>\n        <div class="progress-bar-wrap">\n          <div class="progress-bar" style="width: ' + pct + '%; background: ' + barColor + ';"></div>\n        </div>\n        <div class="kpi-status" style="color: ' + (complete ? theme.success : theme.accent) + ';">\n          <span class="status-dot ' + (complete ? '' : 'pending') + '" style="background: ' + (complete ? theme.success : '#94a3b8') + '; box-shadow: ' + (complete ? '0 0 0 3px ' + theme.success + '33' : 'none') + ';"></span>\n          <span>' + (complete ? '100% ✓ Виконано' : pct + '% в процесі') + '</span>\n        </div>\n      ';
       return card;
     }
 
     // ============================================
-    // CANDLE CARD (Marketing section) - FIXED
+    // CANDLE CARD (Marketing section)
     // ============================================
     function renderCandle(metric, theme) {
       const pct = getPercent(metric);
       const complete = isComplete(metric);
       const isPending = metric.isPending || metric.current === 0;
       const statusColor = metric.isPending ? '#94a3b8' : (complete ? theme.success : theme.accent);
-      const statusShadow = metric.isPending ? 'none' : `0 0 0 3px ${theme.success}33`;
-      const fillPct = `${pct}%`;
+      const statusShadow = metric.isPending ? 'none' : '0 0 0 3px ' + theme.success + '33';
+      const fillPct = pct + '%';
+      const barBottom = 'calc(60px + ' + pct + '%)';
 
       const card = h('article', { 
         class: 'candle-card', 
         role: 'listitem',
-        style: `--bg: ${theme.bg}; --border: ${theme.border}; --text: ${theme.text}; --accent: ${theme.accent}; --track: ${theme.track || theme.border}; --fill-pct: ${fillPct}; --status-color: ${statusColor}; --status-shadow: ${statusShadow};`
+        style: '--bg: ' + theme.bg + '; --border: ' + theme.border + '; --text: ' + theme.text + '; --accent: ' + theme.accent + '; --track: ' + (theme.track || theme.border) + '; --fill-pct: ' + fillPct + '; --status-color: ' + statusColor + '; --status-shadow: ' + statusShadow + ';'
       });
 
       const targetText = metric.target + (metric.unit ? ' ' + metric.unit : '');
-      const barBottom = `calc(60px + ${pct}%)`;
+      const barBottomCalc = 'calc(60px + ' + pct + '%)';
 
-      card.innerHTML = `
-        <div class="candle-target">${metric.target}${metric.unit ? ' ' + metric.unit : ''}</div>
-        <div class="candle-track-wrap">
-          <div class="candle-track" aria-hidden="true"></div>
-          <div class="candle-fill-track" style="height: ${pct}%;" aria-hidden="true"></div>
-          <div class="candle-progress-bar" style="bottom: ${barBottom}; background: ${metric.isPending ? '#94a3b8' : theme.accent};" aria-label="Прогрес: ${metric.current} з ${metric.target}">
-            ${formatNum(metric.current)}/${formatNum(metric.target)}
-          </div>
-        </div>
-        ${metric.subLabel ? `<div class="candle-sub">${metric.subLabel}</div>` : ''}
-        <div class="candle-label">${metric.label}</div>
-        <div class="candle-status" style="background: ${statusColor}; box-shadow: ${statusShadow};" aria-label="${metric.isPending ? 'Очікується' : complete ? 'Виконано' : 'В процесі'}"></div>
-      `;
+      card.innerHTML = '\n        <div class="candle-target">' + metric.target + (metric.unit ? ' ' + metric.unit : '') + '</div>\n        <div class="candle-track-wrap">\n          <div class="candle-track" aria-hidden="true"></div>\n          <div class="candle-fill-track" style="height: ' + pct + %;' aria-hidden="true"></div>\n          <div class="candle-progress-bar" style="bottom: ' + barBottomCalc + '; background: ' + (metric.isPending ? '#94a3b8' : theme.accent) + ';" aria-label="Прогрес: ' + metric.current + ' з ' + metric.target + '">\n            ' + formatNum(metric.current) + '/' + formatNum(metric.target) + '\n          </div>\n        </div>\n        ' + (metric.subLabel ? '<div class="candle-sub">' + metric.subLabel + '</div>' : '') + '\n        <div class="candle-label">' + metric.label + '</div>\n        <div class="candle-status" style="background: ' + statusColor + '; box-shadow: ' + statusShadow + ';" aria-label="' + (metric.isPending ? 'Очікується' : (complete ? 'Виконано' : 'В процесі')) + '"></div>\n      ';
       return card;
     }
 
@@ -607,7 +741,7 @@
 
     function updateMeta() {
       if (state.data?.meta) {
-        metaDate.textContent = `📅 Оновлено: ${formatDate(state.data.meta.updated)}`;
+        metaDate.textContent = '📅 Оновлено: ' + formatDate(state.data.meta.updated);
       }
     }
 
@@ -658,7 +792,6 @@
     function applyEditMode() {
       if (!state.editMode) return;
       
-      // Ring cards
       document.querySelectorAll('.kpi-card[style*="--ring-color"]').forEach((card, i) => {
         const sections = state.data.sections.find(s => s.type === 'ring');
         if (sections) {
@@ -670,14 +803,13 @@
             const circumference = 2 * Math.PI * 40;
             const offset = circumference * (1 - pct / 100);
             if (ringFill) ringFill.style.strokeDashoffset = circumference * (1 - pct / 100);
-            if (ringContent) ringContent.querySelector('.ring-value').textContent = `${formatNum(m.current)}/${formatNum(m.target)}`;
-            ringContent.querySelector('.ring-pct').textContent = `${pct}% ${isComplete(m) ? '✓' : ''}`;
+            if (ringContent) ringContent.querySelector('.ring-value').textContent = formatNum(m.current) + '/' + formatNum(m.target);
+            ringContent.querySelector('.ring-pct').textContent = pct + '% ' + (isComplete(m) ? '✓' : '');
           });
         }
       });
       
-      // Bar cards
-      document.query.querySelectorAll('.kpi-card[style*="--bar-color"]').forEach((card, i) => {
+      document.querySelectorAll('.kpi-card[style*="--bar-color"]').forEach((card, i) => {
         let found = false;
         ['clients', 'deals'].forEach(secId => {
           const sec = state.data.sections.find(s => s.id === secId);
@@ -690,7 +822,7 @@
                 const status = card.querySelector('.kpi-status');
                 if (bar) bar.style.width = pct + '%';
                 const complete = isComplete(m);
-                if (status) status.innerHTML = `<span class="status-dot ${complete ? '' : 'pending'}" style="background: ${complete ? state.data.themes[sec.theme].success : '#94a3b8'}; box-shadow: ${complete ? '0 0 0 3px ' + state.data.themes[sec.theme].success + '33' : 'none'};"></span><span>${complete ? '100% ✓ Виконано' : pct + '% в процесі'}</span>`;
+                if (status) status.innerHTML = '<span class="status-dot ' + (complete ? '' : 'pending') + '" style="background: ' + (complete ? state.data.themes[sec.theme].success : '#94a3b8') + '; box-shadow: ' + (complete ? '0 0 0 3px ' + state.data.themes[sec.theme].success + '33' : 'none') + ';"></span><span>' + (complete ? '100% ✓ Виконано' : pct + '% в процесі') + '</span>';
               });
               found = true;
             }
@@ -698,7 +830,6 @@
         });
       });
       
-      // Candle cards
       document.querySelectorAll('.candle-card').forEach((card, i) => {
         const sec = state.data.sections.find(s => s.type === 'candle');
         if (sec) {
@@ -708,10 +839,10 @@
             const fillPct = pct + '%';
             card.style.setProperty('--fill-pct', fillPct);
             const bar = card.querySelector('.candle-progress-bar');
-            const barBottom = `calc(60px + ${pct}%)`;
+            const barBottom = 'calc(60px + ' + pct + '%)';
             if (bar) {
               bar.style.bottom = barBottom;
-              bar.textContent = `${formatNum(m.current)}/${formatNum(m.target)}`;
+              bar.textContent = formatNum(m.current) + '/' + formatNum(m.target);
               bar.style.background = m.isPending ? '#94a3b8' : state.data.themes.purple.accent;
             }
             card.style.setProperty('--fill-pct', fillPct);
@@ -719,7 +850,7 @@
             const isPending = m.isPending || m.current === 0;
             const complete = isComplete(m);
             const statusColor = isPending ? '#94a3b8' : (complete ? state.data.themes.purple.success : state.data.themes.purple.accent);
-            const statusShadow = isPending ? 'none' : `0 0 0 3px ${state.data.themes.purple.success}33`;
+            const statusShadow = isPending ? 'none' : '0 0 0 3px ' + state.data.themes.purple.success + '33';
             if (statusDot) {
               statusDot.style.background = statusColor;
               statusDot.style.boxShadow = statusShadow;
@@ -755,7 +886,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `yotei-kpi-${new Date().toISOString().split('T')[0]}.json`;
+      a.download = 'yotei-kpi-' + new Date().toISOString().split('T')[0] + '.json';
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -765,24 +896,52 @@
     // ============================================
     function initEventListeners() {
       btnRefresh.addEventListener('click', handleRefresh);
-      btnEdit.addEventListener('click', () => { toggleEditMode(); applyEditMode(); });
+      btnEdit.addEventListener('click', function() { toggleEditMode(); applyEditMode(); });
       btnReset.addEventListener('click', handleReset);
       btnExport.addEventListener('click', handleExport);
       themeToggle.addEventListener('click', toggleTheme);
-      themeToggle.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTheme(); } });
+      themeToggle.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTheme(); } });
     }
 
     // ============================================
     // INIT
     // ============================================
+    function initTheme() {
+      const saved = localStorage.getItem('yotei-kpi-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      state.darkMode = saved ? JSON.parse(saved) : prefersDark;
+      applyTheme();
+    }
+    function applyTheme() {
+      if (state.darkMode) {
+        document.body.classList.add('dark');
+        themeIcon.textContent = '☀️';
+        themeText.textContent = 'Світла тема';
+      } else {
+        document.body.classList.remove('dark');
+        themeIcon.textContent = '🌙';
+        themeText.textContent = 'Темна тема';
+      }
+    }
+    function toggleTheme() {
+      state.darkMode = !state.darkMode;
+      localStorage.setItem('yotei-kpi-theme', JSON.stringify(state.darkMode));
+      applyTheme();
+    }
+
     function init() {
       initTheme();
       initEventListeners();
       loadData();
     }
 
-    // Start
-    init();
+    // Start when DOM ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
   </script>
 </body>
 </html>
