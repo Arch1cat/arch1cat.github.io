@@ -1,5 +1,5 @@
 window.FREE_AI_DATA = {
- "snapshot": "2026-12-07",
+ "snapshot": "2026-12-08",
  "providers": [
   {
    "id": "OpenRouter",
