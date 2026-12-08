@@ -84,7 +84,7 @@ try:
     cur = con.cursor()
     cur.execute("SELECT key FROM api_keys WHERE name='hermes'")
     okey = cur.fetchone()[0]
-    od = http_json("http://localhost:20128/v1/models", okey, timeout=25)
+    od = http_json("http://127.0.0.1:20128/v1/models", okey, timeout=25)
     ids = [m["id"] for m in od.get("data", [])]
     omni["total"] = len(ids)
     for i in ids:
