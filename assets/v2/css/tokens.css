@@ -1,0 +1,48 @@
+/* ═══════════════════════════════════════════
+   CYBERCAT — tokens.css
+   Единственное место с цветами/шрифтами.
+   Тема: noir (чёрная). Paper — закомментирована
+   на случай, если понадобится переключение.
+   ═══════════════════════════════════════════ */
+:root{
+  /* type */
+  --display:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --body:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+
+  /* layout */
+  --max:1560px;
+  --pad:clamp(16px,4vw,54px);
+  --gap:clamp(14px,3vw,48px);
+
+  /* ── NOIR (дефолт) ── */
+  --bg:#080807;
+  --bg2:#0F0F0E;
+  --fg:#F4F2ED;
+  --muted:#A09A93;
+  --line:#262423;
+  --accent:#FF4A1C;
+  --accent-fg:#080807;
+  --accent-btn:#FF4A1C;
+  --accent-btn-fg:#080807;
+  --card:#100F0E;
+
+  color-scheme:dark;
+}
+
+/* ── PAPER (опционально: <html data-theme="paper">) ── */
+html[data-theme="paper"]{
+  --bg:#F3EFE6;
+  --bg2:#EAE5D9;
+  --fg:#0F0E0C;
+  --muted:#57524A;
+  --line:#D3CCBC;
+  --accent:#C22F0A;
+  --accent-fg:#FFFFFF;
+  --accent-btn:#C22F0A;
+  --accent-btn-fg:#FFFFFF;
+  --card:#FAF7F0;
+
+  color-scheme:light;
+}

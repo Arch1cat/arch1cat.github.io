@@ -3,3 +3,7 @@ __pycache__/
 node_modules/
 feexaro-src/node_modules/
 cloner-template/
+
+# рабочие прототипы и скриншоты (не в прод)
+.hermes/proto/
+.hermes/proto-shots/
