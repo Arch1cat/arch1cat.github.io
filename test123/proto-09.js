@@ -29,14 +29,25 @@
 
     var centerOverview =
       '<div class="space-y-4">' +
-      '  <div class="dark-triple-card overflow-hidden">' +
-      '    <div class="relative aspect-[16/9] bg-black"><img src="' + S.esc(activePhoto.url) + '" alt="" data-action="open-lightbox" data-idx="' + st.activePhotoIdx + '" class="w-full h-full object-cover cursor-zoom-in" /><div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#070e1a]/80 border border-cyan-500/40 text-cyan-300 text-[11px] font-bold backdrop-blur-md">' + S.esc(deal.badge) + '</div><div class="absolute bottom-3 right-3 flex gap-1.5"><button type="button" data-action="photo-prev" class="w-8 h-8 rounded-lg bg-[#070e1a]/80 border border-white/15 text-white flex items-center justify-center cursor-pointer"><i data-lucide="chevron-left" class="w-4 h-4"></i></button><button type="button" data-action="photo-next" class="w-8 h-8 rounded-lg bg-[#070e1a]/80 border border-white/15 text-white flex items-center justify-center cursor-pointer"><i data-lucide="chevron-right" class="w-4 h-4"></i></button></div></div>' +
-      '    <div class="p-2.5 flex gap-2 overflow-x-auto no-scrollbar bg-[#091221] border-t border-[#1d2e49]">' + photos.map(function (p, i) { return '<button type="button" data-action="set-photo" data-idx="' + i + '" class="shrink-0 w-16 h-10 rounded-lg overflow-hidden border-2 cursor-pointer ' + (i === st.activePhotoIdx ? 'border-[#06b6d4]' : 'border-transparent opacity-55') + '"><img src="' + S.esc(p.url) + '" alt="" class="w-full h-full object-cover" /></button>'; }).join('') + '</div>' +
-      '  </div>' +
-      '  <div class="dark-triple-card p-4 space-y-3">' +
-      '    <div class="flex flex-wrap items-center justify-between gap-2"><div class="flex items-baseline gap-2"><span class="text-2xl font-extrabold font-mono-num text-white">' + S.esc(deal.priceMain) + '</span><span class="text-xs font-mono-num text-cyan-300">' + S.esc(deal.pricePerM2) + '</span></div>' + S.renderStageDropdown(store, { dark: true, align: 'right', compact: true }) + '</div>' +
+      '  <section class="grid grid-cols-1 md:grid-cols-12 gap-3.5">' +
+      '    <div class="md:col-span-6 dark-triple-card overflow-hidden flex flex-col justify-between">' +
+      '      <div class="relative h-[185px] sm:h-[205px] bg-black"><img src="' + S.esc(activePhoto.url) + '" alt="" data-action="open-lightbox" data-idx="' + st.activePhotoIdx + '" class="w-full h-full object-cover cursor-zoom-in" /><div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#070e1a]/80 border border-cyan-500/40 text-cyan-300 text-[11px] font-bold backdrop-blur-md">' + S.esc(deal.badge) + '</div><div class="absolute bottom-3 right-3 flex gap-1.5"><button type="button" data-action="photo-prev" class="w-8 h-8 rounded-lg bg-[#070e1a]/80 border border-white/15 text-white flex items-center justify-center cursor-pointer"><i data-lucide="chevron-left" class="w-4 h-4"></i></button><button type="button" data-action="photo-next" class="w-8 h-8 rounded-lg bg-[#070e1a]/80 border border-white/15 text-white flex items-center justify-center cursor-pointer"><i data-lucide="chevron-right" class="w-4 h-4"></i></button></div></div>' +
+      '      <div class="p-2 flex gap-1.5 overflow-x-auto no-scrollbar bg-[#091221] border-t border-[#1d2e49]">' + photos.map(function (p, i) { return '<button type="button" data-action="set-photo" data-idx="' + i + '" class="shrink-0 w-12 h-8 rounded-lg overflow-hidden border-2 cursor-pointer ' + (i === st.activePhotoIdx ? 'border-[#06b6d4]' : 'border-transparent opacity-55') + '"><img src="' + S.esc(p.url) + '" alt="" class="w-full h-full object-cover" /></button>'; }).join('') + '</div>' +
+      '    </div>' +
+      '    <div class="md:col-span-6 dark-triple-card p-4 flex flex-col justify-between gap-2.5">' +
+      '      <div class="space-y-2.5">' +
+      '        <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Стоимость</span>' + S.renderStageDropdown(store, { dark: true, align: 'right', compact: true }) + '</div>' +
+      '        <div class="flex flex-wrap items-baseline gap-2"><span class="text-2xl font-extrabold font-mono-num text-white">' + S.esc(deal.priceMain) + '</span><span class="text-xs font-mono-num text-cyan-300">' + S.esc(deal.pricePerM2) + '</span></div>' +
+      '        <div class="grid grid-cols-4 gap-1.5 py-2 border-y border-[#1d2e49] text-center">' +
+      '          <div><div class="text-sm font-extrabold font-mono-num text-white">2</div><div class="text-[10px] text-slate-400">комн</div></div>' +
+      '          <div><div class="text-sm font-extrabold font-mono-num text-white">64</div><div class="text-[10px] text-slate-400">м²</div></div>' +
+      '          <div><div class="text-sm font-extrabold font-mono-num text-white">9/18</div><div class="text-[10px] text-slate-400">эт</div></div>' +
+      '          <div><div class="text-sm font-extrabold font-mono-num text-white">2.85</div><div class="text-[10px] text-slate-400">м</div></div>' +
+      '        </div>' +
+      '      </div>' +
       S.renderMarketBar(store, opts) +
-      '  </div>' +
+      '    </div>' +
+      '  </section>' +
       '  <div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div class="dark-triple-card p-4">' + S.renderOwnerBlock(store, opts) + '</div><div class="dark-triple-card p-4">' + S.renderAgentBlock(store, opts) + '</div></div>' +
       '  <div class="dark-triple-card p-4 space-y-3"><h3 class="text-xs font-extrabold uppercase tracking-wider text-cyan-400">Локация</h3>' + S.renderInteractiveMap(store, Object.assign({}, opts, { heightClass: 'h-52' })) + '</div>' +
       '  <div class="dark-triple-card p-4 space-y-3"><h3 class="text-xs font-extrabold uppercase tracking-wider text-cyan-400">Характеристики</h3>' + S.renderSpecsGroups(store, Object.assign({}, opts, { tabbed: true })) + '</div>' +

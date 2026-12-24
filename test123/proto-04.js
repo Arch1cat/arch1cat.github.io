@@ -30,30 +30,40 @@
     var overviewHtml =
       '<div class="space-y-4">' +
       '  <section class="grid grid-cols-1 xl:grid-cols-12 gap-4">' +
-      '    <div class="xl:col-span-7 dark-carbon-card overflow-hidden">' +
-      '      <div class="relative aspect-[16/10] bg-black">' +
+      '    <div class="xl:col-span-5 dark-carbon-card overflow-hidden flex flex-col">' +
+      '      <div class="relative h-[200px] sm:h-[220px] bg-black">' +
       '        <img src="' + S.esc(activePhoto.url) + '" alt="" data-action="open-lightbox" data-idx="' + st.activePhotoIdx + '" class="w-full h-full object-cover cursor-zoom-in" />' +
       '        <div class="absolute inset-0 bg-gradient-to-t from-[#090c10]/85 via-transparent to-transparent pointer-events-none"></div>' +
       '        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#090c10]/80 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold backdrop-blur-md">' + S.esc(deal.badge) + '</div>' +
       '        <div class="absolute top-3 right-3 flex gap-1.5"><button type="button" data-action="photo-prev" class="w-8 h-8 rounded-lg bg-[#090c10]/80 border border-white/15 text-white flex items-center justify-center cursor-pointer"><i data-lucide="chevron-left" class="w-4 h-4"></i></button><button type="button" data-action="photo-next" class="w-8 h-8 rounded-lg bg-[#090c10]/80 border border-white/15 text-white flex items-center justify-center cursor-pointer"><i data-lucide="chevron-right" class="w-4 h-4"></i></button></div>' +
       '        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-slate-200"><span class="truncate">' + S.esc(activePhoto.caption) + '</span><span class="font-mono-num text-emerald-300 font-bold shrink-0">' + (st.activePhotoIdx + 1) + '/' + photos.length + '</span></div>' +
       '      </div>' +
-      '      <div class="p-2.5 flex gap-2 overflow-x-auto no-scrollbar bg-[#0d1117] border-t border-[#222b38]">' + photos.map(function (p, i) { return '<button type="button" data-action="set-photo" data-idx="' + i + '" class="shrink-0 w-20 h-12 rounded-lg overflow-hidden border-2 transition cursor-pointer ' + (i === st.activePhotoIdx ? 'border-[#10b981]' : 'border-transparent opacity-55 hover:opacity-100') + '"><img src="' + S.esc(p.url) + '" alt="" class="w-full h-full object-cover" /></button>'; }).join('') + '</div>' +
+      '      <div>' +
+      '        <div class="p-2 flex gap-1.5 overflow-x-auto no-scrollbar bg-[#0d1117] border-t border-[#222b38]">' + photos.map(function (p, i) { return '<button type="button" data-action="set-photo" data-idx="' + i + '" class="shrink-0 w-14 h-9 rounded-lg overflow-hidden border-2 transition cursor-pointer ' + (i === st.activePhotoIdx ? 'border-[#10b981]' : 'border-transparent opacity-55 hover:opacity-100') + '"><img src="' + S.esc(p.url) + '" alt="" class="w-full h-full object-cover" /></button>'; }).join('') + '</div>' +
+      '        <div class="px-3 py-2 border-t border-[#222b38] bg-[#0d1117] grid grid-cols-4 text-center">' +
+      '          <div><div class="text-sm font-extrabold font-mono-num text-white">2</div><div class="text-[10px] text-slate-400">комн</div></div>' +
+      '          <div><div class="text-sm font-extrabold font-mono-num text-white">64</div><div class="text-[10px] text-slate-400">м²</div></div>' +
+      '          <div><div class="text-sm font-extrabold font-mono-num text-white">9/18</div><div class="text-[10px] text-slate-400">эт</div></div>' +
+      '          <div><div class="text-sm font-extrabold font-mono-num text-white">2.85</div><div class="text-[10px] text-slate-400">м</div></div>' +
+      '        </div>' +
+      '        <div class="px-3 py-2.5 border-t border-[#222b38] bg-[#0d1117]">' + S.renderMarketBar(store, opts) + '</div>' +
+      '      </div>' +
       '    </div>' +
 
-      '    <div class="xl:col-span-5 space-y-4">' +
-      '      <div class="dark-carbon-card p-5 space-y-3.5">' +
+      '    <div class="xl:col-span-7 space-y-3">' +
+      '      <div class="dark-carbon-card p-4 space-y-2.5">' +
       '        <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Оценка и воронка</span>' + S.renderStageDropdown(store, { dark: true, align: 'right', compact: true }) + '</div>' +
       '        <div class="flex items-baseline gap-2.5 flex-wrap"><span class="text-3xl font-extrabold font-mono-num text-white">' + S.esc(deal.priceMain) + '</span><span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] font-mono-num font-bold">▼ ' + S.esc(deal.priceChange.pct) + '</span></div>' +
-      S.renderMarketBar(store, opts) +
       '        <div class="pt-2 border-t border-[#222b38]">' + S.renderCallCheckBlock(store, Object.assign({}, opts, { compact: true })) + '</div>' +
       '      </div>' +
 
-      '      <div class="dark-carbon-card p-4 space-y-2.5">' +
+      '      <div class="dark-carbon-card p-3.5 space-y-2.5">' +
       '        <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Топ заявки на объект</span><button type="button" data-action="set-tab" data-tab="relations" class="text-[11px] font-bold text-slate-300 hover:text-white cursor-pointer">Все ' + st.leads.length + ' →</button></div>' +
+      '        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">' +
       st.leads.slice(0, 2).map(function (l) {
         return '<div class="p-2.5 rounded-xl bg-[#0d1117] border border-[#222b38] flex items-center justify-between gap-2"><div class="flex items-center gap-2.5 min-w-0">' + S.renderMatchRing(l.match, opts) + '<div class="min-w-0"><div class="text-xs font-extrabold text-white truncate">' + S.esc(l.name) + '</div><div class="text-[11px] text-slate-400 truncate">' + S.esc(l.status) + '</div></div></div><button type="button" data-action="schedule-lead-showing" data-lead="' + S.esc(l.id) + '" class="px-2.5 py-1 rounded-lg bg-[#10b981] text-[#051b14] text-[11px] font-extrabold shrink-0 cursor-pointer">' + (l.showingScheduled ? 'Показ ✓' : 'Показ') + '</button></div>';
       }).join('') +
+      '        </div>' +
       '      </div>' +
       '    </div>' +
       '  </section>' +

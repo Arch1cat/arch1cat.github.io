@@ -31,25 +31,30 @@
     var overviewHtml =
       '<div class="space-y-4">' +
       '  <section class="grid grid-cols-1 xl:grid-cols-12 gap-4">' +
-      '    <div class="xl:col-span-6 relative aspect-[4/3] sm:aspect-[16/11] rounded-[24px] overflow-hidden bg-slate-900 shadow-md">' +
-      '      <img src="' + S.esc(activePhoto.url) + '" alt="" data-action="open-lightbox" data-idx="' + st.activePhotoIdx + '" class="w-full h-full object-cover cursor-zoom-in" />' +
-      '      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/35 pointer-events-none"></div>' +
-      '      <div class="absolute top-3 inset-x-3 flex gap-1">' + photos.map(function (_, i) { return '<button type="button" data-action="set-photo" data-idx="' + i + '" class="h-1 flex-1 rounded-full cursor-pointer ' + (i <= st.activePhotoIdx ? 'bg-white' : 'bg-white/35') + '"></button>'; }).join('') + '</div>' +
-      '      <div class="absolute inset-y-12 left-0 w-1/3 cursor-pointer" data-action="photo-prev"></div>' +
-      '      <div class="absolute inset-y-12 right-0 w-1/3 cursor-pointer" data-action="photo-next"></div>' +
-      '      <div class="absolute bottom-4 inset-x-4 text-white space-y-1">' +
-      '        <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-[11px] font-bold">' + S.esc(deal.badge) + '</span><span class="px-2 py-0.5 rounded-full bg-emerald-500/80 text-[11px] font-bold">м. ' + S.esc(loc.metro) + '</span></div>' +
-      '        <div class="text-xs opacity-90">' + S.esc(activePhoto.caption) + '</div>' +
+      '    <div class="xl:col-span-5 flex flex-col gap-3">' +
+      '      <div class="relative h-[200px] sm:h-[235px] rounded-[22px] overflow-hidden bg-slate-900 shadow-md">' +
+      '        <img src="' + S.esc(activePhoto.url) + '" alt="" data-action="open-lightbox" data-idx="' + st.activePhotoIdx + '" class="w-full h-full object-cover cursor-zoom-in" />' +
+      '        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/35 pointer-events-none"></div>' +
+      '        <div class="absolute top-3 inset-x-3 flex gap-1">' + photos.map(function (_, i) { return '<button type="button" data-action="set-photo" data-idx="' + i + '" class="h-1 flex-1 rounded-full cursor-pointer ' + (i <= st.activePhotoIdx ? 'bg-white' : 'bg-white/35') + '"></button>'; }).join('') + '</div>' +
+      '        <div class="absolute inset-y-12 left-0 w-1/3 cursor-pointer" data-action="photo-prev"></div>' +
+      '        <div class="absolute inset-y-12 right-0 w-1/3 cursor-pointer" data-action="photo-next"></div>' +
+      '        <div class="absolute bottom-4 inset-x-4 text-white space-y-1">' +
+      '          <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-[11px] font-bold">' + S.esc(deal.badge) + '</span><span class="px-2 py-0.5 rounded-full bg-emerald-500/80 text-[11px] font-bold">м. ' + S.esc(loc.metro) + '</span></div>' +
+      '          <div class="text-xs opacity-90">' + S.esc(activePhoto.caption) + '</div>' +
+      '        </div>' +
+      '      </div>' +
+      '      <div class="bg-white rounded-[18px] border border-slate-200/80 p-2 shadow-sm flex items-center gap-1.5 overflow-x-auto no-scrollbar">' +
+      photos.map(function (p, i) { return '<button type="button" data-action="set-photo" data-idx="' + i + '" class="shrink-0 w-14 h-9 rounded-lg overflow-hidden border-2 transition cursor-pointer ' + (i === st.activePhotoIdx ? 'border-emerald-600' : 'border-transparent opacity-60 hover:opacity-100') + '"><img src="' + S.esc(p.url) + '" alt="" class="w-full h-full object-cover" /></button>'; }).join('') +
       '      </div>' +
       '    </div>' +
-      '    <div class="xl:col-span-6 space-y-4">' +
-      '      <div class="bg-white rounded-[22px] border border-slate-200/80 p-5 shadow-sm space-y-3">' +
+      '    <div class="xl:col-span-7 space-y-3">' +
+      '      <div class="bg-white rounded-[22px] border border-slate-200/80 p-4 shadow-sm space-y-2.5">' +
       '        <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Стоимость</span>' + S.renderStageDropdown(store, { dark: false, align: 'right', compact: true }) + '</div>' +
       '        <div class="flex items-baseline gap-2 flex-wrap"><span class="font-outfit text-3xl font-extrabold text-slate-900">' + S.esc(deal.priceMain) + '</span><span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-mono-num font-bold">▼ ' + S.esc(deal.priceChange.pct) + '</span></div>' +
-      '        <div class="grid grid-cols-4 gap-2 py-2.5 border-y border-slate-100 text-center"><div><div class="font-outfit text-lg font-bold">2</div><div class="text-[10.5px] text-slate-500">комн</div></div><div><div class="font-outfit text-lg font-bold">64</div><div class="text-[10.5px] text-slate-500">м²</div></div><div><div class="font-outfit text-lg font-bold">9/18</div><div class="text-[10.5px] text-slate-500">эт</div></div><div><div class="font-outfit text-lg font-bold">2021</div><div class="text-[10.5px] text-slate-500">год</div></div></div>' +
+      '        <div class="grid grid-cols-4 gap-2 py-2 border-y border-slate-100 text-center"><div><div class="font-outfit text-lg font-bold">2</div><div class="text-[10.5px] text-slate-500">комн</div></div><div><div class="font-outfit text-lg font-bold">64</div><div class="text-[10.5px] text-slate-500">м²</div></div><div><div class="font-outfit text-lg font-bold">9/18</div><div class="text-[10.5px] text-slate-500">эт</div></div><div><div class="font-outfit text-lg font-bold">2021</div><div class="text-[10.5px] text-slate-500">год</div></div></div>' +
       S.renderMarketBar(store, opts) +
       '      </div>' +
-      '      <div class="p-4 rounded-[22px] bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-between gap-3 shadow-md">' +
+      '      <div class="p-3.5 rounded-[22px] bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-between gap-3 shadow-md">' +
       '        <div><div class="text-[10.5px] font-bold uppercase tracking-wider text-emerald-100">Ближайший показ</div><div class="text-sm font-extrabold">Завтра, 14:00 · Ирина Мельник</div></div>' +
       '        <button type="button" data-action="set-tab" data-tab="relations" class="px-3 py-1.5 rounded-xl bg-white text-emerald-800 text-xs font-extrabold shrink-0 cursor-pointer">Связи</button>' +
       '      </div>' +
@@ -64,7 +69,7 @@
       '<div class="font-manrope theme-emerald bg-[#f4f6f9] text-slate-900 min-h-[calc(100vh-48px)] p-3 sm:p-4 field-dock-pad flex flex-col lg:flex-row gap-4">' +
       '  <aside class="hidden lg:flex w-64 shrink-0 app-float-sidebar p-3.5 sticky top-16 h-[calc(100vh-80px)] flex-col justify-between gap-3">' +
       '    <div class="flex flex-col gap-1">' +
-      '      <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-slate-900 mb-2"><img src="' + S.esc(photos[0].url) + '" alt="" class="w-full h-full object-cover" /><div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div><div class="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-white text-xs font-extrabold"><span class="font-mono-num">' + S.esc(data.objectNumber) + '</span><span class="font-mono-num">' + S.esc(deal.priceMain) + '</span></div></div>' +
+      '      <div class="relative h-20 rounded-2xl overflow-hidden bg-slate-900 mb-2"><img src="' + S.esc(photos[0].url) + '" alt="" class="w-full h-full object-cover" /><div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div><div class="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-white text-xs font-extrabold"><span class="font-mono-num">' + S.esc(data.objectNumber) + '</span><span class="font-mono-num">' + S.esc(deal.priceMain) + '</span></div></div>' +
       '      <div class="p-2.5 mb-2 rounded-xl bg-slate-50 border border-slate-200/80">' + S.renderCallCheckBlock(store, Object.assign({}, opts, { compact: true })) + '</div>' +
       navItems.map(function (it) {
         var on = st.activeTab === it.id;

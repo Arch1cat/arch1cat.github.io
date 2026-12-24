@@ -32,15 +32,21 @@
       '<div class="space-y-4">' +
       '  <section class="grid grid-cols-1 xl:grid-cols-12 gap-4">' +
       '    <div class="xl:col-span-8 space-y-3">' +
-      '      <div class="dark-cobalt-card overflow-hidden">' +
-      '        <div class="relative aspect-[16/9] bg-black">' +
+      '      <div class="dark-cobalt-card overflow-hidden grid grid-cols-1 md:grid-cols-12">' +
+      '        <div class="md:col-span-7 relative h-[200px] sm:h-[225px] bg-black">' +
       '          <img src="' + S.esc(activePhoto.url) + '" alt="" data-action="open-lightbox" data-idx="' + st.activePhotoIdx + '" class="w-full h-full object-cover cursor-zoom-in" />' +
       '          <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#0b0f1a]/80 border border-blue-500/40 text-blue-200 text-[11px] font-bold backdrop-blur-md">' + S.esc(deal.badge) + '</div>' +
       '          <div class="absolute top-3 right-3 flex gap-1.5"><button type="button" data-action="photo-prev" class="w-8 h-8 rounded-lg bg-[#0b0f1a]/80 border border-white/15 text-white flex items-center justify-center cursor-pointer"><i data-lucide="chevron-left" class="w-4 h-4"></i></button><button type="button" data-action="photo-next" class="w-8 h-8 rounded-lg bg-[#0b0f1a]/80 border border-white/15 text-white flex items-center justify-center cursor-pointer"><i data-lucide="chevron-right" class="w-4 h-4"></i></button></div>' +
       '        </div>' +
-      '        <div class="p-3 flex flex-wrap items-center justify-between gap-4 bg-[#0f1624] border-t border-[#222f47]">' +
-      '          <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-mono-num"><span class="text-white font-bold">2 <span class="text-slate-400 font-normal">комн</span></span><span class="text-white font-bold">64 <span class="text-slate-400 font-normal">м²</span></span><span class="text-white font-bold">9/18 <span class="text-slate-400 font-normal">эт</span></span><span class="text-white font-bold">2.85 <span class="text-slate-400 font-normal">м</span></span><span class="text-emerald-400 font-bold">' + data.marketBenchmark.deltaPct + '% vs рынок</span></div>' +
-      '          <div class="flex gap-1.5">' + photos.map(function (p, i) { return '<button type="button" data-action="set-photo" data-idx="' + i + '" class="w-10 h-7 rounded overflow-hidden border-2 cursor-pointer ' + (i === st.activePhotoIdx ? 'border-[#3b82f6]' : 'border-transparent opacity-50') + '"><img src="' + S.esc(p.url) + '" alt="" class="w-full h-full object-cover" /></button>'; }).join('') + '</div>' +
+      '        <div class="md:col-span-5 p-3 bg-[#0f1624] border-t md:border-t-0 md:border-l border-[#222f47] flex flex-col justify-between gap-2.5">' +
+      '          <div class="grid grid-cols-3 gap-1.5">' + photos.map(function (p, i) { return '<button type="button" data-action="set-photo" data-idx="' + i + '" class="h-12 w-full rounded-lg overflow-hidden border-2 transition cursor-pointer ' + (i === st.activePhotoIdx ? 'border-[#3b82f6]' : 'border-transparent opacity-55 hover:opacity-100') + '"><img src="' + S.esc(p.url) + '" alt="" class="w-full h-full object-cover" /></button>'; }).join('') + '</div>' +
+      '          <div class="grid grid-cols-2 gap-1.5 text-xs font-mono-num">' +
+      '            <div class="px-2.5 py-1.5 rounded-lg bg-[#0b0f1a] border border-[#222f47]"><span class="text-white font-bold">2</span> <span class="text-slate-400">комн</span></div>' +
+      '            <div class="px-2.5 py-1.5 rounded-lg bg-[#0b0f1a] border border-[#222f47]"><span class="text-white font-bold">64</span> <span class="text-slate-400">м²</span></div>' +
+      '            <div class="px-2.5 py-1.5 rounded-lg bg-[#0b0f1a] border border-[#222f47]"><span class="text-white font-bold">9/18</span> <span class="text-slate-400">эт</span></div>' +
+      '            <div class="px-2.5 py-1.5 rounded-lg bg-[#0b0f1a] border border-[#222f47]"><span class="text-white font-bold">2.85</span> <span class="text-slate-400">м</span></div>' +
+      '          </div>' +
+      '          <div class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] font-mono-num font-bold text-center">' + data.marketBenchmark.deltaPct + '% vs рынок</div>' +
       '        </div>' +
       '      </div>' +
       '      <div class="dark-cobalt-card p-5 space-y-3"><h3 class="text-xs font-extrabold uppercase tracking-wider text-blue-400">Адрес и карта</h3><p class="text-xs text-slate-300">' + S.esc(loc.shortAddress) + '</p>' + S.renderInteractiveMap(store, Object.assign({}, opts, { heightClass: 'h-56' })) + '</div>' +
