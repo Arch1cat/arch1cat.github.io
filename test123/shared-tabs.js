@@ -1172,7 +1172,6 @@
       { id: 'go_rel', label: 'Открыть раздел «Связи и воронка»', icon: 'link-2', hint: 'Вкладка' },
       { id: 'go_feed', label: 'Открыть раздел «Лента / Стрічка»', icon: 'activity', hint: 'Вкладка' },
       { id: 'go_pres', label: 'Открыть конструктор PDF-презентации', icon: 'presentation', hint: 'Вкладка' },
-      { id: 'toggle_deal', label: 'Переключить режим Аренда / Продажа', icon: 'repeat', hint: 'Сделка' },
       { id: 'toggle_safe', label: 'Переключить «Режим клиента»', icon: 'eye-off', hint: 'Приватность' },
       { id: 'copy_link', label: 'Скопировать демо-ссылку объекта', icon: 'copy', hint: 'Действие' }
     ];

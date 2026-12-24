@@ -35,7 +35,6 @@
         '</button>';
     }).join('');
 
-    var isRent = st.dealMode === 'rent';
     var curIdx = PROTO_ORDER.indexOf(st.proto);
     var prevId = PROTO_ORDER[(curIdx - 1 + PROTO_ORDER.length) % PROTO_ORDER.length];
     var nextId = PROTO_ORDER[(curIdx + 1) % PROTO_ORDER.length];
@@ -61,10 +60,6 @@
       '  <div class="flex items-center gap-1.5 shrink-0 order-2 sm:order-3">' +
       '    <button type="button" data-action="toggle-all-protos" class="h-7 px-2 rounded-lg border border-white/15 bg-white/10 hover:bg-white/20 text-slate-100 text-[11px] font-bold inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"><i data-lucide="layout-grid" class="w-3 h-3"></i><span>Все 10</span></button>' +
       '    <button type="button" data-action="toggle-cmd-palette" title="Команды (Ctrl+K)" class="hidden md:inline-flex h-7 px-2 rounded-lg border border-white/15 bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] font-mono-num font-bold items-center gap-1 whitespace-nowrap cursor-pointer">⌘K</button>' +
-      '    <div class="inline-flex p-0.5 rounded-lg bg-white/10 border border-white/10">' +
-      '      <button type="button" data-action="set-deal-mode" data-mode="rent" class="h-6 px-2 rounded-md text-[10.5px] font-bold transition cursor-pointer whitespace-nowrap ' + (isRent ? 'bg-white text-slate-950' : 'text-slate-300 hover:text-white') + '">Аренда</button>' +
-      '      <button type="button" data-action="set-deal-mode" data-mode="sale" class="h-6 px-2 rounded-md text-[10.5px] font-bold transition cursor-pointer whitespace-nowrap ' + (!isRent ? 'bg-white text-slate-950' : 'text-slate-300 hover:text-white') + '">Продажа</button>' +
-      '    </div>' +
       '    <button type="button" data-action="toggle-info" title="Что изменено?" class="hidden sm:inline-flex items-center justify-center h-7 w-7 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-slate-200 cursor-pointer"><i data-lucide="info" class="w-3.5 h-3.5"></i></button>' +
       '  </div>' +
       '</div>'
@@ -128,7 +123,6 @@
       case 'go_rel': store.setTab('relations'); break;
       case 'go_feed': store.setTab('feed'); break;
       case 'go_pres': store.setTab('presentation'); break;
-      case 'toggle_deal': store.setDealMode(store.getState().dealMode === 'rent' ? 'sale' : 'rent'); break;
       case 'toggle_safe':
         if (store.getState().proto !== 'p6' && store.getState().proto !== 'p8') store.setProto('p6');
         store.toggleClientSafe();
@@ -157,7 +151,6 @@
     e.preventDefault();
     switch (action) {
       case 'set-proto': store.setProto(actionEl.getAttribute('data-proto')); break;
-      case 'set-deal-mode': store.setDealMode(actionEl.getAttribute('data-mode')); break;
       case 'toggle-info': store.toggleInfoModal(); break;
       case 'close-info': store.toggleInfoModal(false); break;
       case 'toggle-all-protos': store.toggleAllProtos(); break;
