@@ -4,102 +4,113 @@
   var S = window.CRM_SHARED;
   window.CRM_PROTOS = window.CRM_PROTOS || {};
 
-  // 03 · Pure Light App (Detached Floating White Sidebar + Royal Blue)
+  // 03 · Executive Action-Bar (Unified Sticky Top Action Strip + Clean Daylight Workspace)
   window.CRM_PROTOS.p3 = function renderProto03(store) {
     var st = store.getState();
     var data = store.getData();
     var deal = store.getDeal();
     var loc = data.location;
     var photos = data.photos;
-    var activePhoto = photos[st.activePhotoIdx] || photos[0];
-    var owner = data.owners[0];
+    var cover = photos[st.coverPhotoIdx || 0] || photos[0];
     var topLead = st.leads[0];
-    var openTasks = st.tasks.filter(function (t) { return !t.done; }).length;
-    var opts = { dark: false, accent: 'blue', radius: 'rounded-2xl' };
-    var relCount = st.leads.length + st.deals.length + openTasks;
-
-    var navItems = [
-      { id: 'detail', label: 'Обзор', icon: 'layout-dashboard' },
-      { id: 'relations', label: 'Связи', icon: 'link-2', count: relCount },
-      { id: 'feed', label: 'Лента', icon: 'activity', count: st.feed.length },
-      { id: 'presentation', label: 'Презентация', icon: 'presentation' },
-      { id: 'ads', label: 'Реклама', icon: 'megaphone' },
-      { id: 'access', label: 'Доступ', icon: 'shield' }
-    ];
-
+    var owner = data.owners[0];
+    var counts = S.getNavCounts(store);
+    var opts = { dark: false, accent: 'cobalt', radius: 'rounded-xl' };
     var secondary = S.renderSecondaryTab(store, opts);
+    var missed = st.call.consecutiveMissed;
 
-    var overviewHtml =
+    var summaryHtml =
       '<div class="space-y-4">' +
       '  <section class="grid grid-cols-1 xl:grid-cols-12 gap-4">' +
-      '    <div class="xl:col-span-5 bg-white rounded-[20px] border border-slate-200/80 overflow-hidden shadow-sm flex flex-col">' +
-      '      <div class="relative h-[200px] sm:h-[220px] bg-slate-200">' +
-      '        <img src="' + S.esc(activePhoto.url) + '" alt="" data-action="open-lightbox" data-idx="' + st.activePhotoIdx + '" class="w-full h-full object-cover cursor-zoom-in" />' +
-      '        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-slate-900 text-[11px] font-bold shadow">' + S.esc(deal.badge) + '</div>' +
-      '        <div class="absolute top-3 right-3 flex gap-1.5"><button type="button" data-action="photo-prev" class="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow flex items-center justify-center cursor-pointer"><i data-lucide="chevron-left" class="w-4 h-4"></i></button><button type="button" data-action="photo-next" class="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow flex items-center justify-center cursor-pointer"><i data-lucide="chevron-right" class="w-4 h-4"></i></button></div>' +
-      '        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-xs"><span class="px-2.5 py-1 rounded-full bg-slate-950/65 backdrop-blur-md">' + S.esc(activePhoto.caption) + '</span><span class="px-2.5 py-1 rounded-full bg-slate-950/65 font-mono-num font-bold">' + (st.activePhotoIdx + 1) + '/' + photos.length + '</span></div>' +
+      '    <div class="xl:col-span-5 flex flex-col gap-2.5">' +
+      '      <div class="grid grid-cols-2 gap-2">' +
+      '        <div class="col-span-2 relative h-[175px] sm:h-[190px] rounded-2xl overflow-hidden bg-slate-200 cursor-pointer group" data-action="open-lightbox" data-idx="0">' +
+      '          <img src="' + S.esc(cover.url) + '" alt="" class="w-full h-full object-cover transition duration-500 group-hover:scale-[1.02]" />' +
+      '          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none"></div>' +
+      '          <div class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-white/95 text-slate-900 text-[11px] font-bold shadow-sm">' + S.esc(deal.badge) + '</div>' +
+      '          <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white text-xs font-semibold"><span>' + S.esc(cover.caption) + '</span><span class="px-2 py-0.5 rounded bg-slate-950/75 font-mono-num text-[11px]">' + photos.length + ' фото</span></div>' +
+      '        </div>' +
+      [1, 2].map(function (idx) {
+        return '<div class="relative h-[74px] sm:h-[80px] rounded-xl overflow-hidden bg-slate-200 cursor-pointer group" data-action="open-lightbox" data-idx="' + idx + '"><img src="' + S.esc(photos[idx].url) + '" alt="" class="w-full h-full object-cover transition duration-300 group-hover:scale-[1.04]" />' +
+          (idx === 2 ? '<div class="absolute inset-0 bg-slate-950/50 flex items-center justify-center text-white text-xs font-extrabold font-mono-num">+' + (photos.length - 3) + ' фото</div>' : '') + '</div>';
+      }).join('') +
       '      </div>' +
-      '      <div class="p-2 flex gap-1.5 overflow-x-auto no-scrollbar">' + photos.map(function (p, i) { return '<button type="button" data-action="set-photo" data-idx="' + i + '" class="shrink-0 w-14 h-9 rounded-lg overflow-hidden border-2 transition cursor-pointer ' + (i === st.activePhotoIdx ? 'border-[#043f88]' : 'border-transparent opacity-60 hover:opacity-100') + '"><img src="' + S.esc(p.url) + '" alt="" class="w-full h-full object-cover" /></button>'; }).join('') + '</div>' +
-      '      <div class="px-3 py-2.5 border-t border-slate-100">' + S.renderMarketBar(store, opts) + '</div>' +
+      '      <div class="surface-card p-3">' + S.renderMarketBar(store, opts) + '</div>' +
       '    </div>' +
 
-      '    <div class="xl:col-span-7 bg-white rounded-[20px] border border-slate-200/80 p-4 shadow-sm flex flex-col justify-between gap-3">' +
-      '      <div class="space-y-3">' +
-      '        <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Стоимость</span>' + S.renderStageDropdown(store, { dark: false, align: 'right', compact: true }) + '</div>' +
-      '        <div><div class="flex items-baseline gap-2 flex-wrap"><span class="font-outfit text-3xl font-extrabold text-slate-900 tabular-nums">' + S.esc(deal.priceMain) + '</span>' + (deal.priceSuffix ? '<span class="text-xs text-slate-500">' + S.esc(deal.priceSuffix) + '</span>' : '') + '<span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-mono-num font-bold">▼ ' + S.esc(deal.priceChange.pct) + '</span></div>' +
-      '          <div class="flex flex-wrap gap-1.5 mt-2 text-xs font-mono-num"><span class="px-2 py-0.5 rounded-lg bg-blue-50 text-[#043f88] font-bold">' + S.esc(deal.pricePerM2) + '</span>' + deal.conversions.map(function (c) { return '<span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700">' + S.esc(c.value) + '</span>'; }).join('') + '</div></div>' +
-      '        <div class="grid grid-cols-4 gap-2 py-2 border-y border-slate-100 text-center">' +
-      '          <div><div class="font-outfit text-lg font-bold">2</div><div class="text-[10.5px] text-slate-500">комн</div></div>' +
-      '          <div><div class="font-outfit text-lg font-bold">64</div><div class="text-[10.5px] text-slate-500">м²</div></div>' +
-      '          <div><div class="font-outfit text-lg font-bold">9/18</div><div class="text-[10.5px] text-slate-500">эт</div></div>' +
-      '          <div><div class="font-outfit text-lg font-bold">2.85</div><div class="text-[10.5px] text-slate-500">м</div></div>' +
+      '    <div class="xl:col-span-7 surface-card p-5 flex flex-col justify-between gap-4">' +
+      '      <div class="space-y-3.5">' +
+      '        <div class="flex flex-wrap items-center justify-between gap-2">' +
+      '          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Финансы и паспорт объекта</span>' +
+      '          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ' + (missed >= 3 ? 'bg-rose-50 border-rose-200 text-rose-700' : missed > 0 ? 'bg-amber-50 border-amber-200 text-amber-800' : 'bg-emerald-50 border-emerald-200 text-emerald-700') + '">' + (missed > 0 ? ('Недозвон ' + missed + '/5') : ('Прозвон ок · ' + st.call.lastCalledAt)) + '</span>' +
       '        </div>' +
+      '        <div class="flex flex-wrap items-baseline gap-2.5"><span class="text-3xl font-extrabold font-mono-num text-slate-900">' + S.esc(deal.priceMain) + '</span><span class="text-xs text-slate-500">' + S.esc(deal.priceSuffix) + '</span><span class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-mono-num font-bold">▼ ' + S.esc(deal.priceChange.pct) + '</span></div>' +
+      '        <div class="flex flex-wrap gap-1.5 text-xs font-mono-num"><span class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#1d4ed8] font-bold">' + S.esc(deal.pricePerM2) + '</span>' + deal.conversions.map(function (c) { return '<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">' + S.esc(c.code) + ' ' + S.esc(c.value) + '</span>'; }).join('') + '</div>' +
+      '        <div class="grid grid-cols-4 gap-2 py-3 border-y border-slate-100 text-center">' +
+      '          <div><div class="text-lg font-extrabold font-mono-num">2</div><div class="text-[11px] text-slate-500">комн</div></div>' +
+      '          <div><div class="text-lg font-extrabold font-mono-num">64</div><div class="text-[11px] text-slate-500">м² общ</div></div>' +
+      '          <div><div class="text-lg font-extrabold font-mono-num">9/18</div><div class="text-[11px] text-slate-500">этаж</div></div>' +
+      '          <div><div class="text-lg font-extrabold font-mono-num">2.85</div><div class="text-[11px] text-slate-500">м пот</div></div>' +
+      '        </div>' +
+      '        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600"><i data-lucide="key-round" class="w-4 h-4 text-[#1d4ed8] shrink-0"></i><span>' + S.esc(data.keysAndViewing.keysLocation) + '</span><span class="text-slate-300">·</span><span>' + S.esc(data.keysAndViewing.viewingWindow) + '</span></div>' +
       '      </div>' +
-      '      <div class="pt-2 border-t border-slate-100">' + S.renderCallCheckBlock(store, Object.assign({}, opts, { compact: true })) + '</div>' +
+      '      <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100">' +
+      '        <button type="button" data-action="set-tab" data-tab="info" class="h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">Об объекте →</button>' +
+      '        <button type="button" data-action="set-tab" data-tab="media" class="h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">Медиа (' + counts.media + ') →</button>' +
+      '        <button type="button" data-action="set-tab" data-tab="location" class="h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">Локация →</button>' +
+      '      </div>' +
       '    </div>' +
       '  </section>' +
 
       '  <section class="grid grid-cols-1 md:grid-cols-3 gap-4">' +
-      '    <div class="bg-white rounded-[20px] border border-slate-200/80 p-4 shadow-sm">' + S.renderOwnerBlock(store, opts) + '</div>' +
-      '    <div class="bg-white rounded-[20px] border border-slate-200/80 p-4 shadow-sm">' + S.renderAgentBlock(store, opts) + '</div>' +
-      '    <div class="bg-white rounded-[20px] border border-slate-200/80 p-4 shadow-sm flex flex-col justify-between gap-3">' +
+      '    <div class="surface-card p-4">' + S.renderOwnerBlock(store, opts) + '</div>' +
+      '    <div class="surface-card p-4">' + S.renderAgentBlock(store, opts) + '</div>' +
+      '    <div class="surface-card p-4 flex flex-col justify-between gap-3">' +
       '      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Горячий лид</div>' +
-      '      <div class="flex items-center gap-3">' + S.renderMatchRing(topLead.match, opts) + '<div class="min-w-0"><div class="text-xs font-extrabold truncate">' + S.esc(topLead.name) + '</div><div class="text-[11px] text-slate-500">' + S.esc(topLead.status) + '</div></div></div>' +
-      '      <button type="button" data-action="set-tab" data-tab="relations" class="tap-btn h-8 rounded-xl bg-[#043f88] text-white text-xs font-bold cursor-pointer">Открыть Связи (' + relCount + ')</button>' +
+      '      <div class="flex items-center gap-3">' + S.renderMatchRing(topLead.match, opts) + '<div class="min-w-0"><div class="text-xs font-extrabold truncate">' + S.esc(topLead.name) + '</div><div class="text-[11px] text-slate-500">Завтра, 14:00 · #D-418</div></div></div>' +
+      '      <button type="button" data-action="set-tab" data-tab="relations" class="tap-btn h-8 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-bold cursor-pointer">Открыть Связи (' + counts.relations + ')</button>' +
       '    </div>' +
       '  </section>' +
 
-      '  <section class="grid grid-cols-1 xl:grid-cols-12 gap-4">' +
-      '    <div class="xl:col-span-7 bg-white rounded-[20px] border border-slate-200/80 p-5 shadow-sm space-y-4"><h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Локация и описание</h3><p class="text-xs font-semibold text-slate-700">' + S.esc(loc.shortAddress) + '</p>' + S.renderInteractiveMap(store, Object.assign({}, opts, { heightClass: 'h-56' })) + '<p class="text-[13.5px] leading-relaxed text-slate-700">' + S.esc(deal.description) + '</p></div>' +
-      '    <div class="xl:col-span-5 bg-white rounded-[20px] border border-slate-200/80 p-5 shadow-sm space-y-4"><h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Характеристики</h3>' + S.renderSpecsGroups(store, Object.assign({}, opts, { tabbed: true })) + '<div class="pt-3 border-t border-slate-100">' + S.renderViewsWidget(store, opts) + '</div></div>' +
+      '  <section class="surface-card p-4 space-y-2.5">' +
+      '    <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-slate-800">Локация · ' + S.esc(loc.compactAddress) + '</span><button type="button" data-action="set-tab" data-tab="location" class="text-[11px] font-bold text-[#1d4ed8] hover:underline cursor-pointer">Карта и аналоги ЖК →</button></div>' +
+      S.renderInteractiveMap(store, Object.assign({}, opts, { heightClass: 'h-48' })) +
       '  </section>' +
-      '  <div class="bg-white rounded-[20px] border border-slate-200/80 p-4 shadow-sm">' + S.renderAuditFooter(store, opts) + '</div>' +
       '</div>';
 
     return (
-      '<div class="font-jakarta bg-[#eff3f8] text-slate-900 min-h-[calc(100vh-48px)] p-3 sm:p-4 flex flex-col lg:flex-row gap-4">' +
-      '  <aside class="lg:w-64 shrink-0 app-float-sidebar p-3.5 lg:sticky lg:top-16 lg:h-[calc(100vh-80px)] flex lg:flex-col justify-between gap-3">' +
-      '    <div class="flex lg:flex-col gap-1 overflow-x-auto no-scrollbar w-full">' +
-      '      <div class="hidden lg:block mb-3 space-y-2.5">' +
-      '        <div class="relative h-20 rounded-xl overflow-hidden bg-slate-200"><img src="' + S.esc(photos[0].url) + '" alt="" class="w-full h-full object-cover" /><span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-slate-950/75 text-white font-mono-num text-[10.5px] font-bold">' + S.esc(data.objectNumber) + '</span></div>' +
-      '        <button type="button" data-action="demo-toast" data-msg="Звонок владельцу ' + S.esc(owner.phone) + '" class="w-full h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-between px-3 cursor-pointer"><span class="inline-flex items-center gap-1.5 truncate"><i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i><span class="truncate">' + S.esc(owner.name.split(' ')[0]) + '</span></span><span class="font-mono-num text-[10.5px] text-slate-500">Вызов</span></button>' +
+      '<div class="font-manrope theme-blue bg-[#f4f7fa] text-slate-900 min-h-[calc(100vh-48px)] flex flex-col lg:flex-row">' +
+      '  <aside class="lg:w-[238px] shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-slate-200/90 lg:sticky lg:top-12 lg:h-[calc(100vh-48px)] flex lg:flex-col justify-between p-3 gap-2 overflow-y-auto slim-scroll">' +
+      '    <div class="flex lg:flex-col gap-2 w-full">' +
+      '      <div class="hidden lg:block p-2.5 rounded-xl bg-blue-50/70 border border-blue-200/70 space-y-1.5">' +
+      '        <div class="flex items-center justify-between"><span class="font-mono-num text-xs font-extrabold text-[#1d4ed8]">' + S.esc(data.objectNumber) + '</span><span class="text-[11px] font-mono-num font-bold text-slate-800">' + S.esc(deal.priceMain) + '</span></div>' +
+      '        <div class="text-[11px] text-slate-600 truncate">ЖК «Парковый Квартал»</div>' +
       '      </div>' +
-      navItems.map(function (it) {
-        var on = st.activeTab === it.id;
-        return '<button type="button" data-action="set-tab" data-tab="' + it.id + '" class="h-10 px-3 rounded-xl inline-flex items-center justify-between gap-2 text-xs font-bold whitespace-nowrap shrink-0 transition cursor-pointer ' + (on ? 'bg-[#043f88] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100') + '"><span class="inline-flex items-center gap-2"><i data-lucide="' + it.icon + '" class="w-4 h-4 shrink-0"></i><span>' + it.label + '</span></span>' + (it.count != null ? '<span class="font-mono-num text-[10.5px] px-1.5 py-0.5 rounded-full ' + (on ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600') + '">' + it.count + '</span>' : '') + '</button>';
-      }).join('') +
+      S.renderGroupedNav(store, { accent: 'cobalt', navStyle: 'pill' }) +
       '    </div>' +
-      '    <div class="hidden lg:block pt-3 border-t border-slate-100 space-y-2">' +
-      '      <button type="button" data-action="toggle-cmd-palette" class="w-full h-8 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold flex items-center justify-between px-3 cursor-pointer"><span>Команды</span><kbd class="font-mono-num text-[10px]">⌘K</kbd></button>' +
-      '      <button type="button" data-action="demo-toast" data-msg="Редактор #904 (демо)" class="tap-btn w-full h-9 rounded-xl bg-[#043f88] hover:bg-[#03326c] text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"><i data-lucide="pencil" class="w-3.5 h-3.5"></i><span>Редактировать</span></button>' +
+      '    <div class="hidden lg:block pt-2.5 border-t border-slate-100">' +
+      '      <button type="button" data-action="toggle-cmd-palette" class="w-full h-8 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 text-[11.5px] font-semibold flex items-center justify-between px-2.5 cursor-pointer"><span>Команды</span><kbd class="font-mono-num text-[10px]">⌘K</kbd></button>' +
       '    </div>' +
       '  </aside>' +
-      '  <div class="flex-1 min-w-0 space-y-4">' +
-      '    <header class="bg-white rounded-[20px] border border-slate-200/80 px-4 sm:px-5 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">' +
-      '      <div class="min-w-0 flex-1"><h1 class="text-sm sm:text-lg font-extrabold text-slate-900 truncate">' + S.esc(deal.title) + '</h1><p class="text-xs text-slate-500 truncate">' + S.esc(loc.compactAddress) + ' · м. ' + S.esc(loc.metro) + '</p></div>' +
-      '      <div class="flex items-center gap-2 shrink-0"><button type="button" data-action="copy-link" class="h-8 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"><i data-lucide="link-2" class="w-3.5 h-3.5"></i><span>Ссылка</span></button>' + S.renderActionsMenu(store, { dark: false }) + '</div>' +
+
+      '  <div class="flex-1 min-w-0 flex flex-col">' +
+      '    <header class="bg-white border-b border-slate-200/90 sticky top-12 z-30 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5 shadow-sm">' +
+      '      <div class="min-w-0 flex-1"><h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">' + S.esc(deal.title) + '</h1><p class="text-[11px] text-slate-500 truncate">' + S.esc(loc.compactAddress) + ' · м. ' + S.esc(loc.metro) + '</p></div>' +
+      '      <div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
+      S.renderStageDropdown(store, { dark: false, align: 'right', compact: true }) +
+      '        <button type="button" data-action="call-reached" class="tap-btn h-8 px-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"><i data-lucide="phone-call" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Дозвонился</span></button>' +
+      '        <button type="button" data-action="call-missed" class="tap-btn h-8 px-2.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"><i data-lucide="phone-missed" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Недозвон</span></button>' +
+      '        <button type="button" data-action="demo-toast" data-msg="Звонок владельцу ' + S.esc(owner.phone) + '" class="tap-btn h-8 px-2.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"><i data-lucide="phone" class="w-3.5 h-3.5 text-[#1d4ed8]"></i><span class="hidden md:inline">Позвонить</span></button>' +
+      '        <button type="button" data-action="demo-toast" data-msg="Редактор #904 (демо)" class="tap-btn h-8 px-3 rounded-lg bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"><i data-lucide="pencil" class="w-3 h-3"></i><span class="hidden md:inline">Изменить</span></button>' +
+      S.renderActionsMenu(store, { dark: false }) +
+      '      </div>' +
       '    </header>' +
-      (secondary !== null ? '<div class="bg-white rounded-[20px] border border-slate-200/80 p-5 sm:p-6 shadow-sm">' + secondary + '</div>' : overviewHtml) +
+
+      '    <main class="flex-1 min-w-0 p-4 sm:p-6">' +
+      '      <div class="max-w-[1360px] mx-auto">' +
+      (secondary !== null ? '<div class="surface-card p-5 sm:p-6">' + secondary + '</div>' : summaryHtml) +
+      '      </div>' +
+      '    </main>' +
       '  </div>' +
       '</div>'
     );

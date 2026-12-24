@@ -11,17 +11,18 @@
   }
 
   var ACCENTS = {
-    blue: { btn: 'bg-[#043f88] hover:bg-[#03326c] text-white', text: 'text-[#043f88]', hex: '#043f88', soft: 'bg-blue-50 text-[#043f88] border-blue-200' },
-    cobalt: { btn: 'bg-[#3b82f6] hover:bg-[#2563eb] text-white', text: 'text-[#3b82f6]', hex: '#3b82f6', soft: 'bg-blue-500/15 text-blue-300 border-blue-500/35' },
-    gold: { btn: 'bg-[#d4af7a] hover:bg-[#e0c08f] text-[#070d18]', text: 'text-[#d4af7a]', hex: '#d4af7a', soft: 'bg-[#d4af7a]/15 text-[#e6c694] border-[#d4af7a]/35' },
-    jade: { btn: 'bg-[#10b981] hover:bg-[#059669] text-[#051b14]', text: 'text-[#10b981]', hex: '#10b981', soft: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35' },
-    orange: { btn: 'bg-[#ea580c] hover:bg-[#c2410c] text-white', text: 'text-[#fb923c]', hex: '#ea580c', soft: 'bg-orange-500/15 text-orange-300 border-orange-500/35' },
-    cyan: { btn: 'bg-[#06b6d4] hover:bg-[#0891b2] text-[#061820]', text: 'text-[#22d3ee]', hex: '#06b6d4', soft: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35' },
-    teal: { btn: 'bg-[#0f766e] hover:bg-[#0d625b] text-white', text: 'text-[#0f766e]', hex: '#0f766e', soft: 'bg-teal-50 text-[#0f766e] border-teal-200' },
-    terracotta: { btn: 'bg-[#c2410c] hover:bg-[#9a3412] text-white', text: 'text-[#c2410c]', hex: '#c2410c', soft: 'bg-orange-50 text-[#c2410c] border-orange-200' },
-    emerald: { btn: 'bg-[#059669] hover:bg-[#047857] text-white', text: 'text-[#059669]', hex: '#059669', soft: 'bg-emerald-50 text-[#059669] border-emerald-200' },
-    sapphire: { btn: 'bg-[#1e40af] hover:bg-[#1e3a8a] text-white', text: 'text-[#1e40af]', hex: '#1e40af', soft: 'bg-blue-50 text-[#1e40af] border-blue-200' },
-    steel: { btn: 'bg-[#0369a1] hover:bg-[#075985] text-white', text: 'text-[#0369a1]', hex: '#0369a1', soft: 'bg-sky-50 text-[#0369a1] border-sky-200' }
+    blue: { btn: 'bg-[#043f88] hover:bg-[#03326c] text-white', text: 'text-[#043f88]', hex: '#043f88', soft: 'bg-blue-50 text-[#043f88] border-blue-200', bar: 'border-[#043f88]' },
+    cobalt: { btn: 'bg-[#1d4ed8] hover:bg-[#1e40af] text-white', text: 'text-[#1d4ed8]', hex: '#1d4ed8', soft: 'bg-blue-50 text-[#1d4ed8] border-blue-200', bar: 'border-[#1d4ed8]' },
+    indigo: { btn: 'bg-[#4338ca] hover:bg-[#3730a3] text-white', text: 'text-[#4338ca]', hex: '#4338ca', soft: 'bg-indigo-50 text-[#4338ca] border-indigo-200', bar: 'border-[#4338ca]' },
+    gold: { btn: 'bg-[#d4af7a] hover:bg-[#e0c08f] text-[#070d18]', text: 'text-[#d4af7a]', hex: '#d4af7a', soft: 'bg-[#d4af7a]/15 text-[#e6c694] border-[#d4af7a]/35', bar: 'border-[#d4af7a]' },
+    jade: { btn: 'bg-[#059669] hover:bg-[#047857] text-white', text: 'text-[#059669]', hex: '#059669', soft: 'bg-emerald-50 text-[#059669] border-emerald-200', bar: 'border-[#059669]' },
+    orange: { btn: 'bg-[#c2410c] hover:bg-[#9a3412] text-white', text: 'text-[#c2410c]', hex: '#c2410c', soft: 'bg-orange-50 text-[#c2410c] border-orange-200', bar: 'border-[#c2410c]' },
+    cyan: { btn: 'bg-[#0284c7] hover:bg-[#0369a1] text-white', text: 'text-[#0284c7]', hex: '#0284c7', soft: 'bg-sky-50 text-[#0284c7] border-sky-200', bar: 'border-[#0284c7]' },
+    teal: { btn: 'bg-[#0f766e] hover:bg-[#0d625b] text-white', text: 'text-[#0f766e]', hex: '#0f766e', soft: 'bg-teal-50 text-[#0f766e] border-teal-200', bar: 'border-[#0f766e]' },
+    terracotta: { btn: 'bg-[#c2410c] hover:bg-[#9a3412] text-white', text: 'text-[#c2410c]', hex: '#c2410c', soft: 'bg-orange-50 text-[#c2410c] border-orange-200', bar: 'border-[#c2410c]' },
+    emerald: { btn: 'bg-[#059669] hover:bg-[#047857] text-white', text: 'text-[#059669]', hex: '#059669', soft: 'bg-emerald-50 text-[#059669] border-emerald-200', bar: 'border-[#059669]' },
+    sapphire: { btn: 'bg-[#1e40af] hover:bg-[#1e3a8a] text-white', text: 'text-[#1e40af]', hex: '#1e40af', soft: 'bg-blue-50 text-[#1e40af] border-blue-200', bar: 'border-[#1e40af]' },
+    steel: { btn: 'bg-[#0369a1] hover:bg-[#075985] text-white', text: 'text-[#0369a1]', hex: '#0369a1', soft: 'bg-sky-50 text-[#0369a1] border-sky-200', bar: 'border-[#0369a1]' }
   };
 
   function themeClasses(opts) {
@@ -779,9 +780,7 @@
       { id: 'DEALS', label: 'Сделки', count: st.deals.length },
       { id: 'LEADS', label: 'Заявки', count: st.leads.length },
       { id: 'TASKS', label: 'Задачи', count: openTasks },
-      { id: 'PROPOSALS', label: 'Предложения', count: st.proposals.length },
-      { id: 'PEERS', label: 'ЖК', count: data.complexPeers.length },
-      { id: 'DOCS', label: 'Документы', count: data.documents.length }
+      { id: 'PROPOSALS', label: 'Предложения', count: st.proposals.length }
     ];
 
     function show(key) { return rf === 'ALL' || rf === key; }
@@ -926,7 +925,7 @@
           '<span>' + p.label + '</span><span class="font-mono-num text-[10.5px] opacity-75">' + p.count + '</span></button>';
       }).join('') +
       '  </div>' +
-      dealsHtml + leadsHtml + tasksAndProposals + peersHtml + docsHtml +
+      dealsHtml + leadsHtml + tasksAndProposals +
       '</div>'
     );
   }
@@ -1016,20 +1015,24 @@
   }
 
   /* =====================================================================
-     UPGRADED РЕКЛАМА (v2)
+     UPGRADED РЕКЛАМА И АНАЛИТИКА (v4)
      ===================================================================== */
   function renderAdsTab(store, opts) {
     var st = store.getState();
     var mb = store.getData().marketBenchmark;
     var th = themeClasses(opts);
     return (
-      '<div class="space-y-4">' +
-      '  <div class="' + th.subCardCls + ' p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
-      '    <div class="space-y-1 flex-1">' +
-      '      <div class="flex items-center justify-between text-xs"><span class="font-extrabold ' + th.titleText + '">Готовность карточки к выгрузке</span><span class="font-mono-num font-extrabold ' + th.accentText + '">' + mb.readinessPct + '%</span></div>' +
-      '      <div class="h-2 rounded-full overflow-hidden ' + (th.dark ? 'bg-slate-800' : 'bg-slate-200') + '"><div class="h-full rounded-full" style="width:' + mb.readinessPct + '%;background:' + th.accentHex + '"></div></div>' +
+      '<div class="space-y-5">' +
+      '  <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">' +
+      '    <div class="xl:col-span-7 ' + th.subCardCls + ' p-4 flex flex-col justify-between gap-4">' +
+      '      <div class="space-y-2">' +
+      '        <div class="flex items-center justify-between text-xs"><span class="font-extrabold ' + th.titleText + '">Готовность карточки к выгрузке</span><span class="font-mono-num font-extrabold ' + th.accentText + '">' + mb.readinessPct + '%</span></div>' +
+      '        <div class="h-2.5 rounded-full overflow-hidden bg-slate-200"><div class="h-full rounded-full transition-all" style="width:' + mb.readinessPct + '%;background:' + th.accentHex + '"></div></div>' +
+      '        <div class="flex flex-wrap gap-2 pt-1 text-[11px] font-semibold text-emerald-700"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200"><i data-lucide="check" class="w-3 h-3"></i>6 фото HD</span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200"><i data-lucide="check" class="w-3 h-3"></i>Видео 2:14</span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200"><i data-lucide="check" class="w-3 h-3"></i>Геометка</span></div>' +
+      '      </div>' +
+      '      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t ' + th.divider + ' text-[11px] ' + th.mutedText + '"><span class="inline-flex items-center gap-1.5"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>Синхронизировано ' + esc(mb.lastSync) + '</span><span>В рекламе: <strong class="' + th.titleText + '">' + mb.daysOnMarket + ' дн.</strong></span></div>' +
       '    </div>' +
-      '    <div class="text-[11px] ' + th.mutedText + ' shrink-0 flex items-center gap-1.5"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>Синхронизировано ' + esc(mb.lastSync) + '</span></div>' +
+      '    <div class="xl:col-span-5 ' + th.subCardCls + ' p-4">' + renderViewsWidget(store, opts) + '</div>' +
       '  </div>' +
       '  <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">' +
       st.ads.map(function (ad) {
@@ -1040,7 +1043,7 @@
           '      <div class="flex items-center gap-2"><span class="text-xs font-extrabold ' + th.titleText + '">' + esc(ad.name) + '</span><span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ' + (ad.enabled ? toneBadgeStyles('emerald', th.dark) : toneBadgeStyles('slate', th.dark)) + '">' + (ad.enabled ? 'Вкл.' : 'Выкл.') + '</span></div>' +
           '      <p class="text-[11.5px] leading-snug ' + th.mutedText + '">' + esc(ad.desc) + '</p>' +
           '    </div>' +
-          '    <button type="button" data-action="toggle-ad" data-ad="' + esc(ad.id) + '" aria-pressed="' + (ad.enabled ? 'true' : 'false') + '" class="relative w-10 h-6 rounded-full transition-colors shrink-0 cursor-pointer ' + (ad.enabled ? 'bg-emerald-500' : (th.dark ? 'bg-slate-700' : 'bg-slate-300')) + '"><span class="absolute top-1 left-1 w-4 h-4 rounded-full bg-white shadow transition-transform ' + (ad.enabled ? 'translate-x-4' : '') + '"></span></button>' +
+          '    <button type="button" data-action="toggle-ad" data-ad="' + esc(ad.id) + '" aria-pressed="' + (ad.enabled ? 'true' : 'false') + '" class="relative w-10 h-6 rounded-full transition-colors shrink-0 cursor-pointer ' + (ad.enabled ? 'bg-emerald-500' : 'bg-slate-300') + '"><span class="absolute top-1 left-1 w-4 h-4 rounded-full bg-white shadow transition-transform ' + (ad.enabled ? 'translate-x-4' : '') + '"></span></button>' +
           '  </div>' +
           '  <div class="flex items-center justify-between gap-2 pt-2 border-t ' + th.divider + ' text-[11px]">' +
           '    <div class="flex items-center gap-3 font-mono-num ' + th.mutedText + '"><span>Просм.: <strong class="' + th.titleText + '">' + ad.views + '</strong></span><span>CTR: <strong class="' + th.titleText + '">' + esc(ad.ctr) + '</strong></span></div>' +
@@ -1052,6 +1055,346 @@
       }).join('') +
       '  </div></div>'
     );
+  }
+
+  /* =====================================================================
+     NEW v4 MODULAR SECTIONS
+     ===================================================================== */
+  function getNavCounts(store) {
+    var st = store.getState();
+    var data = store.getData();
+    var openTasks = st.tasks.filter(function (t) { return !t.done; }).length;
+    return {
+      media: data.photos.length + data.documents.length,
+      relations: st.leads.length + st.deals.length + openTasks,
+      feed: st.feed.length
+    };
+  }
+
+  function renderGroupedNav(store, opts) {
+    opts = opts || {};
+    var st = store.getState();
+    var groups = store.getData().navGroups;
+    var counts = getNavCounts(store);
+    var ac = ACCENTS[opts.accent] || ACCENTS.blue;
+    var activeTab = opts.activeTab || st.activeTab;
+    var navStyle = opts.navStyle || 'soft';
+    var hideIds = opts.hideIds || [];
+    var safe = !!opts.safe;
+
+    function itemCls(on) {
+      if (navStyle === 'pill') {
+        return on
+          ? ac.btn + ' shadow-sm border border-transparent'
+          : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950 border border-transparent';
+      }
+      if (navStyle === 'bar') {
+        return on
+          ? 'bg-slate-100/90 text-slate-950 border-l-2 ' + ac.bar + ' rounded-l-none'
+          : 'text-slate-600 hover:bg-slate-50 hover:text-slate-950 border-l-2 border-transparent rounded-l-none';
+      }
+      return on
+        ? ac.soft + ' border font-bold shadow-sm'
+        : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-950 border border-transparent';
+    }
+
+    function countBadgeCls(on) {
+      if (navStyle === 'pill' && on) return 'bg-white/20 text-white';
+      return on ? 'bg-white text-slate-800 border border-slate-200/80' : 'bg-slate-100 text-slate-500';
+    }
+
+    var desktopHtml = groups.map(function (grp) {
+      var visible = grp.items.filter(function (it) {
+        if (hideIds.indexOf(it.id) !== -1) return false;
+        if (safe && it.private) return false;
+        return true;
+      });
+      if (!visible.length) return '';
+      return (
+        '<div class="' + (grp.title ? 'pt-2.5' : '') + ' space-y-0.5">' +
+        (grp.title ? '<div class="px-2.5 pb-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">' + esc(grp.title) + '</div>' : '') +
+        visible.map(function (it) {
+          var on = activeTab === it.id;
+          var cnt = it.countKey ? counts[it.countKey] : null;
+          return (
+            '<button type="button" data-action="set-tab" data-tab="' + it.id + '" ' +
+            'class="w-full h-8 px-2.5 rounded-lg inline-flex items-center justify-between gap-2 text-[12px] font-semibold whitespace-nowrap transition cursor-pointer ' + itemCls(on) + '">' +
+            '  <span class="inline-flex items-center gap-2 min-w-0"><i data-lucide="' + it.icon + '" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate">' + esc(it.label) + '</span></span>' +
+            (cnt != null ? '<span class="font-mono-num text-[10px] font-bold px-1.5 py-0.5 rounded-md shrink-0 ' + countBadgeCls(on) + '">' + cnt + '</span>' : '') +
+            '</button>'
+          );
+        }).join('') +
+        '</div>'
+      );
+    }).join('');
+
+    var flatItems = [];
+    groups.forEach(function (grp) {
+      grp.items.forEach(function (it) {
+        if (hideIds.indexOf(it.id) !== -1) return;
+        if (safe && it.private) return;
+        flatItems.push(it);
+      });
+    });
+
+    var mobileHtml =
+      '<div class="flex lg:hidden gap-1 overflow-x-auto no-scrollbar w-full py-0.5">' +
+      flatItems.map(function (it) {
+        var on = activeTab === it.id;
+        var cnt = it.countKey ? counts[it.countKey] : null;
+        return (
+          '<button type="button" data-action="set-tab" data-tab="' + it.id + '" ' +
+          'class="h-8 px-2.5 rounded-lg inline-flex items-center gap-1.5 text-[11.5px] font-bold whitespace-nowrap shrink-0 transition cursor-pointer ' + itemCls(on) + '">' +
+          '<i data-lucide="' + it.icon + '" class="w-3.5 h-3.5 shrink-0"></i>' +
+          '<span>' + esc(it.shortLabel) + '</span>' +
+          (cnt != null ? '<span class="font-mono-num text-[10px] opacity-80">' + cnt + '</span>' : '') +
+          '</button>'
+        );
+      }).join('') +
+      '</div>';
+
+    return (opts.desktopOnly ? '' : mobileHtml) +
+      '<div class="hidden lg:flex lg:flex-col w-full">' + desktopHtml + '</div>';
+  }
+
+  function renderObjectInfoTab(store, opts) {
+    var st = store.getState();
+    var data = store.getData();
+    var deal = store.getDeal();
+    var th = themeClasses(opts);
+    var safe = !!(opts && opts.safe);
+    var descMode = safe ? 'public' : (st.descMode || 'public');
+
+    var kpis = [
+      { label: 'Комнат', val: '2', sub: 'Раздельная + студия' },
+      { label: 'Общая площадь', val: '64 м²', sub: 'Бизнес-планировка' },
+      { label: 'Жилая / кухня', val: '36 / 14', sub: 'м² по техпаспорту' },
+      { label: 'Этаж', val: '9 / 18', sub: '2 лифта в секции' },
+      { label: 'Потолки', val: '2.85 м', sub: 'Панорамные окна' },
+      { label: 'Дом', val: '2021', sub: 'Бизнес-класс' }
+    ];
+
+    return (
+      '<div class="space-y-5">' +
+      '  <section class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2.5">' +
+      kpis.map(function (k) {
+        return (
+          '<div class="' + th.subCardCls + ' p-3 space-y-0.5">' +
+          '  <div class="text-[10.5px] font-semibold ' + th.mutedText + '">' + esc(k.label) + '</div>' +
+          '  <div class="text-lg font-extrabold font-mono-num ' + th.titleText + ' leading-tight">' + esc(k.val) + '</div>' +
+          '  <div class="text-[10.5px] ' + th.mutedText + ' truncate">' + esc(k.sub) + '</div>' +
+          '</div>'
+        );
+      }).join('') +
+      '  </section>' +
+
+      '  <section class="space-y-2.5">' +
+      '    <div class="flex flex-wrap items-center justify-between gap-2">' +
+      '      <h4 class="text-xs font-extrabold uppercase tracking-wider ' + th.titleText + ' flex items-center gap-1.5"><i data-lucide="align-left" class="w-4 h-4 ' + th.accentText + '"></i>Описание объекта</h4>' +
+      (!safe
+        ? '<div class="inline-flex p-0.5 rounded-lg bg-slate-100 border border-slate-200">' +
+          '  <button type="button" data-action="set-desc-mode" data-mode="public" class="px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition ' + (descMode === 'public' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800') + '">Для клиента</button>' +
+          '  <button type="button" data-action="set-desc-mode" data-mode="internal" class="px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition ' + (descMode === 'internal' ? 'bg-amber-500 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800') + '">Служебная заметка</button>' +
+          '</div>'
+        : '') +
+      '    </div>' +
+      (descMode === 'internal' && !safe
+        ? '<div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 space-y-1.5">' +
+          '  <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5"></i>Только для агентов (не попадает в PDF и рекламу)</div>' +
+          '  <p class="text-[13px] leading-relaxed">' + esc(data.internalDescription) + '</p>' +
+          '</div>'
+        : '<div class="' + th.subCardCls + ' p-4"><p class="text-[13.5px] leading-relaxed max-w-[75ch] ' + th.bodyText + '">' + esc(deal.description) + '</p></div>') +
+      '  </section>' +
+
+      '  <section class="space-y-3">' +
+      '    <h4 class="text-xs font-extrabold uppercase tracking-wider ' + th.titleText + ' flex items-center gap-1.5"><i data-lucide="sliders-horizontal" class="w-4 h-4 ' + th.accentText + '"></i>Технические характеристики</h4>' +
+      renderSpecsGroups(store, Object.assign({}, opts, { flat: false })) +
+      '  </section>' +
+
+      '  <section class="space-y-3">' +
+      '    <h4 class="text-xs font-extrabold uppercase tracking-wider ' + th.titleText + ' flex items-center gap-1.5"><i data-lucide="zap" class="w-4 h-4 ' + th.accentText + '"></i>Автономность и удобства</h4>' +
+      '    <div class="' + th.subCardCls + ' p-4">' + renderAmenitiesBlock(store, opts) + '</div>' +
+      '  </section>' +
+      '</div>'
+    );
+  }
+
+  function renderMediaFilesTab(store, opts) {
+    var st = store.getState();
+    var data = store.getData();
+    var th = themeClasses(opts);
+    var safe = !!(opts && opts.safe);
+    var pf = st.photoFilter || 'all';
+
+    var counts = {
+      all: data.photos.length,
+      interior: data.photos.filter(function (p) { return p.group === 'interior'; }).length,
+      facade: data.photos.filter(function (p) { return p.group === 'facade'; }).length
+    };
+
+    var filtered = data.photos.map(function (p, idx) { return { p: p, idx: idx }; }).filter(function (x) {
+      return pf === 'all' || x.p.group === pf;
+    });
+
+    return (
+      '<div class="space-y-5">' +
+      '  <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b ' + th.divider + '">' +
+      '    <div class="flex flex-wrap gap-1.5">' +
+      [{ id: 'all', l: 'Все фото', c: counts.all }, { id: 'interior', l: 'Интерьер', c: counts.interior }, { id: 'facade', l: 'Фасад и ЖК', c: counts.facade }].map(function (f) {
+        var on = pf === f.id;
+        return '<button type="button" data-action="set-photo-filter" data-filter="' + f.id + '" class="h-8 px-3 rounded-lg text-xs font-bold border inline-flex items-center gap-1.5 cursor-pointer transition ' +
+          (on ? th.btnPrimary + ' border-transparent' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50') + '"><span>' + f.l + '</span><span class="font-mono-num text-[10.5px] opacity-80">' + f.c + '</span></button>';
+      }).join('') +
+      '    </div>' +
+      '    <div class="flex items-center gap-2">' +
+      '      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold"><i data-lucide="video" class="w-3.5 h-3.5 ' + th.accentText + '"></i>Видеообзор · ' + esc(data.videoDuration) + ' · Full HD</span>' +
+      '      <button type="button" data-action="open-lightbox" data-idx="' + st.activePhotoIdx + '" class="tap-btn h-8 px-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i><span>Слайдшоу</span></button>' +
+      '    </div>' +
+      '  </div>' +
+
+      '  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">' +
+      filtered.map(function (item) {
+        var isCover = item.idx === (st.coverPhotoIdx || 0);
+        return (
+          '<article class="' + th.subCardCls + ' overflow-hidden flex flex-col justify-between group">' +
+          '  <div class="relative h-40 bg-slate-200 overflow-hidden cursor-zoom-in" data-action="open-lightbox" data-idx="' + item.idx + '">' +
+          '    <img src="' + esc(item.p.url) + '" alt="' + esc(item.p.caption) + '" class="w-full h-full object-cover transition duration-300 group-hover:scale-[1.03]" />' +
+          '    <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10.5px] font-mono-num font-bold ' + (isCover ? th.btnPrimary : 'bg-slate-950/75 text-white') + '">' + (isCover ? 'Обложка' : ('#' + (item.idx + 1))) + '</span>' +
+          '  </div>' +
+          '  <div class="p-3 flex items-center justify-between gap-2">' +
+          '    <span class="text-xs font-semibold truncate ' + th.titleText + '">' + esc(item.p.caption) + '</span>' +
+          (isCover
+            ? '<span class="text-[10.5px] font-bold text-emerald-700 shrink-0 inline-flex items-center gap-1"><i data-lucide="check" class="w-3 h-3"></i>Активна</span>'
+            : '<button type="button" data-action="set-cover-photo" data-idx="' + item.idx + '" class="px-2 py-1 rounded-md border border-slate-200 bg-white hover:bg-slate-100 text-[10.5px] font-bold text-slate-700 shrink-0 cursor-pointer">Сделать обложкой</button>') +
+          '  </div>' +
+          '</article>'
+        );
+      }).join('') +
+      '  </div>' +
+
+      (!safe
+        ? '<section class="space-y-3 pt-2 border-t ' + th.divider + '">' +
+          '  <div class="flex items-center justify-between"><h4 class="text-xs font-extrabold uppercase tracking-wider ' + th.titleText + ' flex items-center gap-1.5"><i data-lucide="folder-check" class="w-4 h-4 ' + th.accentText + '"></i>Документы собственности</h4><span class="text-[11px] font-semibold text-emerald-700 inline-flex items-center gap-1"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i>Проверены</span></div>' +
+          renderDocumentsBlock(store, opts) +
+          '</section>'
+        : '') +
+      '</div>'
+    );
+  }
+
+  function renderLocationTab(store, opts) {
+    var data = store.getData();
+    var loc = data.location;
+    var th = themeClasses(opts);
+    var safe = !!(opts && opts.safe);
+
+    var addrRows = safe
+      ? [
+          { l: 'Город', v: loc.city },
+          { l: 'Район', v: loc.district },
+          { l: 'Метро', v: loc.metro + ' · ' + loc.metroWalk },
+          { l: 'Ориентир', v: loc.landmark }
+        ]
+      : [
+          { l: 'Город / область', v: loc.city + ', ' + loc.region },
+          { l: 'Район', v: loc.district },
+          { l: 'Улица и дом', v: loc.street + ', ' + loc.house },
+          { l: 'Подъезд / квартира', v: 'Подъезд ' + loc.entrance + ', кв. ' + loc.apartment },
+          { l: 'Индекс', v: loc.postalCode },
+          { l: 'Метро', v: 'м. ' + loc.metro + ' (' + loc.metroWalk + ')' }
+        ];
+
+    return (
+      '<div class="space-y-5">' +
+      '  <section class="space-y-3">' +
+      '    <div class="flex flex-wrap items-center justify-between gap-2">' +
+      '      <div><h4 class="text-xs font-extrabold uppercase tracking-wider ' + th.titleText + '">Карта и инфраструктура</h4><p class="text-xs ' + th.mutedText + ' mt-0.5">' + esc(safe ? (loc.city + ', ' + loc.district) : loc.shortAddress) + '</p></div>' +
+      (!safe ? '<button type="button" data-action="copy-text" data-text="' + esc(loc.shortAddress) + '" data-msg="Полный адрес скопирован" class="tap-btn h-8 px-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"><i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Скопировать адрес</span></button>' : '') +
+      '    </div>' +
+      renderInteractiveMap(store, Object.assign({}, opts, { heightClass: 'h-72' })) +
+      renderPoiList(store, opts) +
+      '  </section>' +
+
+      '  <section class="' + th.subCardCls + ' p-4 space-y-2.5">' +
+      '    <h4 class="text-xs font-extrabold uppercase tracking-wider ' + th.titleText + '">Структурированный адрес</h4>' +
+      '    <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">' +
+      addrRows.map(function (r) {
+        return '<div class="p-2.5 rounded-lg bg-white border border-slate-200/80"><dt class="text-[10.5px] ' + th.mutedText + '">' + esc(r.l) + '</dt><dd class="text-xs font-bold ' + th.titleText + ' mt-0.5">' + esc(r.v) + '</dd></div>';
+      }).join('') +
+      '    </dl>' +
+      '  </section>' +
+
+      (!safe
+        ? '<section class="space-y-3"><h4 class="text-xs font-extrabold uppercase tracking-wider ' + th.titleText + ' flex items-center gap-1.5"><i data-lucide="building-2" class="w-4 h-4 ' + th.accentText + '"></i>Аналоги в ЖК «Парковый Квартал»</h4>' + renderComplexPeers(store, opts) + '</section>'
+        : '') +
+      '</div>'
+    );
+  }
+
+  function renderContactsCallTab(store, opts) {
+    var st = store.getState();
+    var data = store.getData();
+    var kv = data.keysAndViewing;
+    var th = themeClasses(opts);
+    var callLogs = st.feed.filter(function (ev) { return ev.type === 'CALL'; });
+
+    return (
+      '<div class="grid grid-cols-1 xl:grid-cols-12 gap-5">' +
+      '  <div class="xl:col-span-7 space-y-4">' +
+      '    <section class="' + th.subCardCls + ' p-4 space-y-3">' +
+      '      <div class="flex items-center justify-between"><h4 class="text-xs font-extrabold uppercase tracking-wider ' + th.titleText + '">Собственники объекта</h4><span class="text-[11px] font-semibold ' + th.mutedText + '">2 контакта</span></div>' +
+      data.owners.map(function (o, i) {
+        return (
+          '<div class="p-3 rounded-xl bg-white border border-slate-200/80 flex flex-wrap items-center justify-between gap-3 ' + (i === 0 ? '' : '') + '">' +
+          '  <div class="flex items-center gap-3 min-w-0">' +
+          '    <div class="w-9 h-9 rounded-full shrink-0 flex items-center justify-center text-xs font-extrabold ' + (o.isPrimary ? acSoftOrFallback(opts) : 'bg-slate-100 text-slate-700') + '">' + esc(o.initials) + '</div>' +
+          '    <div class="min-w-0"><div class="text-xs font-extrabold ' + th.titleText + ' truncate">' + esc(o.name) + ' <span class="font-normal ' + th.mutedText + '">· ' + esc(o.role) + '</span></div><div class="text-xs font-mono-num font-bold ' + th.titleText + ' mt-0.5">' + esc(o.phone) + '</div></div>' +
+          '  </div>' +
+          '  <div class="flex items-center gap-1.5">' +
+          '    <button type="button" data-action="copy-text" data-text="' + esc(o.phone) + '" data-msg="Телефон скопирован" class="h-7 px-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 cursor-pointer">Копия</button>' +
+          renderMessengerIcons(o.phone, opts) +
+          '  </div>' +
+          '</div>'
+        );
+      }).join('') +
+      '    </section>' +
+
+      '    <section class="' + th.subCardCls + ' p-4 space-y-2.5">' +
+      '      <h4 class="text-xs font-extrabold uppercase tracking-wider ' + th.titleText + ' flex items-center gap-1.5"><i data-lucide="key-round" class="w-4 h-4 ' + th.accentText + '"></i>Ключи и условия показа</h4>' +
+      '      <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+      [
+        { l: 'Где ключи', v: kv.keysLocation },
+        { l: 'Окна показов', v: kv.viewingWindow },
+        { l: 'Уведомление', v: kv.advanceNotice },
+        { l: 'Торг и условия', v: kv.bargainPolicy },
+        { l: 'Питомцы', v: kv.petsPolicy }
+      ].map(function (r) {
+        return '<div class="p-2.5 rounded-lg bg-white border border-slate-200/80"><dt class="text-[10.5px] ' + th.mutedText + '">' + esc(r.l) + '</dt><dd class="text-xs font-bold ' + th.titleText + ' mt-0.5">' + esc(r.v) + '</dd></div>';
+      }).join('') +
+      '      </dl>' +
+      '    </section>' +
+
+      '    <section class="' + th.subCardCls + ' p-4">' + renderAgentBlock(store, opts) + '</section>' +
+      '  </div>' +
+
+      '  <div class="xl:col-span-5 space-y-4">' +
+      '    <section class="' + th.subCardCls + ' p-4">' + renderCallCheckBlock(store, opts) + '</section>' +
+      '    <section class="' + th.subCardCls + ' p-4 space-y-2.5">' +
+      '      <div class="flex items-center justify-between"><h4 class="text-xs font-extrabold uppercase tracking-wider ' + th.titleText + '">История прозвонов</h4><span class="font-mono-num text-[11px] font-bold ' + th.mutedText + '">' + callLogs.length + '</span></div>' +
+      (callLogs.length
+        ? '<div class="space-y-2">' + callLogs.map(function (ev) {
+            return '<div class="p-2.5 rounded-lg bg-white border border-slate-200/80 space-y-1"><div class="flex items-center justify-between gap-2"><span class="text-xs font-bold ' + th.titleText + '">' + esc(ev.title) + '</span><span class="font-mono-num text-[10.5px] ' + th.mutedText + '">' + esc(ev.time) + '</span></div><p class="text-[11.5px] ' + th.mutedText + '">' + esc(ev.desc) + '</p></div>';
+          }).join('') + '</div>'
+        : '<div class="py-4 text-center text-xs ' + th.mutedText + '">Звонков пока нет</div>') +
+      '    </section>' +
+      '  </div>' +
+      '</div>'
+    );
+  }
+
+  function acSoftOrFallback(opts) {
+    var ac = ACCENTS[(opts && opts.accent) || 'blue'] || ACCENTS.blue;
+    return ac.soft + ' border';
   }
 
   function renderAccessTab(store, opts) {
@@ -1152,14 +1495,14 @@
       );
     }
     return (
-      '<div class="fixed inset-0 z-[96] bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4" data-action="close-all-protos-backdrop">' +
-      '  <div class="bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-2xl max-w-5xl w-full p-5 sm:p-6 space-y-5 max-h-[88vh] overflow-y-auto slim-scroll">' +
+      '<div class="fixed inset-0 z-[96] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4" data-action="close-all-protos-backdrop">' +
+      '  <div role="dialog" aria-modal="true" aria-label="Выбор прототипа" class="bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-2xl max-w-5xl w-full p-5 sm:p-6 space-y-5 max-h-[88vh] overflow-y-auto slim-scroll">' +
       '    <div class="flex items-center justify-between gap-3">' +
-      '      <div><h3 class="text-base font-extrabold">10 App-Shell прототипов (семейство #p4)</h3><p class="text-xs text-slate-500 mt-0.5">Все с боковым меню-приложением, чётким разделением по разделам и кнопкам</p></div>' +
+      '      <div><h3 class="text-base font-extrabold">10 светлых App-Shell прототипов (v4 · модульная архитектура)</h3><p class="text-xs text-slate-500 mt-0.5">Единая структура 1+3+3+3 · разные схемы навигации, инспекторов и расположения кнопок</p></div>' +
       '      <button type="button" data-action="close-all-protos" aria-label="Закрыть" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>' +
       '    </div>' +
-      groupGrid('dark', 'Тёмные апп-интерфейсы (01, 04, 05, 07, 09)') +
-      groupGrid('light', 'Светлые и гибридные апп-интерфейсы (02, 03, 06, 08, 10)') +
+      groupGrid('cockpit', 'Командные кокпиты с боковыми панелями (01, 02, 05, 08, 09)') +
+      groupGrid('modular', 'Сфокусированные апп-оболочки (03, 04, 06, 07, 10)') +
       '  </div></div>'
     );
   }
@@ -1167,11 +1510,18 @@
   function getCmdItems(store) {
     var data = store.getData();
     var items = [
+      { id: 'go_detail', label: 'Перейти: Сводка объекта', icon: 'layout-dashboard', hint: 'Раздел' },
+      { id: 'go_info', label: 'Перейти: Об объекте (параметры и описание)', icon: 'file-sliders', hint: 'Объект' },
+      { id: 'go_media', label: 'Перейти: Медиа и файлы (фото, видео, БТИ)', icon: 'images', hint: 'Объект' },
+      { id: 'go_location', label: 'Перейти: Локация (карта, POI, аналоги в ЖК)', icon: 'map-pin', hint: 'Объект' },
+      { id: 'go_contacts', label: 'Перейти: Контакты, ключи и прозвон', icon: 'phone-call', hint: 'Работа' },
+      { id: 'go_rel', label: 'Перейти: Связи, сделка #D-418 и заявки', icon: 'link-2', hint: 'Работа' },
+      { id: 'go_feed', label: 'Перейти: Лента событий и чат OLX', icon: 'activity', hint: 'Работа' },
+      { id: 'go_pres', label: 'Перейти: Конструктор PDF-презентации', icon: 'presentation', hint: 'Продвижение' },
+      { id: 'go_ads', label: 'Перейти: Реклама и аналитика просмотров', icon: 'bar-chart-3', hint: 'Продвижение' },
+      { id: 'go_access', label: 'Перейти: Доступ и история', icon: 'shield', hint: 'Продвижение' },
       { id: 'call_ok', label: 'Зафиксировать: Дозвонился', icon: 'phone-call', hint: 'Прозвон' },
       { id: 'call_miss', label: 'Зафиксировать: Недозвон', icon: 'phone-missed', hint: 'Прозвон' },
-      { id: 'go_rel', label: 'Открыть раздел «Связи и воронка»', icon: 'link-2', hint: 'Вкладка' },
-      { id: 'go_feed', label: 'Открыть раздел «Лента / Стрічка»', icon: 'activity', hint: 'Вкладка' },
-      { id: 'go_pres', label: 'Открыть конструктор PDF-презентации', icon: 'presentation', hint: 'Вкладка' },
       { id: 'toggle_safe', label: 'Переключить «Режим клиента»', icon: 'eye-off', hint: 'Приватность' },
       { id: 'copy_link', label: 'Скопировать демо-ссылку объекта', icon: 'copy', hint: 'Действие' }
     ];
@@ -1211,6 +1561,10 @@
 
   function renderSecondaryTab(store, opts) {
     var tab = store.getState().activeTab;
+    if (tab === 'info') return renderObjectInfoTab(store, opts);
+    if (tab === 'media') return renderMediaFilesTab(store, opts);
+    if (tab === 'location') return renderLocationTab(store, opts);
+    if (tab === 'contacts') return renderContactsCallTab(store, opts);
     if (tab === 'feed') return renderFeedTab(store, opts);
     if (tab === 'relations') return renderRelationsTab(store, opts);
     if (tab === 'presentation') return renderPresentationTab(store, opts);
@@ -1223,6 +1577,8 @@
     esc: esc,
     themeClasses: themeClasses,
     toneBadgeStyles: toneBadgeStyles,
+    getNavCounts: getNavCounts,
+    renderGroupedNav: renderGroupedNav,
     renderMatchRing: renderMatchRing,
     renderSparkline: renderSparkline,
     renderMarketBar: renderMarketBar,
@@ -1240,6 +1596,10 @@
     renderDocumentsBlock: renderDocumentsBlock,
     renderComplexPeers: renderComplexPeers,
     renderAuditFooter: renderAuditFooter,
+    renderObjectInfoTab: renderObjectInfoTab,
+    renderMediaFilesTab: renderMediaFilesTab,
+    renderLocationTab: renderLocationTab,
+    renderContactsCallTab: renderContactsCallTab,
     renderFeedTab: renderFeedTab,
     renderRelationsTab: renderRelationsTab,
     renderPresentationTab: renderPresentationTab,

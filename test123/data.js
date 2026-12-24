@@ -558,125 +558,177 @@
     ]
   };
 
+  var KEYS_AND_VIEWING = {
+    keysLocation: 'Консьерж, 2-й подъезд (под расписку)',
+    viewingWindow: 'Будни 17:00–20:30 · Выходные по согласованию',
+    advanceNotice: 'Предупреждать за 2 часа',
+    bargainPolicy: 'Возможен аргументированный торг до 23 500 UAH',
+    petsPolicy: 'Воспитанный кот / небольшая собака (двойной залог)'
+  };
+
+  var INTERNAL_DESCRIPTION =
+    'Служебная заметка агента: собственник Андрей улетает в командировку с 28.12 по 05.01, на это время все показы через сособственника Марину и консьержа. Коммунальные зимой ~2 400 UAH. При оплате за 3 месяца готов уступить 1 000 UAH/мес.';
+
+  var NAV_GROUPS = [
+    {
+      id: 'overview',
+      title: '',
+      icon: 'layout-dashboard',
+      items: [
+        { id: 'detail', label: 'Сводка', shortLabel: 'Сводка', icon: 'layout-dashboard', group: 'overview' }
+      ]
+    },
+    {
+      id: 'object',
+      title: 'Объект',
+      icon: 'building-2',
+      items: [
+        { id: 'info', label: 'Об объекте', shortLabel: 'Объект', icon: 'file-sliders', group: 'object' },
+        { id: 'media', label: 'Медиа и файлы', shortLabel: 'Медиа', icon: 'images', countKey: 'media', group: 'object' },
+        { id: 'location', label: 'Локация', shortLabel: 'Локация', icon: 'map-pin', group: 'object' }
+      ]
+    },
+    {
+      id: 'work',
+      title: 'Работа',
+      icon: 'briefcase',
+      items: [
+        { id: 'contacts', label: 'Контакты и прозвон', shortLabel: 'Контакты', icon: 'phone-call', group: 'work', private: true },
+        { id: 'relations', label: 'Связи и сделки', shortLabel: 'Связи', icon: 'link-2', countKey: 'relations', group: 'work', private: true },
+        { id: 'feed', label: 'Лента', shortLabel: 'Лента', icon: 'activity', countKey: 'feed', group: 'work', private: true }
+      ]
+    },
+    {
+      id: 'promo',
+      title: 'Продвижение',
+      icon: 'megaphone',
+      items: [
+        { id: 'presentation', label: 'Презентация', shortLabel: 'PDF', icon: 'presentation', group: 'promo' },
+        { id: 'ads', label: 'Реклама и аналитика', shortLabel: 'Реклама', icon: 'bar-chart-3', group: 'promo', private: true },
+        { id: 'access', label: 'Доступ и история', shortLabel: 'Доступ', icon: 'shield', group: 'promo', private: true }
+      ]
+    }
+  ];
+
   var PROTO_META = {
     p1: {
-      id: 'p1', num: '01', group: 'dark', themeTag: 'Тёмный', shortName: 'Midnight Gold',
-      title: 'Midnight Gold (эталон #p4)',
-      subtitle: 'Navy #070D18 + Champagne Bronze',
-      accentHex: '#d4af7a',
+      id: 'p1', num: '01', group: 'cockpit', themeTag: '3-колонки', shortName: 'Yotei Command',
+      title: 'Yotei Command (3-колонки + Action Rail)',
+      subtitle: 'Светлый #F3F6FB · Royal Blue · правая панель действий',
+      accentHex: '#043f88',
       changes: [
-        'Твой любимый #p4 в доведённом до идеала виде: тёмный сайдбар с превью объекта, живым этапом и счётчиками.',
-        'Hero 60/40 с кино-галереей, рыночным индексом цены (-6.6% выгоднее рынка), автономностью и прозвоном.',
-        'Ниже — сбалансированная 8/4 сетка с тёмной картой, характеристиками, контактами и документами.',
-        'Полная тёмная тема для обновлённых Связей (золотые match rings) и чат-ленты.'
+        'Сгруппированное меню 1+3+3+3 слева (Сводка, Объект, Работа, Продвижение) без пустой дыры под кнопками.',
+        'Липкая правая панель быстрых действий (312px) с ценой, этапом, прозвоном и владельцем — видна на любом разделе.',
+        'Компактная Сводка на 1 экран: Double-Bezel фото, рынок, 4 KPI, горячий лид, мини-карта и кнопки перехода.',
+        'Чёткая типографика Onest + JetBrains Mono с тинтованными тенями.'
       ]
     },
     p2: {
-      id: 'p2', num: '02', group: 'light', themeTag: 'Гибрид', shortName: 'Hybrid Pro',
-      title: 'Hybrid Pro (Dark Rail + Light Canvas)',
-      subtitle: 'Тёмный Navy сайдбар + светлая рабочая зона',
-      accentHex: '#043f88',
+      id: 'p2', num: '02', group: 'cockpit', themeTag: 'Инспектор', shortName: 'Linear Light',
+      title: 'Linear Light (Свойства справа)',
+      subtitle: 'Белоснежный SaaS · Emerald · узкий Property Inspector',
+      accentHex: '#059669',
       changes: [
-        'Контрастный премиальный гибрид: левое меню как в тёмном приложении, а контент максимально светлый и читаемый.',
-        'В сайдбаре: обложка, этап, вертикальное меню, быстрая кнопка звонка владельцу, ⌘K и «Редактировать».',
-        'Вместо обычной галереи — архитектурная фото-мозаика 1+3 рядом с белой карточкой цены и прозвона.',
-        'Идеальный компромисс для тех, кто любит боковое меню #p4, но работает днём на светлых экранах.'
+        'Максимально чистый SaaS-стиль в духе Linear Light: тонкие границы 1px, минимум визуального шума.',
+        'Справа закреплён узкий Inspector (276px): ID, этап, площадь, этаж, ключи, агент, просмотры и даты.',
+        'Левое меню с чётким левым зелёным индикатором активного раздела.',
+        'Шрифт Golos Text с идеальным русским кернингом.'
       ]
     },
     p3: {
-      id: 'p3', num: '03', group: 'light', themeTag: 'Светлый', shortName: 'Pure Light',
-      title: 'Pure Light App (iPadOS / macOS)',
-      subtitle: 'Парящий белый сайдбар + Royal Blue',
-      accentHex: '#043f88',
+      id: 'p3', num: '03', group: 'modular', themeTag: 'Action-бар', shortName: 'Action-Bar Pro',
+      title: 'Executive Action-Bar (Единая шапка действий)',
+      subtitle: 'Все кнопки в 1 верхней ленте · Cobalt Blue',
+      accentHex: '#1d4ed8',
       changes: [
-        'Светлая интерпретация нативного приложения: отделённый floating-сайдбар со скруглениями 20px и мягкой тенью.',
-        'Внутри меню сразу встроен быстрый звонок владельцу и понятные pill-кнопки разделов со счётчиками.',
-        'Под Hero-блоком — чистый 3-колоночный ряд «Владелец | Агент | Горячий лид 96%».',
-        'Никакого перегруза: спокойная, дорогая дневная палитра Yotei.'
+        'Решает главную боль разбросанных кнопок: Этап, Дозвонился, Недозвон, Позвонить и Редактировать собраны в ОДНОЙ закреплённой шапке.',
+        'Ниже — спокойная, симметричная рабочая область с мозаикой фото 1+2 на Сводке.',
+        'Оптимальная ширина контейнера (max-w-1360) — не расползается на 1920px.',
+        'Единый синий акцент #1D4ED8 и строгие карточки без лишних рамок.'
       ]
     },
     p4: {
-      id: 'p4', num: '04', group: 'dark', themeTag: 'Тёмный', shortName: 'Carbon Emerald',
-      title: 'Carbon Emerald (Graphite + Jade)',
-      subtitle: 'Графитовый #090C10 + изумрудный #10B981',
-      accentHex: '#10b981',
+      id: 'p4', num: '04', group: 'modular', themeTag: 'Double-Bezel', shortName: 'iPadOS Float',
+      title: 'iPadOS Floating (Double-Bezel + Сегменты)',
+      subtitle: 'Парящий сайдбар · сегментные подвкладки · Indigo',
+      accentHex: '#4338ca',
       changes: [
-        'Финтех-тёмная палитра без синего и золота: глубокий графит + сочный изумрудный акцент.',
-        'В левом меню отображается живой статус прозвона и кнопка быстрого перехода к активной сделке #D-418.',
-        'Активная секция выделена чёткой изумрудной вертикальной полосой.',
-        'Топ-2 подходящие заявки (96% и 89%) выведены прямо на главный экран «Обзор».'
+        'Отцепленный белый floating-сайдбар с мягкой тенью и скруглениями 22px.',
+        'Вверху рабочей зоны — контекстная пилюля-переключатель соседних разделов текущей группы (1 тап между Об объекте / Медиа / Локация).',
+        'Фирменная двойная окантовка Double-Bezel на ключевых карточках.',
+        'Выглядит как дорогое нативное iPadOS / macOS приложение.'
       ]
     },
     p5: {
-      id: 'p5', num: '05', group: 'dark', themeTag: 'Тёмный', shortName: 'Dual-Rail',
-      title: 'Dual-Rail Studio (2-уровневое меню)',
-      subtitle: 'Узкий Icon Dock + меню разделов (Cobalt)',
-      accentHex: '#3b82f6',
+      id: 'p5', num: '05', group: 'cockpit', themeTag: '2-уровневое', shortName: 'Dual-Rail',
+      title: 'Dual-Rail Light (4 макро-режима + подменю)',
+      subtitle: 'Узкий 58px Icon Rail + 212px подменю · Electric Blue',
+      accentHex: '#2563eb',
       changes: [
-        'Двухуровневая про-оболочка как в Discord/Slack/VS Code: узкий 54px рельс быстрых иконок + 216px меню разделов.',
-        'В сайдбаре встроен 10-сегментный мини-индикатор воронки этапов.',
-        'Под широкой галереей 16:9 — горизонтальная лента ключевых метрик (2к · 64м² · 9/18 · 2.85м · -6.6%).',
-        'Максимальное ощущение взрослого SaaS-инструмента.'
+        'Двухуровневая навигация: крайний левый 58px рельс переключает 4 режима (Сводка, Объект, Работа, Продвижение).',
+        'Вторая панель показывает разделы выбранного режима и 10-шаговый визуальный прогресс-бар воронки.',
+        'Горизонтальный 7/5 медиа-блок: слева фото 215px, справа сетка всех 6 миниатюр без обрезки.',
+        'Ноль скролла и максимум скорости на широких экранах.'
       ]
     },
     p6: {
-      id: 'p6', num: '06', group: 'light', themeTag: 'Светлый', shortName: 'Arctic Glass',
-      title: 'Arctic Glass (Frosted Sidebar + Client Mode)',
-      subtitle: 'Матовое стекло + сапфир #1E40AF',
+      id: 'p6', num: '06', group: 'modular', themeTag: 'Клиент-режим', shortName: 'Arctic Glass',
+      title: 'Arctic Client-Glass (Витрина для клиента)',
+      subtitle: 'Матовое стекло · 1-клик Режим клиента · Sapphire',
       accentHex: '#1e40af',
       changes: [
-        'Серебристо-ледяной фон и парящий полупрозрачный сайдбар (frosted glass) с мягкими бликами.',
-        'Прямо в боковом меню встроен рабочий тумблер «Режим клиента» (скрывает телефон владельца и внутренние вкладки).',
-        'Все кнопки и карточки собраны в единую воздушную «стеклянную» систему.',
-        'Отлично подходит для показа квартиры клиентам на iPad или ноутбуке.'
+        'Светлый ледяной градиент и парящий стеклянный сайдбар с главным тумблером «Режим клиента».',
+        'В клиентском режиме 1 кликом скрывается вся группа РАБОТА, телефон владельца, прозвон и служебная заметка.',
+        'Остаётся безупречная витрина: Сводка, Об объекте, Медиа, Локация и PDF.',
+        'Идеально для показа квартиры клиенту на ноутбуке или планшете.'
       ]
     },
     p7: {
-      id: 'p7', num: '07', group: 'dark', themeTag: 'Тёмный', shortName: 'Warm Studio',
-      title: 'Warm Studio Dark (Charcoal + Terracotta)',
-      subtitle: 'Тёплый графит #111010 + терракота #EA580C',
-      accentHex: '#ea580c',
+      id: 'p7', num: '07', group: 'modular', themeTag: 'Паспорт-баннер', shortName: 'Focus Banner',
+      title: 'Focus Passport-Banner (Шапка 104px)',
+      subtitle: 'Ультра-компактный паспорт сверху · Terracotta',
+      accentHex: '#c2410c',
       changes: [
-        'Бутиковая тёмная эстетика: тёплый угольный фон с архитектурным терракотовым акцентом.',
-        'В сайдбаре — крупный номер #904, мини-обложка и кликабельные точки прогресса воронки.',
-        'Справа от главного фото на первом экране сразу закреплена интерактивная карта района.',
-        'Нижняя полоса чисто разделена на Владелец / Прозвон / Агент.'
+        'Сверху закреплена единая полоса-паспорт: мини-обложка 112×76, заголовок, цена, 4 KPI, этап и прозвон.',
+        'Ниже — 100% ширины рабочей зоны отдано выбранному разделу без конкурирующих колонок.',
+        'В сайдбаре добавлены кликабельные точки 10 этапов воронки.',
+        'Тёплый архитектурный акцент Terracotta на спокойном светлом камне #F5F5F4.'
       ]
     },
     p8: {
-      id: 'p8', num: '08', group: 'light', themeTag: 'Светлый', shortName: 'Forest Teal',
-      title: 'Forest Teal App (Botanical + Teal)',
-      subtitle: 'Светлый #F1F5F4 + глубокий Teal #0F766E',
+      id: 'p8', num: '08', group: 'cockpit', themeTag: 'Workflow-хаб', shortName: 'Teal Hub',
+      title: 'Teal Deal-Hub (Сделка и задачи справа)',
+      subtitle: 'Botanical Light · Forest Teal · правый Workflow-док',
       accentHex: '#0f766e',
       changes: [
-        'Спокойная, доверительная палитра для премиального агентства без лишней агрессии.',
-        'В левое меню встроена карточка «Ближайший показ: завтра, 14:00 · Ирина» и тумблер «Режим клиента».',
-        'Сбалансированный ряд «Владелец | Агент | Сделка #D-418» сразу под фото-сценой.',
-        'Очень комфортно для длительной ежедневной работы риелторов.'
+        'В левом меню — заметная карточка ближайшего показа (Завтра, 14:00 · Ирина) и тумблер «Режим клиента».',
+        'Правая колонка (300px) держит под рукой Прозвон, мини-воронку сделки #D-418 и чек-лист задач.',
+        'Спокойная, доверительная палитра Botanical Light + глубокий Teal.',
+        'Отлично подходит для ежедневного потока звонков и показов.'
       ]
     },
     p9: {
-      id: 'p9', num: '09', group: 'dark', themeTag: 'Тёмный', shortName: 'Triple-Pane',
-      title: 'Dark Triple-Pane (Меню + Центр + Лента)',
-      subtitle: 'Midnight + Cyan #06B6D4 + живой правый док',
-      accentHex: '#06b6d4',
+      id: 'p9', num: '09', group: 'cockpit', themeTag: '3 панели + Чат', shortName: 'Triple-Pane',
+      title: 'Daylight Triple-Pane (Живая Лента справа)',
+      subtitle: 'Светлый 3-панельный терминал · Cyan Live Dock',
+      accentHex: '#0284c7',
       changes: [
-        'Эволюция #p4 для супер-скорости: слева знакомое вертикальное меню, в центре карточка, справа ВСЕГДА живая Лента / Задачи / Лиды.',
-        'Не нужно переключаться с «Обзора», чтобы зафиксировать звонок, ответить в OLX или отметить задачу.',
-        'Правую панель можно свернуть одной кнопкой в шапке.',
-        'Холодный архитектурный акцент Cyan + тёмная контрастная сетка.'
+        'Светлая эволюция Triple-Pane: слева меню 1+3+3+3, в центре раздел, справа всегда живой док «Лента / Задачи / Лиды».',
+        'Не нужно покидать «Об объекте» или «Локацию», чтобы ответить клиенту в OLX или отметить задачу.',
+        'Правый док сворачивается в 1 клик кнопкой «Панель» в шапке.',
+        'Холодный чистый акцент Cyan #0284C7.'
       ]
     },
     p10: {
-      id: 'p10', num: '10', group: 'light', themeTag: 'Светлый', shortName: 'Super-App',
-      title: 'Native Super-App (iOS / Android feel)',
-      subtitle: 'Story-колода + нижний таб-бар на телефоне',
+      id: 'p10', num: '10', group: 'modular', themeTag: 'Mobile App', shortName: 'Super-App',
+      title: 'Pearl Super-App (Нижний таб-бар + шторка)',
+      subtitle: 'Тактильный Mobile-first · Emerald · шторка «Ещё»',
       accentHex: '#059669',
       changes: [
-        'Максимально близко к мобильному приложению: крупные тактильные скругления 20px, мягкий фон и сочные кнопки.',
-        'На десктопе — парящий сайдбар со Story-обложкой и встроенным мини-прозвоном.',
-        'На мобильных (<1024px) автоматически появляется нативный нижний таб-бар «Обзор | Связи | Лента | PDF | Реклама».',
-        'Главное фото работает как Instagram Stories с прогресс-полосами сверху.'
+        'Максимально близко к нативному iOS/Android приложению: крупные карточки-кнопки и Story-галерея.',
+        'На десктопе — парящий сайдбар с мини-прозвоном; на мобилке (<1024px) — нижний Tab-Bar (Сводка, Объект, Связи, Лента, Ещё).',
+        'Кнопка «Ещё» открывает выдвижную шторку со всеми остальными разделами (Медиа, Локация, Контакты, PDF, Реклама, Доступ).',
+        'Светлая жемчужная тема #F3F5F8 + Emerald #059669.'
       ]
     }
   };
@@ -694,6 +746,9 @@
     marketBenchmark: MARKET_BENCHMARK,
     complexPeers: COMPLEX_PEERS,
     quickNoteTemplates: QUICK_NOTE_TEMPLATES,
+    keysAndViewing: KEYS_AND_VIEWING,
+    internalDescription: INTERNAL_DESCRIPTION,
+    navGroups: NAV_GROUPS,
     location: LOCATION,
     getSpecGroups: getSpecGroups,
     amenities: AMENITIES,
@@ -718,6 +773,10 @@
     specTab: 'space',
     relationsFilter: 'ALL',
     photoFilter: 'all',
+    descMode: 'public',
+    coverPhotoIdx: 0,
+    p5Group: 'overview',
+    mobileDrawerOpen: false,
     p2DockTab: 'feed',
     p6RightMode: 'map',
     p7LeftTab: 'relations',
@@ -836,7 +895,8 @@
       state.infoModalOpen = false;
       state.allProtosOpen = false;
       state.cmdPaletteOpen = false;
-      if (protoId === 'p2' && state.activeTab === 'feed') state.activeTab = 'detail';
+      if (protoId === 'p9' && state.activeTab === 'feed') state.activeTab = 'detail';
+      state.mobileDrawerOpen = false;
       if (typeof window !== 'undefined' && window.location) {
         try { window.history.replaceState(null, '', '#' + protoId); } catch (e) {}
       }
@@ -873,10 +933,37 @@
     },
     setTab: function (tabId) {
       state.activeTab = tabId;
-      if (state.proto === 'p7') state.p7LeftTab = tabId === 'feed' ? 'relations' : tabId;
-      if (state.proto === 'p9') state.p9Tab = tabId === 'detail' ? 'terminal' : tabId;
-      if (state.proto === 'p10') state.p10Tab = tabId === 'detail' ? 'actions' : tabId;
+      for (var i = 0; i < NAV_GROUPS.length; i++) {
+        var grp = NAV_GROUPS[i];
+        for (var j = 0; j < grp.items.length; j++) {
+          if (grp.items[j].id === tabId) { state.p5Group = grp.id; break; }
+        }
+      }
+      state.mobileDrawerOpen = false;
       closeMenus();
+      emit();
+    },
+    setDescMode: function (mode) { state.descMode = mode === 'internal' ? 'internal' : 'public'; emit(); },
+    setCoverPhoto: function (idx) {
+      var len = PHOTOS.length;
+      var norm = ((idx % len) + len) % len;
+      state.coverPhotoIdx = norm;
+      state.activePhotoIdx = norm;
+      showToast('Главное фото обложки обновлено', 'success');
+    },
+    setP5Group: function (grpId) {
+      state.p5Group = grpId;
+      for (var i = 0; i < NAV_GROUPS.length; i++) {
+        if (NAV_GROUPS[i].id === grpId && NAV_GROUPS[i].items.length) {
+          state.activeTab = NAV_GROUPS[i].items[0].id;
+          break;
+        }
+      }
+      closeMenus();
+      emit();
+    },
+    toggleMobileDrawer: function (force) {
+      state.mobileDrawerOpen = typeof force === 'boolean' ? force : !state.mobileDrawerOpen;
       emit();
     },
     setSpecTab: function (id) { state.specTab = id; emit(); },

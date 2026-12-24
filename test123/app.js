@@ -120,9 +120,16 @@
     switch (cmdId) {
       case 'call_ok': store.recordCall('REACHED'); break;
       case 'call_miss': store.recordCall('NO_ANSWER'); break;
+      case 'go_detail': store.setTab('detail'); break;
+      case 'go_info': store.setTab('info'); break;
+      case 'go_media': store.setTab('media'); break;
+      case 'go_location': store.setTab('location'); break;
+      case 'go_contacts': store.setTab('contacts'); break;
       case 'go_rel': store.setTab('relations'); break;
       case 'go_feed': store.setTab('feed'); break;
       case 'go_pres': store.setTab('presentation'); break;
+      case 'go_ads': store.setTab('ads'); break;
+      case 'go_access': store.setTab('access'); break;
       case 'toggle_safe':
         if (store.getState().proto !== 'p6' && store.getState().proto !== 'p8') store.setProto('p6');
         store.toggleClientSafe();
@@ -147,6 +154,7 @@
     if (action === 'close-info-backdrop') { if (target === actionEl) store.toggleInfoModal(false); return; }
     if (action === 'close-all-protos-backdrop') { if (target === actionEl) store.toggleAllProtos(false); return; }
     if (action === 'close-cmd-backdrop') { if (target === actionEl) store.toggleCmdPalette(false); return; }
+    if (action === 'close-mobile-drawer-backdrop') { if (target === actionEl) store.toggleMobileDrawer(false); return; }
 
     e.preventDefault();
     switch (action) {
@@ -162,6 +170,11 @@
       case 'set-spec-tab': store.setSpecTab(actionEl.getAttribute('data-spectab')); break;
       case 'set-relations-filter': store.setRelationsFilter(actionEl.getAttribute('data-filter')); break;
       case 'set-photo-filter': store.setPhotoFilter(actionEl.getAttribute('data-filter')); break;
+      case 'set-desc-mode': store.setDescMode(actionEl.getAttribute('data-mode')); break;
+      case 'set-cover-photo': store.setCoverPhoto(Number(actionEl.getAttribute('data-idx') || 0)); break;
+      case 'set-p5-group': store.setP5Group(actionEl.getAttribute('data-group')); break;
+      case 'toggle-mobile-drawer': store.toggleMobileDrawer(); break;
+      case 'close-mobile-drawer': store.toggleMobileDrawer(false); break;
       case 'set-p2-dock-tab': store.setP2DockTab(actionEl.getAttribute('data-dock')); break;
       case 'set-p6-right-mode': store.setP6RightMode(actionEl.getAttribute('data-mode')); break;
       case 'set-p7-left-tab': store.setP7LeftTab(actionEl.getAttribute('data-tab')); break;
@@ -307,6 +320,7 @@
       if (st.cmdPaletteOpen) { store.toggleCmdPalette(false); return; }
       if (st.allProtosOpen) { store.toggleAllProtos(false); return; }
       if (st.infoModalOpen) { store.toggleInfoModal(false); return; }
+      if (st.mobileDrawerOpen) { store.toggleMobileDrawer(false); return; }
       store.closeMenus();
       return;
     }

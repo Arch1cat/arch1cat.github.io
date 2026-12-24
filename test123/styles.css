@@ -9,11 +9,17 @@
 html, body {
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+.font-onest { font-family: 'Onest', system-ui, -apple-system, sans-serif; }
+.font-golos { font-family: 'Golos Text', system-ui, -apple-system, sans-serif; }
 .font-manrope { font-family: 'Manrope', system-ui, -apple-system, sans-serif; }
 .font-jakarta { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
 .font-outfit { font-family: 'Outfit', system-ui, -apple-system, sans-serif; }
@@ -23,6 +29,10 @@ html, body {
 }
 .tabular-nums { font-variant-numeric: tabular-nums; }
 
+svg.lucide {
+  stroke-width: 1.65;
+}
+
 /* Scrollbars */
 .slim-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
 .slim-scroll::-webkit-scrollbar-track { background: transparent; }
@@ -31,11 +41,11 @@ html, body {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* Prototype switcher shell */
+/* Prototype switcher shell (kept dark-neutral so it cleanly frames all 10 light workspaces) */
 .proto-shell-bar {
-  background: rgba(9, 14, 26, 0.96);
+  background: rgba(15, 23, 42, 0.96);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
 }
 
 /* Smooth stage enter transition (opacity-only so position:fixed docks never clip) */
@@ -43,75 +53,70 @@ html, body {
   from { opacity: 0; }
   to { opacity: 1; }
 }
-.proto-enter { animation: protoFadeIn 0.18s ease-out; }
+.proto-enter { animation: protoFadeIn 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
 
 @media (prefers-reduced-motion: reduce) {
   .proto-enter { animation: none; }
 }
 
 /* Architectural map */
-.arch-map-wrap { position: relative; overflow: hidden; border-radius: 12px; }
-.arch-map-pin { cursor: pointer; transition: transform 0.16s ease; transform-box: fill-box; transform-origin: center; }
-.arch-map-pin:hover { transform: scale(1.16); }
+.arch-map-wrap { position: relative; overflow: hidden; border-radius: 14px; }
+.arch-map-pin { cursor: pointer; transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1); transform-box: fill-box; transform-origin: center; }
+.arch-map-pin:hover { transform: scale(1.18); }
 
 /* Match Score SVG ring */
 .match-ring-progress {
-  transition: stroke-dashoffset 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: stroke-dashoffset 0.38s cubic-bezier(0.16, 1, 0.3, 1);
   transform: rotate(-90deg);
   transform-origin: center;
 }
 
 /* Tactile press */
-.tap-btn:active { transform: scale(0.98); }
+.tap-btn {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.2s ease;
+}
+.tap-btn:active { transform: scale(0.982); }
 
-/* Bento tile */
-.bento-tile {
+/* Double-Bezel (Doppelrand) Light Surfaces */
+.bezel-shell {
+  background: rgba(15, 23, 42, 0.035);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  border-radius: 22px;
+  padding: 5px;
+}
+.bezel-core {
   background: #ffffff;
-  border: 1px solid rgba(203, 213, 225, 0.68);
-  border-radius: 18px;
-  box-shadow: 0 2px 12px -4px rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(203, 213, 225, 0.72);
+  border-radius: 17px;
+  box-shadow: 0 4px 18px -8px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
-/* Dark cockpit card variants */
-.dark-cockpit-card {
-  background: #0d1728;
-  border: 1px solid #1e293b;
-  border-radius: 14px;
+/* Crisp light cards */
+.surface-card {
+  background: #ffffff;
+  border: 1px solid rgba(203, 213, 225, 0.78);
+  border-radius: 16px;
+  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.05);
 }
-.dark-carbon-card {
-  background: #11161d;
-  border: 1px solid #222b38;
-  border-radius: 14px;
-}
-.dark-cobalt-card {
-  background: #121928;
-  border: 1px solid #222f47;
-  border-radius: 14px;
-}
-.dark-warm-card {
-  background: #1a1817;
-  border: 1px solid #2d2927;
-  border-radius: 14px;
-}
-.dark-triple-card {
-  background: #0e192b;
-  border: 1px solid #1d2e49;
-  border-radius: 14px;
+.linear-pane {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
 }
 .app-float-sidebar {
   background: #ffffff;
-  border: 1px solid rgba(203, 213, 225, 0.85);
-  border-radius: 20px;
-  box-shadow: 0 10px 30px -14px rgba(15, 23, 42, 0.12);
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  border-radius: 22px;
+  box-shadow: 0 14px 34px -16px rgba(15, 23, 42, 0.14), inset 0 1px 0 #ffffff;
 }
 
-/* Frosted glass surface (P8 Spatial Glass Deck) */
+/* Frosted glass surface (Arctic Client-Glass) */
 .glass-surface {
   background: rgba(255, 255, 255, 0.84);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 8px 30px -10px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 28px -12px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 @supports not (backdrop-filter: blur(1px)) {
   .glass-surface { background: #ffffff; border-color: #dbe4ef; }
@@ -120,35 +125,31 @@ html, body {
   .glass-surface { background: #ffffff; backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
 
-/* Deal Room chevron pipeline */
-.chevron-step {
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%);
-}
-.chevron-step:first-child {
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
-}
-
-/* Terminal cell (P9 Broker Terminal) */
-.terminal-cell {
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 4px;
-}
-
 /* Focus rings */
 button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
   outline: 2px solid #2563eb;
   outline-offset: 2px;
 }
-.theme-dark button:focus-visible, .theme-dark a:focus-visible, .theme-dark input:focus-visible, .theme-dark textarea:focus-visible, .theme-dark select:focus-visible { outline-color: #d4af7a; }
-.theme-teal button:focus-visible, .theme-teal a:focus-visible, .theme-teal input:focus-visible, .theme-teal textarea:focus-visible, .theme-teal select:focus-visible { outline-color: #0f766e; }
-.theme-terracotta button:focus-visible, .theme-terracotta a:focus-visible, .theme-terracotta input:focus-visible, .theme-terracotta textarea:focus-visible, .theme-terracotta select:focus-visible { outline-color: #c2410c; }
-.theme-emerald button:focus-visible, .theme-emerald a:focus-visible, .theme-emerald input:focus-visible, .theme-emerald textarea:focus-visible, .theme-emerald select:focus-visible { outline-color: #047857; }
+.theme-blue button:focus-visible, .theme-blue a:focus-visible, .theme-blue input:focus-visible, .theme-blue textarea:focus-visible, .theme-blue select:focus-visible { outline-color: #043f88; }
+.theme-emerald button:focus-visible, .theme-emerald a:focus-visible, .theme-emerald input:focus-visible, .theme-emerald textarea:focus-visible, .theme-emerald select:focus-visible { outline-color: #059669; }
+.theme-indigo button:focus-visible, .theme-indigo a:focus-visible, .theme-indigo input:focus-visible, .theme-indigo textarea:focus-visible, .theme-indigo select:focus-visible { outline-color: #4338ca; }
 .theme-sapphire button:focus-visible, .theme-sapphire a:focus-visible, .theme-sapphire input:focus-visible, .theme-sapphire textarea:focus-visible, .theme-sapphire select:focus-visible { outline-color: #1e40af; }
-.theme-steel button:focus-visible, .theme-steel a:focus-visible, .theme-steel input:focus-visible, .theme-steel textarea:focus-visible, .theme-steel select:focus-visible { outline-color: #0369a1; }
+.theme-terracotta button:focus-visible, .theme-terracotta a:focus-visible, .theme-terracotta input:focus-visible, .theme-terracotta textarea:focus-visible, .theme-terracotta select:focus-visible { outline-color: #c2410c; }
+.theme-teal button:focus-visible, .theme-teal a:focus-visible, .theme-teal input:focus-visible, .theme-teal textarea:focus-visible, .theme-teal select:focus-visible { outline-color: #0f766e; }
+.theme-cyan button:focus-visible, .theme-cyan a:focus-visible, .theme-cyan input:focus-visible, .theme-cyan textarea:focus-visible, .theme-cyan select:focus-visible { outline-color: #0284c7; }
 
 /* Field app dock spacing */
-.field-dock-pad { padding-bottom: 96px; }
+.field-dock-pad { padding-bottom: 92px; }
+@media (min-width: 1024px) {
+  .field-dock-pad { padding-bottom: 16px; }
+}
+
+/* Mobile slide-up sheet */
+@keyframes sheetUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.sheet-up { animation: sheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
 
 /* Toast */
 @keyframes toastIn {

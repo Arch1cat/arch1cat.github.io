@@ -4,86 +4,89 @@
   var S = window.CRM_SHARED;
   window.CRM_PROTOS = window.CRM_PROTOS || {};
 
-  // 07 · Warm Studio Dark (Warm Charcoal + Architectural Terracotta)
+  // 07 · Focus Passport-Banner (Ultra-Compact Top Banner 104px + 100% Width Workspace Below)
   window.CRM_PROTOS.p7 = function renderProto07(store) {
     var st = store.getState();
     var data = store.getData();
     var deal = store.getDeal();
     var loc = data.location;
     var photos = data.photos;
+    var cover = photos[st.coverPhotoIdx || 0] || photos[0];
     var activePhoto = photos[st.activePhotoIdx] || photos[0];
     var stageIdx = store.getStageIndex();
-    var openTasks = st.tasks.filter(function (t) { return !t.done; }).length;
-    var opts = { dark: true, accent: 'orange', radius: 'rounded-xl' };
-    var relCount = st.leads.length + st.deals.length + openTasks;
-
-    var navItems = [
-      { id: 'detail', label: 'Обзор', icon: 'layout-dashboard' },
-      { id: 'relations', label: 'Связи', icon: 'link-2', count: relCount },
-      { id: 'feed', label: 'Лента', icon: 'activity', count: st.feed.length },
-      { id: 'presentation', label: 'Презентация', icon: 'presentation' },
-      { id: 'ads', label: 'Реклама', icon: 'megaphone' },
-      { id: 'access', label: 'Доступ', icon: 'shield' }
-    ];
-
+    var opts = { dark: false, accent: 'terracotta', radius: 'rounded-xl' };
     var secondary = S.renderSecondaryTab(store, opts);
+    var activeDeal = st.deals[0];
 
-    var overviewHtml =
-      '<div class="space-y-4">' +
-      '  <section class="grid grid-cols-1 xl:grid-cols-12 gap-4">' +
-      '    <div class="xl:col-span-5 dark-warm-card overflow-hidden flex flex-col justify-between">' +
-      '      <div class="relative h-[205px] sm:h-[235px] bg-black"><img src="' + S.esc(activePhoto.url) + '" alt="" data-action="open-lightbox" data-idx="' + st.activePhotoIdx + '" class="w-full h-full object-cover cursor-zoom-in" /><div class="absolute inset-0 bg-gradient-to-t from-[#111010]/85 via-transparent to-transparent pointer-events-none"></div><div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#ea580c] text-white text-[11px] font-bold">' + S.esc(deal.badge) + '</div><div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-stone-200"><span class="truncate">' + S.esc(activePhoto.caption) + '</span><span class="font-mono-num font-bold">' + (st.activePhotoIdx + 1) + '/' + photos.length + '</span></div></div>' +
-      '      <div class="p-2 flex gap-1.5 overflow-x-auto no-scrollbar bg-[#161413] border-t border-[#2d2927]">' + photos.map(function (p, i) { return '<button type="button" data-action="set-photo" data-idx="' + i + '" class="shrink-0 w-14 h-9 rounded-lg overflow-hidden border-2 transition cursor-pointer ' + (i === st.activePhotoIdx ? 'border-[#ea580c]' : 'border-transparent opacity-55 hover:opacity-100') + '"><img src="' + S.esc(p.url) + '" alt="" class="w-full h-full object-cover" /></button>'; }).join('') + '</div>' +
+    var passportBanner =
+      '<section class="surface-card p-3 flex flex-col md:flex-row md:items-center justify-between gap-3">' +
+      '  <div class="flex items-center gap-3 min-w-0 flex-1">' +
+      '    <button type="button" data-action="open-lightbox" data-idx="' + (st.coverPhotoIdx || 0) + '" class="relative w-24 sm:w-28 h-[72px] rounded-xl overflow-hidden bg-stone-200 shrink-0 cursor-zoom-in group">' +
+      '      <img src="' + S.esc(cover.url) + '" alt="" class="w-full h-full object-cover transition group-hover:scale-[1.04]" />' +
+      '      <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-stone-950/75 text-white font-mono-num text-[10px] font-bold">' + photos.length + '</span>' +
+      '    </button>' +
+      '    <div class="min-w-0 space-y-1">' +
+      '      <div class="flex flex-wrap items-center gap-2"><span class="font-mono-num text-[11px] font-extrabold text-[#c2410c]">' + S.esc(data.objectNumber) + '</span><span class="text-xs sm:text-sm font-extrabold text-stone-900 truncate">' + S.esc(deal.title) + '</span></div>' +
+      '      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono-num text-stone-600"><strong class="text-stone-900 text-sm">' + S.esc(deal.priceMain) + '</strong><span>·</span><span>2к · 64 м² · 9/18 эт</span><span>·</span><span class="text-emerald-700 font-bold">' + data.marketBenchmark.deltaPct + '% рынок</span></div>' +
+      '      <div class="text-[11px] text-stone-500 truncate">' + S.esc(loc.compactAddress) + ' · м. ' + S.esc(loc.metro) + '</div>' +
       '    </div>' +
-      '    <div class="xl:col-span-7 space-y-3">' +
-      '      <div class="dark-warm-card p-4 space-y-2">' +
-      '        <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Стоимость</span>' + S.renderStageDropdown(store, { dark: true, align: 'right', compact: true }) + '</div>' +
-      '        <div class="flex items-baseline gap-2 flex-wrap"><span class="text-3xl font-extrabold font-mono-num text-[#f5f2ee]">' + S.esc(deal.priceMain) + '</span><span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] font-mono-num font-bold">▼ ' + S.esc(deal.priceChange.pct) + '</span></div>' +
-      '        <div class="flex flex-wrap gap-1.5 text-xs font-mono-num text-stone-300"><span class="px-2 py-0.5 rounded bg-[#24211f] text-orange-300 font-bold">' + S.esc(deal.pricePerM2) + '</span>' + deal.conversions.map(function (c) { return '<span class="px-2 py-0.5 rounded bg-[#24211f]">' + S.esc(c.value) + '</span>'; }).join('') + '</div>' +
-      '      </div>' +
-      '      <div class="dark-warm-card p-3.5 space-y-2">' +
-      '        <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-orange-400"><span>Локация</span><span class="font-normal text-stone-300">м. ' + S.esc(loc.metro) + '</span></div>' +
-      S.renderInteractiveMap(store, Object.assign({}, opts, { heightClass: 'h-36' })) +
-      '      </div>' +
+      '  </div>' +
+      '  <div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
+      S.renderStageDropdown(store, { dark: false, align: 'right', compact: true }) +
+      '    <button type="button" data-action="call-reached" class="tap-btn h-8 px-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"><i data-lucide="phone-call" class="w-3.5 h-3.5"></i><span>Дозвон</span></button>' +
+      '    <button type="button" data-action="call-missed" class="tap-btn h-8 px-2.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"><i data-lucide="phone-missed" class="w-3.5 h-3.5"></i><span>Недозвон</span></button>' +
+      S.renderActionsMenu(store, { dark: false }) +
+      '  </div>' +
+      '</section>';
+
+    var summaryHtml =
+      '<div class="grid grid-cols-1 xl:grid-cols-12 gap-4">' +
+      '  <div class="xl:col-span-5 surface-card overflow-hidden flex flex-col">' +
+      '    <div class="relative h-[195px] sm:h-[215px] bg-stone-200"><img src="' + S.esc(activePhoto.url) + '" alt="" data-action="open-lightbox" data-idx="' + st.activePhotoIdx + '" class="w-full h-full object-cover cursor-zoom-in" /><div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-white text-xs"><span class="px-2 py-0.5 rounded bg-stone-950/70 truncate">' + S.esc(activePhoto.caption) + '</span><span class="px-2 py-0.5 rounded bg-stone-950/70 font-mono-num font-bold">' + (st.activePhotoIdx + 1) + '/' + photos.length + '</span></div></div>' +
+      '    <div class="p-2 flex gap-1.5 overflow-x-auto no-scrollbar border-t border-stone-100">' + photos.map(function (p, i) { return '<button type="button" data-action="set-photo" data-idx="' + i + '" class="shrink-0 w-12 h-8 rounded-lg overflow-hidden border-2 cursor-pointer ' + (i === st.activePhotoIdx ? 'border-[#c2410c]' : 'border-transparent opacity-60 hover:opacity-100') + '"><img src="' + S.esc(p.url) + '" alt="" class="w-full h-full object-cover" /></button>'; }).join('') + '</div>' +
+      '    <div class="px-3 py-2.5 border-t border-stone-100">' + S.renderMarketBar(store, opts) + '</div>' +
+      '  </div>' +
+
+      '  <div class="xl:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">' +
+      '    <div class="surface-card p-4">' + S.renderOwnerBlock(store, opts) + '</div>' +
+      '    <div class="surface-card p-4">' + S.renderAgentBlock(store, opts) + '</div>' +
+      '    <div class="surface-card p-4 space-y-2.5">' +
+      '      <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase tracking-wider text-[#c2410c]">Сделка #' + S.esc(activeDeal.id) + '</span><button type="button" data-action="set-tab" data-tab="relations" class="text-[11px] font-bold text-stone-600 hover:underline cursor-pointer">Связи →</button></div>' +
+      '      <div class="text-sm font-extrabold text-stone-900">' + S.esc(activeDeal.title) + '</div>' +
+      '      <div class="text-xs text-stone-500">' + S.esc(activeDeal.nextStep) + '</div>' +
+      '      <div class="flex gap-1">' + activeDeal.pipelineSteps.map(function (_, i) { return '<span class="h-1.5 flex-1 rounded-full ' + (i <= activeDeal.stepIndex ? 'bg-[#c2410c]' : 'bg-stone-200') + '"></span>'; }).join('') + '</div>' +
       '    </div>' +
-      '  </section>' +
-
-      '  <section class="dark-warm-card p-5 grid grid-cols-1 lg:grid-cols-3 gap-5">' +
-      '    <div class="lg:pr-5 lg:border-r border-[#2d2927]">' + S.renderOwnerBlock(store, opts) + '</div>' +
-      '    <div class="lg:pr-5 lg:border-r border-[#2d2927]">' + S.renderCallCheckBlock(store, opts) + '</div>' +
-      '    <div>' + S.renderAgentBlock(store, opts) + '</div>' +
-      '  </section>' +
-
-      '  <section class="grid grid-cols-1 xl:grid-cols-12 gap-4">' +
-      '    <div class="xl:col-span-7 dark-warm-card p-5 space-y-4"><h3 class="text-xs font-extrabold uppercase tracking-wider text-orange-400">Описание и характеристики</h3><p class="text-[13.5px] leading-relaxed text-stone-300">' + S.esc(deal.description) + '</p><div class="pt-3 border-t border-[#2d2927]">' + S.renderSpecsGroups(store, Object.assign({}, opts, { tabbed: true })) + '</div></div>' +
-      '    <div class="xl:col-span-5 space-y-4"><div class="dark-warm-card p-5 space-y-3"><h3 class="text-xs font-extrabold uppercase tracking-wider text-orange-400">Автономность</h3>' + S.renderAmenitiesBlock(store, opts) + '</div><div class="dark-warm-card p-5 space-y-3"><h3 class="text-xs font-extrabold uppercase tracking-wider text-orange-400">Документы</h3>' + S.renderDocumentsBlock(store, opts) + '</div></div>' +
-      '  </section>' +
-      '  <div class="dark-warm-card p-4">' + S.renderAuditFooter(store, opts) + '</div>' +
+      '    <div class="surface-card p-4 space-y-2">' +
+      '      <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Топ заявки</span><button type="button" data-action="set-tab" data-tab="relations" class="text-[11px] font-bold text-[#c2410c] cursor-pointer">Все ' + st.leads.length + '</button></div>' +
+      st.leads.slice(0, 2).map(function (l) {
+        return '<div class="flex items-center gap-2.5">' + S.renderMatchRing(l.match, opts) + '<div class="min-w-0 flex-1"><div class="text-xs font-extrabold truncate">' + S.esc(l.name) + '</div><div class="text-[10.5px] text-stone-500 truncate">' + S.esc(l.status) + '</div></div></div>';
+      }).join('') +
+      '    </div>' +
+      '  </div>' +
+      '  <div class="xl:col-span-12 surface-card p-4 space-y-2.5">' +
+      '    <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-extrabold text-stone-800">Локация · м. ' + S.esc(loc.metro) + '</span><div class="flex gap-2 text-[11px] font-bold text-[#c2410c]"><button type="button" data-action="set-tab" data-tab="info" class="hover:underline cursor-pointer">Об объекте</button><span>·</span><button type="button" data-action="set-tab" data-tab="media" class="hover:underline cursor-pointer">Медиа</button><span>·</span><button type="button" data-action="set-tab" data-tab="location" class="hover:underline cursor-pointer">Карта и аналоги →</button></div></div>' +
+      S.renderInteractiveMap(store, Object.assign({}, opts, { heightClass: 'h-44' })) +
+      '  </div>' +
       '</div>';
 
     return (
-      '<div class="font-manrope theme-dark bg-[#111010] text-[#f5f2ee] min-h-[calc(100vh-48px)] flex flex-col lg:flex-row">' +
-      '  <aside class="lg:w-60 shrink-0 bg-[#161413] border-b lg:border-b-0 lg:border-r border-[#2d2927] lg:sticky lg:top-12 lg:h-[calc(100vh-48px)] flex lg:flex-col justify-between p-3 gap-3">' +
-      '    <div class="flex lg:flex-col gap-1 overflow-x-auto no-scrollbar w-full">' +
-      '      <div class="hidden lg:block p-3 mb-2 rounded-xl bg-[#1a1817] border border-[#2d2927] space-y-2.5">' +
-      '        <div class="flex items-end justify-between"><span class="font-outfit text-2xl font-extrabold text-[#ea580c] leading-none">' + S.esc(data.objectNumber) + '</span><span class="text-[10.5px] font-mono-num text-stone-400">' + (stageIdx + 1) + '/10</span></div>' +
-      '        <img src="' + S.esc(photos[0].url) + '" alt="" class="w-full h-16 rounded-lg object-cover" />' +
-      '        <div class="flex gap-1">' + data.stages.map(function (s, i) { return '<button type="button" data-action="set-stage" data-stage="' + S.esc(s.id) + '" title="' + S.esc(s.label) + '" class="h-1.5 flex-1 rounded-full cursor-pointer" style="background:' + (i <= stageIdx ? '#ea580c' : '#2d2927') + '"></button>'; }).join('') + '</div>' +
+      '<div class="font-golos theme-terracotta bg-[#f5f5f4] text-stone-900 min-h-[calc(100vh-48px)] flex flex-col lg:flex-row">' +
+      '  <aside class="lg:w-[232px] shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-stone-200/90 lg:sticky lg:top-12 lg:h-[calc(100vh-48px)] flex lg:flex-col justify-between p-3 gap-2 overflow-y-auto slim-scroll">' +
+      '    <div class="flex lg:flex-col gap-2 w-full">' +
+      '      <div class="hidden lg:block p-2.5 rounded-xl bg-stone-50 border border-stone-200 space-y-2">' +
+      '        <div class="flex items-end justify-between"><span class="font-outfit text-xl font-extrabold text-[#c2410c] leading-none">' + S.esc(data.objectNumber) + '</span><span class="text-[10.5px] font-mono-num text-stone-500">' + (stageIdx + 1) + '/10</span></div>' +
+      '        <div class="flex gap-1">' + data.stages.map(function (s, i) { return '<button type="button" data-action="set-stage" data-stage="' + S.esc(s.id) + '" title="' + S.esc(s.label) + '" class="h-1.5 flex-1 rounded-full cursor-pointer" style="background:' + (i <= stageIdx ? '#c2410c' : '#e7e5e4') + '"></button>'; }).join('') + '</div>' +
       '      </div>' +
-      navItems.map(function (it) {
-        var on = st.activeTab === it.id;
-        return '<button type="button" data-action="set-tab" data-tab="' + it.id + '" class="h-9 px-3 rounded-lg inline-flex items-center justify-between gap-2 text-xs font-bold whitespace-nowrap shrink-0 transition cursor-pointer ' + (on ? 'bg-[#ea580c] text-white' : 'text-stone-400 hover:bg-[#24211f] hover:text-stone-100') + '"><span class="inline-flex items-center gap-2"><i data-lucide="' + it.icon + '" class="w-4 h-4 shrink-0"></i><span>' + it.label + '</span></span>' + (it.count != null ? '<span class="font-mono-num text-[10.5px] px-1.5 py-0.5 rounded ' + (on ? 'bg-black/20 text-white' : 'bg-[#111010] text-stone-300') + '">' + it.count + '</span>' : '') + '</button>';
-      }).join('') +
+      S.renderGroupedNav(store, { accent: 'terracotta', navStyle: 'soft' }) +
       '    </div>' +
-      '    <div class="hidden lg:block pt-3 border-t border-[#2d2927] space-y-2">' +
-      '      <button type="button" data-action="copy-link" class="w-full h-8 rounded-lg border border-[#2d2927] text-stone-300 hover:bg-[#24211f] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"><i data-lucide="share-2" class="w-3.5 h-3.5"></i><span>Поделиться</span></button>' +
-      '      <button type="button" data-action="demo-toast" data-msg="Редактор #904 (демо)" class="tap-btn w-full h-9 rounded-lg bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs font-extrabold cursor-pointer">Редактировать</button>' +
-      '    </div>' +
+      '    <div class="hidden lg:block pt-2.5 border-t border-stone-100"><button type="button" data-action="demo-toast" data-msg="Редактор #904 (демо)" class="tap-btn w-full h-9 rounded-lg bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-bold cursor-pointer">Редактировать</button></div>' +
       '  </aside>' +
-      '  <div class="flex-1 min-w-0 p-4 sm:p-6 space-y-4">' +
-      '    <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#2d2927]"><div class="min-w-0 flex-1"><h1 class="text-base sm:text-xl font-extrabold text-[#f5f2ee] truncate">' + S.esc(deal.title) + '</h1><p class="text-xs text-stone-400">' + S.esc(loc.compactAddress) + '</p></div>' + S.renderActionsMenu(store, { dark: true }) + '</header>' +
-      (secondary !== null ? '<div class="dark-warm-card p-5 sm:p-6">' + secondary + '</div>' : overviewHtml) +
-      '  </div>' +
+      '  <main class="flex-1 min-w-0 p-4 sm:p-5">' +
+      '    <div class="max-w-[1380px] mx-auto space-y-4">' +
+      passportBanner +
+      (secondary !== null ? '<div class="surface-card p-5">' + secondary + '</div>' : summaryHtml) +
+      '    </div>' +
+      '  </main>' +
       '</div>'
     );
   };
