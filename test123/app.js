@@ -6,62 +6,66 @@
   var appEl = document.getElementById('app');
   if (!appEl || !store || !S) return;
 
-  var PROTO_ORDER = ['p1', 'p2', 'p3', 'p4', 'p5'];
+  var PROTO_ORDER = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10'];
 
   function readHashProto() {
     var h = String(window.location.hash || '').replace('#', '').toLowerCase();
-    if (PROTO_ORDER.indexOf(h) !== -1) return h;
-    return null;
+    return PROTO_ORDER.indexOf(h) !== -1 ? h : null;
   }
 
   var initialProto = readHashProto();
-  if (initialProto) {
-    store.getState().proto = initialProto;
-  }
+  if (initialProto) store.getState().proto = initialProto;
 
   function renderShellBar(st) {
     var meta = store.getData().protoMeta;
-    var protoBtns = PROTO_ORDER.map(function (id) {
+    var protoBtns = PROTO_ORDER.map(function (id, idx) {
       var m = meta[id];
       var active = st.proto === id;
-      return (
+      var divider = idx === 5
+        ? '<span class="w-px h-4 bg-white/20 mx-0.5 shrink-0" aria-hidden="true"></span>'
+        : '';
+      return divider +
         '<button type="button" data-action="set-proto" data-proto="' + id + '" ' +
-        'title="' + S.esc(m.title) + ' (клавиша ' + m.num.replace(/^0/, '') + ')" ' +
-        'class="tap-btn h-7 px-2.5 rounded-lg text-[11.5px] font-bold whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition cursor-pointer ' +
-        (active
-          ? 'bg-white text-slate-950 shadow-sm'
-          : 'text-slate-300 hover:text-white hover:bg-white/10') + '">' +
+        'title="' + S.esc(m.title) + ' (клавиша ' + (idx === 9 ? '0' : (idx + 1)) + ')" ' +
+        'class="tap-btn h-7 px-2 rounded-lg text-[11px] font-bold whitespace-nowrap shrink-0 inline-flex items-center gap-1 transition cursor-pointer ' +
+        (active ? 'bg-white text-slate-950 shadow-sm' : 'text-slate-300 hover:text-white hover:bg-white/10') + '">' +
         '<span class="font-mono-num text-[10px] ' + (active ? 'text-blue-700' : 'text-slate-400') + '">' + m.num + '</span>' +
-        '<span>' + S.esc(m.shortName) + '</span>' +
-        '</button>'
-      );
+        '<span class="hidden 2xl:inline">' + S.esc(m.shortName) + '</span>' +
+        (active ? '<span class="2xl:hidden">' + S.esc(m.shortName) + '</span>' : '') +
+        '</button>';
     }).join('');
 
     var isRent = st.dealMode === 'rent';
+    var curIdx = PROTO_ORDER.indexOf(st.proto);
+    var prevId = PROTO_ORDER[(curIdx - 1 + PROTO_ORDER.length) % PROTO_ORDER.length];
+    var nextId = PROTO_ORDER[(curIdx + 1) % PROTO_ORDER.length];
+
     return (
-      '<div class="proto-shell-bar sticky top-0 z-50 min-h-12 sm:h-12 px-3 sm:px-4 py-1.5 sm:py-0 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-2 gap-y-1.5 text-white">' +
+      '<div class="proto-shell-bar sticky top-0 z-50 min-h-12 sm:h-12 px-2.5 sm:px-4 py-1.5 sm:py-0 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-2 gap-y-1.5 text-white">' +
       '  <div class="flex items-center gap-2 shrink-0 order-1">' +
       '    <span class="inline-flex items-center gap-1.5 font-extrabold text-[11.5px] tracking-tight whitespace-nowrap">' +
       '      <span class="w-5 h-5 rounded-md bg-blue-600 text-white text-[10px] font-black inline-flex items-center justify-center">Y</span>' +
       '      <span>YOTEI · CARD LAB</span>' +
       '    </span>' +
-      '    <span class="hidden md:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-mono-num font-bold whitespace-nowrap">' +
-      '      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>DEMO DATA' +
+      '    <span class="hidden lg:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-mono-num font-bold whitespace-nowrap">' +
+      '      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>DEMO' +
       '    </span>' +
       '  </div>' +
 
-      '  <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 order-3 sm:order-2 w-full sm:w-auto" aria-label="Выбор прототипа">' +
+      '  <nav class="flex items-center gap-0.5 overflow-x-auto no-scrollbar py-0.5 order-3 sm:order-2 w-full sm:w-auto" aria-label="Выбор прототипа">' +
+      '    <button type="button" data-action="set-proto" data-proto="' + prevId + '" aria-label="Предыдущий" class="hidden sm:inline-flex h-7 w-7 rounded-lg hover:bg-white/10 text-slate-300 items-center justify-center shrink-0 cursor-pointer"><i data-lucide="chevron-left" class="w-3.5 h-3.5"></i></button>' +
       protoBtns +
+      '    <button type="button" data-action="set-proto" data-proto="' + nextId + '" aria-label="Следующий" class="hidden sm:inline-flex h-7 w-7 rounded-lg hover:bg-white/10 text-slate-300 items-center justify-center shrink-0 cursor-pointer"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></button>' +
       '  </nav>' +
 
       '  <div class="flex items-center gap-1.5 shrink-0 order-2 sm:order-3">' +
+      '    <button type="button" data-action="toggle-all-protos" class="h-7 px-2 rounded-lg border border-white/15 bg-white/10 hover:bg-white/20 text-slate-100 text-[11px] font-bold inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"><i data-lucide="layout-grid" class="w-3 h-3"></i><span>Все 10</span></button>' +
+      '    <button type="button" data-action="toggle-cmd-palette" title="Команды (Ctrl+K)" class="hidden md:inline-flex h-7 px-2 rounded-lg border border-white/15 bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] font-mono-num font-bold items-center gap-1 whitespace-nowrap cursor-pointer">⌘K</button>' +
       '    <div class="inline-flex p-0.5 rounded-lg bg-white/10 border border-white/10">' +
-      '      <button type="button" data-action="set-deal-mode" data-mode="rent" class="h-6 px-2 rounded-md text-[11px] font-bold transition cursor-pointer whitespace-nowrap ' + (isRent ? 'bg-white text-slate-950' : 'text-slate-300 hover:text-white') + '">Аренда</button>' +
-      '      <button type="button" data-action="set-deal-mode" data-mode="sale" class="h-6 px-2 rounded-md text-[11px] font-bold transition cursor-pointer whitespace-nowrap ' + (!isRent ? 'bg-white text-slate-950' : 'text-slate-300 hover:text-white') + '">Продажа</button>' +
+      '      <button type="button" data-action="set-deal-mode" data-mode="rent" class="h-6 px-2 rounded-md text-[10.5px] font-bold transition cursor-pointer whitespace-nowrap ' + (isRent ? 'bg-white text-slate-950' : 'text-slate-300 hover:text-white') + '">Аренда</button>' +
+      '      <button type="button" data-action="set-deal-mode" data-mode="sale" class="h-6 px-2 rounded-md text-[10.5px] font-bold transition cursor-pointer whitespace-nowrap ' + (!isRent ? 'bg-white text-slate-950' : 'text-slate-300 hover:text-white') + '">Продажа</button>' +
       '    </div>' +
-      '    <button type="button" data-action="toggle-info" title="Что изменено в этом прототипе" class="hidden sm:inline-flex items-center gap-1 h-7 px-2.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-slate-200 text-[11px] font-bold whitespace-nowrap cursor-pointer">' +
-      '      <i data-lucide="info" class="w-3.5 h-3.5"></i><span class="hidden lg:inline">Что изменено?</span>' +
-      '    </button>' +
+      '    <button type="button" data-action="toggle-info" title="Что изменено?" class="hidden sm:inline-flex items-center justify-center h-7 w-7 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-slate-200 cursor-pointer"><i data-lucide="info" class="w-3.5 h-3.5"></i></button>' +
       '  </div>' +
       '</div>'
     );
@@ -71,18 +75,11 @@
     if (!st.toast) return '';
     var tone = st.toast.tone;
     var cls =
-      tone === 'success'
-        ? 'bg-emerald-950/95 border-emerald-500/40 text-emerald-100'
-        : tone === 'danger'
-        ? 'bg-rose-950/95 border-rose-500/45 text-rose-100'
-        : tone === 'warning'
-        ? 'bg-amber-950/95 border-amber-500/45 text-amber-100'
+      tone === 'success' ? 'bg-emerald-950/95 border-emerald-500/40 text-emerald-100'
+        : tone === 'danger' ? 'bg-rose-950/95 border-rose-500/45 text-rose-100'
+        : tone === 'warning' ? 'bg-amber-950/95 border-amber-500/45 text-amber-100'
         : 'bg-slate-900/95 border-slate-700 text-slate-100';
-    return (
-      '<div role="status" class="proto-toast fixed bottom-5 left-1/2 -translate-x-1/2 z-[120] px-4 py-2 rounded-xl border shadow-2xl text-xs font-bold whitespace-nowrap max-w-[92vw] truncate ' + cls + '">' +
-      S.esc(st.toast.message) +
-      '</div>'
-    );
+    return '<div role="status" class="proto-toast fixed bottom-5 left-1/2 -translate-x-1/2 z-[120] px-4 py-2 rounded-xl border shadow-2xl text-xs font-bold whitespace-nowrap max-w-[92vw] truncate ' + cls + '">' + S.esc(st.toast.message) + '</div>';
   }
 
   var lastProto = null;
@@ -101,143 +98,135 @@
       '</div>' +
       S.renderLightbox(store) +
       S.renderInfoModal(store) +
+      S.renderAllProtosModal(store) +
+      S.renderCmdPalette(store) +
       renderToast(st);
 
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
       window.lucide.createIcons();
     }
+
+    if (st.cmdPaletteOpen) {
+      var ci = appEl.querySelector('[data-cmd-input]');
+      if (ci && document.activeElement !== ci) {
+        ci.focus();
+      }
+    }
   }
 
   store.subscribe(render);
 
-  // Event delegation
+  function runCommand(cmdId) {
+    store.getState().cmdPaletteOpen = false;
+    if (cmdId.indexOf('proto_') === 0) {
+      store.setProto(cmdId.replace('proto_', ''));
+      return;
+    }
+    switch (cmdId) {
+      case 'call_ok': store.recordCall('REACHED'); break;
+      case 'call_miss': store.recordCall('NO_ANSWER'); break;
+      case 'go_rel': store.setTab('relations'); break;
+      case 'go_feed': store.setTab('feed'); break;
+      case 'go_pres': store.setTab('presentation'); break;
+      case 'toggle_deal': store.setDealMode(store.getState().dealMode === 'rent' ? 'sale' : 'rent'); break;
+      case 'toggle_safe':
+        if (store.getState().proto !== 'p5') store.setProto('p5');
+        store.toggleClientSafe();
+        break;
+      case 'copy_link': store.copyText(store.getData().shareUrl, 'Демо-ссылка скопирована'); break;
+      default: render(); break;
+    }
+  }
+
   document.addEventListener('click', function (e) {
     var target = e.target;
     var actionEl = target.closest('[data-action]');
-
     if (!actionEl) {
-      if (!target.closest('[data-menu-root]')) {
-        store.closeMenus();
-      }
+      if (!target.closest('[data-menu-root]')) store.closeMenus();
       return;
     }
 
     var action = actionEl.getAttribute('data-action');
-    if (action === 'submit-comment') return;
+    if (action === 'submit-comment' || action === 'add-task-form' || action === 'reply-inquiry-form') return;
 
-    if (action === 'close-lightbox-backdrop') {
-      if (target === actionEl) store.closeLightbox();
-      return;
-    }
-    if (action === 'close-info-backdrop') {
-      if (target === actionEl) store.toggleInfoModal(false);
-      return;
-    }
+    if (action === 'close-lightbox-backdrop') { if (target === actionEl) store.closeLightbox(); return; }
+    if (action === 'close-info-backdrop') { if (target === actionEl) store.toggleInfoModal(false); return; }
+    if (action === 'close-all-protos-backdrop') { if (target === actionEl) store.toggleAllProtos(false); return; }
+    if (action === 'close-cmd-backdrop') { if (target === actionEl) store.toggleCmdPalette(false); return; }
 
     e.preventDefault();
     switch (action) {
-      case 'set-proto':
-        store.setProto(actionEl.getAttribute('data-proto'));
+      case 'set-proto': store.setProto(actionEl.getAttribute('data-proto')); break;
+      case 'set-deal-mode': store.setDealMode(actionEl.getAttribute('data-mode')); break;
+      case 'toggle-info': store.toggleInfoModal(); break;
+      case 'close-info': store.toggleInfoModal(false); break;
+      case 'toggle-all-protos': store.toggleAllProtos(); break;
+      case 'close-all-protos': store.toggleAllProtos(false); break;
+      case 'toggle-cmd-palette': store.toggleCmdPalette(); break;
+      case 'cmd-run': runCommand(actionEl.getAttribute('data-cmd')); break;
+      case 'set-stage': store.setStage(actionEl.getAttribute('data-stage')); break;
+      case 'set-tab': store.setTab(actionEl.getAttribute('data-tab')); break;
+      case 'set-spec-tab': store.setSpecTab(actionEl.getAttribute('data-spectab')); break;
+      case 'set-relations-filter': store.setRelationsFilter(actionEl.getAttribute('data-filter')); break;
+      case 'set-photo-filter': store.setPhotoFilter(actionEl.getAttribute('data-filter')); break;
+      case 'set-p2-dock-tab': store.setP2DockTab(actionEl.getAttribute('data-dock')); break;
+      case 'set-p6-right-mode': store.setP6RightMode(actionEl.getAttribute('data-mode')); break;
+      case 'set-p7-left-tab': store.setP7LeftTab(actionEl.getAttribute('data-tab')); break;
+      case 'set-p9-tab': store.setP9Tab(actionEl.getAttribute('data-tab')); break;
+      case 'set-p10-tab': store.setP10Tab(actionEl.getAttribute('data-tab')); break;
+      case 'set-photo': store.setPhoto(Number(actionEl.getAttribute('data-idx') || 0)); break;
+      case 'photo-prev': store.setPhoto(store.getState().activePhotoIdx - 1); break;
+      case 'photo-next': store.setPhoto(store.getState().activePhotoIdx + 1); break;
+      case 'open-lightbox': store.openLightbox(Number(actionEl.getAttribute('data-idx') || 0)); break;
+      case 'close-lightbox': store.closeLightbox(); break;
+      case 'toggle-menu': store.toggleMenu(actionEl.getAttribute('data-menu')); break;
+      case 'toggle-favorite': store.toggleFavorite(); break;
+      case 'toggle-coowners': store.toggleCoOwners(); break;
+      case 'toggle-client-safe': store.toggleClientSafe(); break;
+      case 'toggle-right-dock': store.toggleRightDock(); break;
+      case 'call-reached': store.recordCall('REACHED'); break;
+      case 'call-missed': store.recordCall('NO_ANSWER'); break;
+      case 'archive-object': store.archiveObject(); break;
+      case 'restore-object': store.restoreObject(); break;
+      case 'transfer-agent': store.transferAgent(actionEl.getAttribute('data-agent')); break;
+      case 'select-poi': store.selectPoi(actionEl.getAttribute('data-poi')); break;
+      case 'set-feed-filter': store.setFeedFilter(actionEl.getAttribute('data-filter')); break;
+      case 'set-comment-type-pill':
+        store.getState().commentType = actionEl.getAttribute('data-type');
+        render();
         break;
-      case 'set-deal-mode':
-        store.setDealMode(actionEl.getAttribute('data-mode'));
+      case 'apply-quick-note':
+        store.getState().commentDraft = actionEl.getAttribute('data-tpl') || '';
+        render();
         break;
-      case 'toggle-info':
-        store.toggleInfoModal();
-        break;
-      case 'close-info':
-        store.toggleInfoModal(false);
-        break;
-      case 'set-stage':
-        store.setStage(actionEl.getAttribute('data-stage'));
-        break;
-      case 'set-tab':
-        store.setTab(actionEl.getAttribute('data-tab'));
-        break;
-      case 'set-spec-tab':
-        store.setSpecTab(actionEl.getAttribute('data-spectab'));
-        break;
-      case 'set-photo':
-        store.setPhoto(Number(actionEl.getAttribute('data-idx') || 0));
-        break;
-      case 'photo-prev':
-        store.setPhoto(store.getState().activePhotoIdx - 1);
-        break;
-      case 'photo-next':
-        store.setPhoto(store.getState().activePhotoIdx + 1);
-        break;
-      case 'open-lightbox':
-        store.openLightbox(Number(actionEl.getAttribute('data-idx') || 0));
-        break;
-      case 'close-lightbox':
-        store.closeLightbox();
-        break;
-      case 'toggle-menu':
-        store.toggleMenu(actionEl.getAttribute('data-menu'));
-        break;
-      case 'toggle-favorite':
-        store.toggleFavorite();
-        break;
-      case 'toggle-coowners':
-        store.toggleCoOwners();
-        break;
-      case 'toggle-client-safe':
-        store.toggleClientSafe();
-        break;
-      case 'toggle-right-dock':
-        store.toggleRightDock();
-        break;
-      case 'call-reached':
-        store.recordCall('REACHED');
-        break;
-      case 'call-missed':
-        store.recordCall('NO_ANSWER');
-        break;
-      case 'archive-object':
-        store.archiveObject();
-        break;
-      case 'restore-object':
-        store.restoreObject();
-        break;
-      case 'transfer-agent':
-        store.transferAgent(actionEl.getAttribute('data-agent'));
-        break;
-      case 'select-poi':
-        store.selectPoi(actionEl.getAttribute('data-poi'));
-        break;
-      case 'set-feed-filter':
-        store.setFeedFilter(actionEl.getAttribute('data-filter'));
-        break;
-      case 'reply-inquiry':
-        store.markInquiryReplied(actionEl.getAttribute('data-event'));
-        break;
-      case 'toggle-task':
-        store.toggleTask(actionEl.getAttribute('data-task'));
-        break;
-      case 'toggle-ad':
-        store.toggleAd(actionEl.getAttribute('data-ad'));
-        break;
-      case 'toggle-access':
-        store.toggleAccess(actionEl.getAttribute('data-field'));
-        break;
-      case 'copy-link':
-        store.copyText(store.getData().shareUrl, 'Демо-ссылка на объект скопирована');
-        break;
-      case 'copy-xml':
-        store.copyText(
-          'https://arch1cat.github.io/test123' + (actionEl.getAttribute('data-path') || ''),
-          'Ссылка на демо XML-фид скопирована'
+      case 'send-lead-pres': store.sendLeadPresentation(actionEl.getAttribute('data-lead')); break;
+      case 'schedule-lead-showing': store.scheduleLeadShowing(actionEl.getAttribute('data-lead')); break;
+      case 'advance-deal': store.advanceDealStage(actionEl.getAttribute('data-deal')); break;
+      case 'set-proposal-status':
+        store.setProposalStatus(
+          actionEl.getAttribute('data-prop'),
+          actionEl.getAttribute('data-status'),
+          actionEl.getAttribute('data-tone')
         );
         break;
-      case 'demo-toast':
-        store.showToast(actionEl.getAttribute('data-msg') || 'Демо-действие выполнено', 'info');
+      case 'toggle-task': store.toggleTask(actionEl.getAttribute('data-task')); break;
+      case 'toggle-ad': store.toggleAd(actionEl.getAttribute('data-ad')); break;
+      case 'set-pres-theme': store.setPresTheme(actionEl.getAttribute('data-theme')); break;
+      case 'toggle-pres-photo': store.togglePresPhoto(actionEl.getAttribute('data-photo')); break;
+      case 'toggle-access': store.toggleAccess(actionEl.getAttribute('data-field')); break;
+      case 'copy-link': store.copyText(store.getData().shareUrl, 'Демо-ссылка на объект скопирована'); break;
+      case 'copy-text':
+        store.copyText(actionEl.getAttribute('data-text') || '', actionEl.getAttribute('data-msg') || 'Скопировано');
         break;
-      default:
+      case 'copy-xml':
+        store.copyText('https://arch1cat.github.io/test123' + (actionEl.getAttribute('data-path') || ''), 'Ссылка на демо XML-фид скопирована');
         break;
+      case 'demo-toast': store.showToast(actionEl.getAttribute('data-msg') || 'Демо-действие выполнено', 'info'); break;
+      default: break;
     }
   });
 
-  // Live in-place input updates (no full re-render -> zero focus loss!)
+  // In-place updates during typing (zero focus loss!)
   document.addEventListener('input', function (e) {
     var t = e.target;
     if (t.matches('[data-pres-input]')) {
@@ -249,63 +238,97 @@
     }
     if (t.matches('textarea[name="comment"]')) {
       store.getState().commentDraft = t.value;
+      return;
+    }
+    if (t.matches('[data-task-input]')) {
+      store.getState().taskDraft = t.value;
+      return;
+    }
+    if (t.matches('[data-reply-input]')) {
+      store.getState().replyDrafts[t.getAttribute('data-reply-input')] = t.value;
+      return;
+    }
+    if (t.matches('[data-cmd-input]')) {
+      store.getState().cmdQuery = t.value;
+      var q = t.value.toLowerCase();
+      var listEl = document.querySelector('[data-cmd-list]');
+      if (listEl) {
+        var items = S.getCmdItems(store).filter(function (it) {
+          return !q || it.label.toLowerCase().indexOf(q) !== -1 || it.hint.toLowerCase().indexOf(q) !== -1;
+        });
+        listEl.innerHTML = items.length
+          ? items.map(function (it) {
+              return '<button type="button" data-action="cmd-run" data-cmd="' + S.esc(it.id) + '" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-left text-xs font-semibold hover:bg-slate-100 transition cursor-pointer"><span class="flex items-center gap-2.5 min-w-0"><i data-lucide="' + it.icon + '" class="w-3.5 h-3.5 text-slate-500 shrink-0"></i><span class="truncate">' + S.esc(it.label) + '</span></span><span class="text-[10.5px] font-mono-num text-slate-400 shrink-0">' + S.esc(it.hint) + '</span></button>';
+            }).join('')
+          : '<div class="py-6 text-center text-xs text-slate-400">Ничего не найдено</div>';
+        if (window.lucide) window.lucide.createIcons();
+      }
     }
   });
 
   document.addEventListener('change', function (e) {
     var t = e.target;
-    if (t.matches('select[data-action="set-comment-type"]')) {
-      store.getState().commentType = t.value;
-      return;
-    }
     if (t.matches('select[data-action="pres-select"]')) {
-      var f = t.getAttribute('data-field');
-      store.updatePresField(f, t.value);
+      store.updatePresField(t.getAttribute('data-field'), t.value);
       render();
     }
   });
 
   document.addEventListener('submit', function (e) {
-    var form = e.target.closest('form[data-action="submit-comment"]');
-    if (!form) return;
-    e.preventDefault();
-    var ta = form.querySelector('textarea[name="comment"]');
-    var val = ta ? ta.value : '';
-    var typeSel = form.querySelector('select[data-action="set-comment-type"]');
-    var kind = typeSel ? typeSel.value : 'COMMENT';
-    store.addComment(val, kind);
+    var commentForm = e.target.closest('form[data-action="submit-comment"]');
+    if (commentForm) {
+      e.preventDefault();
+      var ta = commentForm.querySelector('textarea[name="comment"]');
+      store.addComment(ta ? ta.value : '', store.getState().commentType);
+      return;
+    }
+    var taskForm = e.target.closest('form[data-action="add-task-form"]');
+    if (taskForm) {
+      e.preventDefault();
+      var ti = taskForm.querySelector('input[name="taskTitle"]');
+      store.addTask(ti ? ti.value : '');
+      return;
+    }
+    var replyForm = e.target.closest('form[data-action="reply-inquiry-form"]');
+    if (replyForm) {
+      e.preventDefault();
+      var evId = replyForm.getAttribute('data-event');
+      var ri = replyForm.querySelector('input[name="reply"]');
+      store.replyToInquiry(evId, ri ? ri.value : '');
+    }
   });
 
-  // Keyboard shortcuts
   document.addEventListener('keydown', function (e) {
     var tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
     var inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
     var st = store.getState();
 
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      store.toggleCmdPalette();
+      return;
+    }
     if (e.key === 'Escape') {
       if (st.lightboxOpen) { store.closeLightbox(); return; }
+      if (st.cmdPaletteOpen) { store.toggleCmdPalette(false); return; }
+      if (st.allProtosOpen) { store.toggleAllProtos(false); return; }
       if (st.infoModalOpen) { store.toggleInfoModal(false); return; }
       store.closeMenus();
       return;
     }
-
     if (st.lightboxOpen) {
       if (e.key === 'ArrowLeft') { store.setPhoto(st.activePhotoIdx - 1); return; }
       if (e.key === 'ArrowRight') { store.setPhoto(st.activePhotoIdx + 1); return; }
     }
-
     if (inField || e.ctrlKey || e.metaKey || e.altKey) return;
-    var numIdx = ['1', '2', '3', '4', '5'].indexOf(e.key);
-    if (numIdx !== -1) {
-      store.setProto(PROTO_ORDER[numIdx]);
-    }
+    var keyMap = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+    var kIdx = keyMap.indexOf(e.key);
+    if (kIdx !== -1) store.setProto(PROTO_ORDER[kIdx]);
   });
 
   window.addEventListener('hashchange', function () {
     var p = readHashProto();
-    if (p && p !== store.getState().proto) {
-      store.setProto(p);
-    }
+    if (p && p !== store.getState().proto) store.setProto(p);
   });
 
   render();

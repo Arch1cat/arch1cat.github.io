@@ -15,36 +15,12 @@
   ];
 
   var PHOTOS = [
-    {
-      id: 'ph1',
-      url: './assets/photo-1.jpg',
-      caption: 'Гостиная-студия с панорамными окнами'
-    },
-    {
-      id: 'ph2',
-      url: './assets/photo-2.jpg',
-      caption: 'Кухня-столовая с островом и встроенной техникой'
-    },
-    {
-      id: 'ph3',
-      url: './assets/photo-3.jpg',
-      caption: 'Спальня с выходом в гардеробную'
-    },
-    {
-      id: 'ph4',
-      url: './assets/photo-4.jpg',
-      caption: 'Санузел с душевой зоной walk-in'
-    },
-    {
-      id: 'ph5',
-      url: './assets/photo-5.jpg',
-      caption: 'Обеденная зона у окон с видом на зелёный двор'
-    },
-    {
-      id: 'ph6',
-      url: './assets/photo-6.jpg',
-      caption: 'Фасад ЖК «Парковый Квартал» и двор'
-    }
+    { id: 'ph1', url: './assets/photo-1.jpg', caption: 'Гостиная-студия с панорамными окнами', group: 'interior' },
+    { id: 'ph2', url: './assets/photo-2.jpg', caption: 'Кухня-столовая с островом и встроенной техникой', group: 'interior' },
+    { id: 'ph3', url: './assets/photo-3.jpg', caption: 'Спальня с выходом в гардеробную', group: 'interior' },
+    { id: 'ph4', url: './assets/photo-4.jpg', caption: 'Санузел с душевой зоной walk-in', group: 'interior' },
+    { id: 'ph5', url: './assets/photo-5.jpg', caption: 'Обеденная зона у окон с видом на зелёный двор', group: 'interior' },
+    { id: 'ph6', url: './assets/photo-6.jpg', caption: 'Фасад ЖК «Парковый Квартал» и двор', group: 'facade' }
   ];
 
   var AGENTS = [
@@ -105,13 +81,16 @@
       priceMain: '24 500 UAH',
       priceSuffix: '/ мес',
       priceRaw: 24500,
+      priceM2Num: 383,
+      districtAvgM2Label: '410 UAH/м²',
       currency: 'UAH',
       pricePerM2: '383 UAH/м²',
       priceChange: {
         dir: 'down',
         label: '-1 500 UAH (-6%)',
         from: '26 000 UAH',
-        to: '24 500 UAH'
+        to: '24 500 UAH',
+        pct: '-6%'
       },
       conversions: [
         { code: 'USD', value: '$589' },
@@ -121,7 +100,7 @@
       statePrograms: '—',
       utilities: 'По счётчикам + охрана 850 UAH',
       description:
-        'Светлая 2-комнатная квартира в современном доме бизнес-класса ЖК «Парковый Квартал» (демо-объект с вымышленными данными). Выполнена функциональная планировка: просторная кухня-гостиная с островом, отдельная спальня с гардеробной, совмещённый санузел с душевой walk-in и утеплённая панорамная лоджия с видом на сквер. Дом оборудован резервным генератором на лифты, воду и отопление; в подземном паркинге предусмотрено сертифицированное укрытие. Полный комплект встроенной техники, скоростной оптоволоконный интернет, возможна аренда с воспитанными питомцами.'
+        'Светлая 2-комнатная квартира в современном доме бизнес-класса ЖК «Парковый Квартал» (демо-объект с вымышленными данными). Выполнена функциональная планировка: просторная кухня-гостиная с островом, отдельная спальня с гардеробной, совмещённый санузел с душевой walk-in и обеденная зона у панорамных окон. Дом оборудован резервным генератором на лифты, воду и отопление; в подземном паркинге предусмотрено сертифицированное укрытие. Полный комплект встроенной техники, скоростной оптоволоконный интернет, возможна аренда с воспитанными питомцами.'
     },
     sale: {
       key: 'sale',
@@ -132,13 +111,16 @@
       priceMain: '$92 000',
       priceSuffix: '',
       priceRaw: 92000,
+      priceM2Num: 1438,
+      districtAvgM2Label: '$1 540/м²',
       currency: 'USD',
       pricePerM2: '$1 438/м²',
       priceChange: {
         dir: 'down',
         label: '-$3 000 (-3%)',
         from: '$95 000',
-        to: '$92 000'
+        to: '$92 000',
+        pct: '-3%'
       },
       conversions: [
         { code: 'UAH', value: '3 827 200 ₴' },
@@ -151,6 +133,62 @@
         'Предлагается к продаже видовая 2-комнатная квартира в современном ЖК «Парковый Квартал» (демо-объект с вымышленными данными). Право собственности более 3 лет, документы готовы к быстрой сделке, возможна покупка по программе єОселя. Дизайнерский ремонт в спокойной архитектурной палитре: натуральный светлый дуб, широкоформатный керамогранит, тёплый пол по всей квартире, шумоизоляция стен. Резервное питание дома и подземный паркинг с лифтом прямо на этаж.'
     }
   };
+
+  var MARKET_BENCHMARK = {
+    districtAvgRentM2: 410,
+    districtAvgSaleM2: 1540,
+    deltaPct: -6.6,
+    daysOnMarket: 11,
+    stageDays: 5,
+    readinessPct: 94,
+    lastSync: '14 мин назад'
+  };
+
+  var COMPLEX_PEERS = [
+    {
+      id: '#871',
+      title: '1-комн · 46 м² · 6/18 эт',
+      priceRent: '19 500 UAH',
+      priceSale: '$71 000',
+      m2Rent: '424 UAH/м²',
+      m2Sale: '$1 543/м²',
+      deltaRent: '+10.7% к #904',
+      deltaSale: '+7.3% к #904',
+      status: 'В работе',
+      photo: './assets/photo-2.jpg'
+    },
+    {
+      id: '#912',
+      title: '2-комн · 68 м² · 12/18 эт',
+      priceRent: '27 000 UAH',
+      priceSale: '$98 500',
+      m2Rent: '397 UAH/м²',
+      m2Sale: '$1 449/м²',
+      deltaRent: '+3.7% к #904',
+      deltaSale: '+0.8% к #904',
+      status: 'Эксклюзив',
+      photo: './assets/photo-3.jpg'
+    },
+    {
+      id: '#930',
+      title: '3-комн · 89 м² · 15/18 эт',
+      priceRent: '34 000 UAH',
+      priceSale: '$126 000',
+      m2Rent: '382 UAH/м²',
+      m2Sale: '$1 416/м²',
+      deltaRent: '-0.3% к #904',
+      deltaSale: '-1.5% к #904',
+      status: 'На прозвоне',
+      photo: './assets/photo-5.jpg'
+    }
+  ];
+
+  var QUICK_NOTE_TEMPLATES = [
+    'Ключи у консьержа во 2-м подъезде',
+    'Владелец готов к аргументированному торгу',
+    'Показ подтверждён, предупредить за 2 часа',
+    'Нужен повторный прозвон по цене'
+  ];
 
   var LOCATION = {
     region: 'Киевская обл.',
@@ -299,59 +337,69 @@
   var INITIAL_FEED = [
     {
       id: 'ev1',
+      dayGroup: 'Сегодня',
       type: 'CALL',
       tone: 'emerald',
       title: 'Прозвон: дозвонились до владельца',
       desc: 'Подтвердил актуальность цены и готовность к показам по будням после 17:00.',
       author: 'Дмитрий Соколов',
-      time: 'Сегодня, 10:15'
+      time: '10:15'
     },
     {
       id: 'ev2',
+      dayGroup: 'Сегодня',
       type: 'PORTAL',
       tone: 'blue',
-      title: 'Запрос с портала: Мария Л.',
-      desc: '«Добрый день! Можно посмотреть квартиру в пятницу вечером? Ищем на длительный срок, без детей, один кот.»',
-      author: 'Портал · OLX (демо)',
-      time: 'Вчера, 19:42',
+      title: 'Запрос с портала OLX · Мария Л.',
+      desc: 'Добрый день! Можно посмотреть квартиру в пятницу вечером? Ищем на длительный срок, без детей, один кот.',
+      author: 'OLX · Входящее сообщение',
+      time: '09:42',
       canReply: true,
-      replied: false
+      replied: false,
+      replyText: ''
     },
     {
       id: 'ev3',
+      dayGroup: 'Ранее',
       type: 'CHANGE',
       tone: 'amber',
-      title: 'Снижение цены (-6%)',
-      desc: 'Цена изменена с 26 000 UAH на 24 500 UAH по согласованию с владельцем.',
+      title: 'Снижение цены по согласованию',
+      desc: 'Владелец согласился скорректировать цену для ускорения сдачи.',
+      priceDiff: { from: '26 000 UAH', to: '24 500 UAH', pct: '-6%' },
       author: 'Дмитрий Соколов',
-      time: '21.12.2026, 16:08'
+      time: '21.12, 16:08'
     },
     {
       id: 'ev4',
+      dayGroup: 'Ранее',
       type: 'CHANGE',
       tone: 'indigo',
       title: 'Смена этапа воронки',
-      desc: 'Объект переведён с этапа «На прозвоне» → «В работе аренда».',
+      desc: 'Автоматическая запись после подтверждённого прозвона.',
+      stageDiff: { from: 'На прозвоне', to: 'В работе аренда' },
       author: 'Елена Мороз',
-      time: '19.12.2026, 12:30'
+      time: '19.12, 12:30'
     },
     {
       id: 'ev5',
+      dayGroup: 'Ранее',
       type: 'COMMENT',
       tone: 'slate',
       title: 'Заметка агента',
       desc: 'Ключи временно у консьержа во 2-м подъезде на случай срочного показа. Уточнять за 2 часа.',
       author: 'Дмитрий Соколов',
-      time: '17.12.2026, 14:11'
+      time: '17.12, 14:11'
     },
     {
       id: 'ev6',
-      type: 'TASK',
+      dayGroup: 'Ранее',
+      type: 'SHOWING',
       tone: 'violet',
       title: 'Выполнена фотосъёмка интерьера',
       desc: 'Загружены 6 интерьерных фотографий в карточку и включён водяной знак для презентаций.',
+      photoIndices: [0, 1, 2],
       author: 'Елена Мороз',
-      time: '14.12.2026, 15:40'
+      time: '14.12, 15:40'
     }
   ];
 
@@ -359,35 +407,47 @@
     {
       id: 'ld1',
       name: 'Ирина Мельник',
+      initials: 'ИМ',
       match: 96,
       budget: 'до 26 000 UAH',
       budgetSale: 'до $96 000',
       phone: '+38 (063) 000-21-01',
       note: '2 комн, Печерск, важен генератор',
+      matchTags: ['Бюджет', 'Печерск', 'Генератор', '2 комн'],
       status: 'Показ назначен',
-      statusTone: 'emerald'
+      statusTone: 'emerald',
+      sentPres: true,
+      showingScheduled: true
     },
     {
       id: 'ld2',
       name: 'Виктор Громов',
+      initials: 'ВГ',
       match: 89,
       budget: 'до 25 000 UAH',
       budgetSale: 'до $93 000',
       phone: '+38 (050) 000-42-02',
       note: 'Ищет рядом с м. Дворец Спорта',
+      matchTags: ['Бюджет', 'Метро рядом', '2 комн'],
       status: 'Презентация отправлена',
-      statusTone: 'blue'
+      statusTone: 'blue',
+      sentPres: true,
+      showingScheduled: false
     },
     {
       id: 'ld3',
       name: 'Олег Павленко',
+      initials: 'ОП',
       match: 82,
       budget: 'до 24 000 UAH',
       budgetSale: 'до $89 000',
       phone: '+38 (098) 000-63-03',
-      note: 'Нужен подземный паркинг',
+      note: 'Нужен подземный паркинг и тихий двор',
+      matchTags: ['Паркинг', 'Печерск'],
       status: 'Новый подбор',
-      statusTone: 'slate'
+      statusTone: 'slate',
+      sentPres: false,
+      showingScheduled: false
     }
   ];
 
@@ -396,7 +456,9 @@
       id: 'D-418',
       title: 'Аренда · Ирина Мельник',
       titleSale: 'Продажа · Ирина Мельник',
-      stage: 'Просмотр назначен',
+      pipelineSteps: ['Подбор', 'Показ', 'Торг', 'Задаток', 'Сделка'],
+      stepIndex: 1,
+      nextStep: 'Показ завтра в 14:00',
       date: '25.12.2026, 14:00',
       amountRent: '24 500 UAH',
       amountSale: '$92 000',
@@ -417,7 +479,7 @@
       id: 'pr2',
       lead: 'Виктор Громов',
       channel: 'WhatsApp',
-      status: 'Отправлена презентация',
+      status: 'Думает',
       tone: 'blue',
       time: 'Вчера, 18:20'
     }
@@ -449,7 +511,8 @@
       desc: 'Автовыгрузка через XML-фид каждые 4 часа с водяным знаком.',
       enabled: true,
       feedPath: '/api/feeds/demo-olx.xml',
-      views: 134
+      views: 134,
+      ctr: '4.8%'
     },
     {
       id: 'domria',
@@ -457,7 +520,8 @@
       desc: 'Публикация с верификацией площади и геометкой на карте.',
       enabled: true,
       feedPath: '/api/feeds/demo-domria.xml',
-      views: 80
+      views: 80,
+      ctr: '5.2%'
     },
     {
       id: 'lun',
@@ -465,7 +529,8 @@
       desc: 'Синхронизация каталога жилых комплексов и актуальной цены.',
       enabled: false,
       feedPath: '/api/feeds/demo-rieltor.xml',
-      views: 0
+      views: 0,
+      ctr: '—'
     },
     {
       id: 'telegram',
@@ -473,13 +538,15 @@
       desc: 'Публикация карточки с фото-альбомом и кнопкой записи на просмотр.',
       enabled: true,
       feedPath: '',
-      views: 54
+      views: 54,
+      ctr: '7.1%'
     }
   ];
 
   var VIEWS = {
     views30d: 412,
     totalViews: 1284,
+    sparkline: [28, 35, 31, 46, 52, 48, 63, 59, 71, 68, 82, 78],
     bySource: [
       { host: 'Сайт АН', views: 198 },
       { host: 'OLX', views: 134 },
@@ -493,68 +560,123 @@
 
   var PROTO_META = {
     p1: {
-      id: 'p1',
-      num: '01',
-      shortName: 'Mosaic Rail',
-      title: 'Hero Mosaic + Sticky Command Rail',
+      id: 'p1', num: '01', group: 'upgraded', shortName: 'Mosaic Rail',
+      title: 'Hero Mosaic + Sticky Command Rail (v2)',
       subtitle: 'Эволюция Yotei / PropTech Pro',
+      accentHex: '#043f88',
       changes: [
-        'Дублирование галереи устранено: сверху сразу архитектурная фото-мозаика (1+4 фото) с переходом в лайтбокс.',
-        'Стена из 10 цветных пилюль воронки сжата в компактный Dropdown-этап с индикатором прогресса (4/10).',
-        'Рабочие инструменты риелтора (цена, прозвон, владелец, агент, просмотры) всегда закреплены справа в sticky-рейле.',
-        '9 серых карточек под адрес заменены одной чистой строкой адреса + чипом метро + картой с POI.'
+        'Фото-мозаика 1+4 с фильтрами «Все / Интерьер / Фасад» — ноль дублирования галереи.',
+        'Правый sticky-рейл пересобран: Цена + спарклайн + рыночный индекс, объединённый блок Владелец + Прозвон.',
+        'Добавлена карточка «Пульс связей» (сделка, 3 заявки, 2 задачи) с мгновенным переходом в обновлённые Связи.',
+        'Новые Связи (match rings, пайплайн сделки, аналоги по ЖК) и Лента (шаблоны + чат-ответы).'
       ]
     },
     p2: {
-      id: 'p2',
-      num: '02',
-      shortName: 'Linear 3-Pane',
-      title: 'Three-Pane Split Workspace',
-      subtitle: 'Стиль Attio / Linear для скорости',
+      id: 'p2', num: '02', group: 'upgraded', shortName: 'Linear 3-Pane',
+      title: 'Three-Pane Split Workspace (v2)',
+      subtitle: 'Стиль Attio / Linear + ⌘K команды',
+      accentHex: '#1d4ed8',
       changes: [
-        'Трёхколоночный рабочий экран: слева плотный Inspector объекта, в центре контент/карта/связи, справа всегда живая Лента + Прозвон.',
-        'Не нужно уходить с вкладки «Детально», чтобы написать заметку, ответить клиенту или зафиксировать недозвон.',
-        'Ультратонкая шапка (48px) с интерактивным линейным степпером воронки вместо громоздких пилюль.',
-        'Жёсткая швейцарская сетка с 1px разделителями без вложенных «матрёшек» и теней.'
+        'Настоящий 3-колоночный desktop shell с независимым скроллом каждой панели.',
+        'В правом постоянном доке теперь 3 вкладки: «Лента», «Задачи», «Лиды» — работа со сделкой без ухода с карточки.',
+        'Кнопка быстрых команд ⌘K в шапке и линейный степпер воронки.',
+        'Клик-копирование ID и телефона, индикатор позиции цены относительно района.'
       ]
     },
     p3: {
-      id: 'p3',
-      num: '03',
-      shortName: 'Bento OS',
-      title: 'Bento Modular Command Grid',
-      subtitle: 'Асимметричная приборная панель',
+      id: 'p3', num: '03', group: 'upgraded', shortName: 'Bento OS',
+      title: 'Bento Modular Command Grid (v2)',
+      subtitle: 'Контрастный тёмно-синий акцент + пульс',
+      accentHex: '#0a192f',
       changes: [
-        'Первый экран считывается за 2 секунды без скролла: фото, цена, статус, владелец, прозвон, карта и пульс рекламы.',
-        'Миниатюры фото встроены прямо внутрь главного кадра (никакой отдельной полосы ниже).',
-        'Выделенная плитка «Пульс и реклама»: просмотры, живые статусы OLX/DOM.RIA/ЛУН и переход к 3 подходящим заявкам.',
-        '4 группы характеристик переведены в компактные табы внутри одной карточки.'
+        'Добавлен сильный визуальный якорь: тёмно-синяя финансовая плитка рядом с фото-сценой.',
+        'Плитка «Пульс и горячий лид» показывает совпадение 96% и статусы OLX/DOM.RIA/ЛУН.',
+        'Встроенные миниатюры прямо поверх главного фото и табы характеристик.',
+        'Переработанный дизайн всех вторичных разделов в единой bento-эстетике.'
       ]
     },
     p4: {
-      id: 'p4',
-      num: '04',
-      shortName: 'Dark Cockpit',
-      title: 'Dark Architectural Cockpit',
+      id: 'p4', num: '04', group: 'upgraded', shortName: 'Dark Cockpit',
+      title: 'Dark Architectural Cockpit (v2)',
       subtitle: 'Midnight Navy + Champagne Bronze',
+      accentHex: '#d4af7a',
       changes: [
-        'Кардинальный отход от шаблона «бело-голубой таблицы 2012 года» на палитру Yotei DESIGN.md (#070D18 + #D4AF7A).',
-        'Вертикальный левый навигационный рельс освобождает верх экрана под драматичный Hero-сплит 60/40.',
-        'Тёмная интерактивная карта, контрастная типографика tabular-nums и золотистые акценты автономности.',
-        'Все 6 вкладок (Лента, Связи, Презентация, Реклама, Доступ) полностью адаптированы под тёмную тему.'
+        'Левый навигационный рельс с превью объекта, живым этапом и счётчиками разделов.',
+        'Сбалансированный Hero 60/40 с адресными и автономностными чипами.',
+        'Полная тёмная тема для новых Связей (золотые match rings), чат-ленты и PDF-превью.',
+        'Тёмная интерактивная карта с золотой меткой объекта.'
       ]
     },
     p5: {
-      id: 'p5',
-      num: '05',
-      shortName: 'Swiss Dossier',
-      title: 'Editorial Swiss Dossier + Client Mode',
-      subtitle: 'Чистое досье с режимом показа клиенту',
+      id: 'p5', num: '05', group: 'upgraded', shortName: 'Swiss Dossier',
+      title: 'Editorial Swiss Dossier + Client Mode (v2)',
+      subtitle: 'Чистое досье с безопасным показом клиенту',
+      accentHex: '#0f766e',
       changes: [
-        'Главная киллер-фича: тумблер «Режим клиента» в 1 клик скрывает телефон владельца, прозвон и внутренние заметки.',
-        'Вместо половины экрана из серых карточек — одна компактная горизонтальная панель риелтора.',
-        'Журнальная 50/50 шапка объекта и чистый табличный лист характеристик с hairline-разделителями.',
-        'Один строгий акцент Deep Forest Teal (#0F766E) и максимум воздуха для работы с ноутбука или планшета.'
+        'Обновлённый «Режим клиента»: не просто скрывает владельца, а включает клиентскую панель «Записаться / PDF / Поделиться».',
+        '3-колоночная горизонтальная полоса риелтора (Владелец | Прозвон | Агент).',
+        'Воздушная журнальная типографика и единый акцент Deep Forest Teal.',
+        'Гармоничная интеграция новых Связей, Ленты и Презентации.'
+      ]
+    },
+    p6: {
+      id: 'p6', num: '06', group: 'new', shortName: 'Split Map',
+      title: 'Split Map Studio',
+      subtitle: 'Карта, аналоги по ЖК и карточка 50/50',
+      accentHex: '#c2410c',
+      changes: [
+        'Справа на всю высоту закреплён интерактивный экран с переключением: «Карта и ЖК», «Галерея», «Лента и лиды».',
+        'Можно сравнивать цены похожих квартир в том же ЖК прямо рядом с описанием и характеристиками.',
+        'Тёплый архитектурный акцент Terracotta (#C2410C) на чистом светлом фоне.',
+        'Идеально для агентств, работающих от локации и района.'
+      ]
+    },
+    p7: {
+      id: 'p7', num: '07', group: 'new', shortName: 'Deal Room',
+      title: 'Deal Room (Closing-First)',
+      subtitle: 'Связи и Лента сразу на первом экране',
+      accentHex: '#047857',
+      changes: [
+        'Архитектура для быстрого закрытия сделок: компактная сводка объекта сверху (~140px).',
+        'Сразу без кликов открыты две рабочие зоны: слева «Связи и воронка», справа «Прозвон и живая Лента».',
+        'Сверху — архитектурный шеврон-пайплайн с индикатором дней на этапе.',
+        'Акцент Deep Emerald-Jade (#047857) для фокуса на конверсии.'
+      ]
+    },
+    p8: {
+      id: 'p8', num: '08', group: 'new', shortName: 'Spatial Glass',
+      title: 'Spatial Glass Deck',
+      subtitle: 'Полноширинный Hero + парящее стекло',
+      accentHex: '#1e40af',
+      changes: [
+        'Иммерсивная полноширинная фото-сцена 21:9 с наложенной стеклянной панелью управления.',
+        'Плавающая навигация-таблетка по центру и воздушные карточки frosted-glass.',
+        'Холодная серебристая палитра (#E8EEF5) с акцентом Deep Sapphire (#1E40AF).',
+        'Максимум «вау»-эффекта для презентаций и премиальных объектов.'
+      ]
+    },
+    p9: {
+      id: 'p9', num: '09', group: 'new', shortName: 'Terminal',
+      title: 'Broker Terminal (High-Density)',
+      subtitle: 'Всё на одном экране без скролла',
+      accentHex: '#0369a1',
+      changes: [
+        'Тёмный тикер-бар (44px) со всеми KPI: цена, цена/м², разница к рынку, просмотры, лиды, задачи.',
+        'Сверхплотная 4-колоночная сетка: Фото+Рынок | Характеристики+Карта | Контакты+Лиды | Лента+Задачи.',
+        'Острые 4px границы и моноширинная типографика для опытных брокеров.',
+        'Вкладки для полноэкранной работы со Связями, Лентой, Презентацией и Рекламой.'
+      ]
+    },
+    p10: {
+      id: 'p10', num: '10', group: 'new', shortName: 'Field App',
+      title: 'Field Super-App',
+      subtitle: 'Формат для показа на телефоне и планшете',
+      accentHex: '#059669',
+      changes: [
+        'Story-колода фото слева с сегментированным прогрессом сверху и удобным свайпом.',
+        'Справа — тактильная карточка действий с обратным отсчётом до следующего показа.',
+        'Внизу парит плавающий док быстрого доступа: Позвонить · Дозвон · Недозвон · Связи · Лента · PDF.',
+        'Спроектировано под палец для риелтора «в полях».'
       ]
     }
   };
@@ -569,6 +691,9 @@
     agents: AGENTS,
     owners: OWNERS,
     dealModes: DEAL_MODES,
+    marketBenchmark: MARKET_BENCHMARK,
+    complexPeers: COMPLEX_PEERS,
+    quickNoteTemplates: QUICK_NOTE_TEMPLATES,
     location: LOCATION,
     getSpecGroups: getSpecGroups,
     amenities: AMENITIES,
@@ -578,14 +703,12 @@
     protoMeta: PROTO_META
   };
 
-  function pad(n) {
-    return n < 10 ? '0' + n : String(n);
-  }
-
-  function nowLabel() {
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function nowTime() {
     var d = new Date();
-    return 'Сегодня, ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    return pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
+  function nowLabel() { return 'Сегодня, ' + nowTime(); }
 
   var state = {
     proto: 'p1',
@@ -593,6 +716,13 @@
     stageId: 'WORK_RENT',
     activeTab: 'detail',
     specTab: 'space',
+    relationsFilter: 'ALL',
+    photoFilter: 'all',
+    p2DockTab: 'feed',
+    p6RightMode: 'map',
+    p7LeftTab: 'relations',
+    p9Tab: 'terminal',
+    p10Tab: 'actions',
     activePhotoIdx: 0,
     lightboxOpen: false,
     isFavorite: false,
@@ -603,6 +733,9 @@
     actionsMenuOpen: false,
     transferOpen: false,
     infoModalOpen: false,
+    allProtosOpen: false,
+    cmdPaletteOpen: false,
+    cmdQuery: '',
     selectedPoiId: 't1',
     agentId: 'ag1',
     isArchived: false,
@@ -617,8 +750,10 @@
     feed: INITIAL_FEED.map(function (item) { return Object.assign({}, item); }),
     commentDraft: '',
     commentType: 'COMMENT',
-    leads: INITIAL_LEADS.map(function (item) { return Object.assign({}, item); }),
-    deals: INITIAL_DEALS.map(function (item) { return Object.assign({}, item); }),
+    replyDrafts: {},
+    taskDraft: '',
+    leads: INITIAL_LEADS.map(function (item) { return Object.assign({}, item, { matchTags: item.matchTags.slice() }); }),
+    deals: INITIAL_DEALS.map(function (item) { return Object.assign({}, item, { pipelineSteps: item.pipelineSteps.slice() }); }),
     proposals: INITIAL_PROPOSALS.map(function (item) { return Object.assign({}, item); }),
     tasks: INITIAL_TASKS.map(function (item) { return Object.assign({}, item); }),
     ads: INITIAL_ADS.map(function (item) { return Object.assign({}, item); }),
@@ -626,6 +761,8 @@
       showContacts: 'AGENT',
       showAddress: 'YES',
       watermarks: 'YES',
+      theme: 'light',
+      photoIds: ['ph1', 'ph2', 'ph3'],
       title: DEAL_MODES.rent.title,
       description: DEAL_MODES.rent.description.slice(0, 260) + '…'
     },
@@ -643,11 +780,7 @@
 
   function emit() {
     for (var i = 0; i < listeners.length; i++) {
-      try {
-        listeners[i](state);
-      } catch (err) {
-        console.error('CRM_PROTO_STORE listener error:', err);
-      }
+      try { listeners[i](state); } catch (err) { console.error('CRM_PROTO_STORE error:', err); }
     }
   }
 
@@ -658,7 +791,7 @@
     toastTimer = setTimeout(function () {
       state.toast = null;
       emit();
-    }, 2800);
+    }, 2700);
   }
 
   function closeMenus() {
@@ -693,22 +826,18 @@
     },
     subscribe: function (fn) {
       listeners.push(fn);
-      return function () {
-        listeners = listeners.filter(function (l) { return l !== fn; });
-      };
+      return function () { listeners = listeners.filter(function (l) { return l !== fn; }); };
     },
     setProto: function (protoId) {
       if (!PROTO_META[protoId]) return;
       state.proto = protoId;
       closeMenus();
       state.infoModalOpen = false;
-      if (protoId === 'p2' && state.activeTab === 'feed') {
-        state.activeTab = 'detail';
-      }
+      state.allProtosOpen = false;
+      state.cmdPaletteOpen = false;
+      if (protoId === 'p2' && state.activeTab === 'feed') state.activeTab = 'detail';
       if (typeof window !== 'undefined' && window.location) {
-        try {
-          window.history.replaceState(null, '', '#' + protoId);
-        } catch (e) {}
+        try { window.history.replaceState(null, '', '#' + protoId); } catch (e) {}
       }
       emit();
       if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'instant' });
@@ -730,24 +859,33 @@
       state.isArchived = false;
       state.feed.unshift({
         id: 'ev_' + Date.now(),
+        dayGroup: 'Сегодня',
         type: 'CHANGE',
         tone: 'indigo',
         title: 'Смена этапа воронки',
-        desc: 'Этап изменён: «' + prev.label + '» → «' + next.label + '».',
+        desc: 'Этап обновлён вручную из карточки объекта.',
+        stageDiff: { from: prev.label, to: next.label },
         author: this.getAgent().name,
-        time: nowLabel()
+        time: nowTime()
       });
       showToast('Этап изменён: ' + next.label, 'success');
     },
     setTab: function (tabId) {
       state.activeTab = tabId;
+      if (state.proto === 'p7') state.p7LeftTab = tabId === 'feed' ? 'relations' : tabId;
+      if (state.proto === 'p9') state.p9Tab = tabId === 'detail' ? 'terminal' : tabId;
+      if (state.proto === 'p10') state.p10Tab = tabId === 'detail' ? 'actions' : tabId;
       closeMenus();
       emit();
     },
-    setSpecTab: function (specTabId) {
-      state.specTab = specTabId;
-      emit();
-    },
+    setSpecTab: function (id) { state.specTab = id; emit(); },
+    setRelationsFilter: function (id) { state.relationsFilter = id; emit(); },
+    setPhotoFilter: function (id) { state.photoFilter = id; emit(); },
+    setP2DockTab: function (id) { state.p2DockTab = id; emit(); },
+    setP6RightMode: function (id) { state.p6RightMode = id; emit(); },
+    setP7LeftTab: function (id) { state.p7LeftTab = id; emit(); },
+    setP9Tab: function (id) { state.p9Tab = id; emit(); },
+    setP10Tab: function (id) { state.p10Tab = id; emit(); },
     setPhoto: function (idx) {
       var len = PHOTOS.length;
       state.activePhotoIdx = ((idx % len) + len) % len;
@@ -760,32 +898,21 @@
       state.lightboxOpen = true;
       emit();
     },
-    closeLightbox: function () {
-      state.lightboxOpen = false;
-      emit();
-    },
+    closeLightbox: function () { state.lightboxOpen = false; emit(); },
     toggleFavorite: function () {
       state.isFavorite = !state.isFavorite;
       showToast(state.isFavorite ? 'Добавлено в избранное' : 'Убрано из избранного', 'info');
     },
-    toggleCoOwners: function () {
-      state.showCoOwners = !state.showCoOwners;
-      emit();
-    },
+    toggleCoOwners: function () { state.showCoOwners = !state.showCoOwners; emit(); },
     toggleClientSafe: function () {
       state.clientSafe = !state.clientSafe;
       closeMenus();
       showToast(
-        state.clientSafe
-          ? 'Режим клиента включён — контакты владельца скрыты'
-          : 'Режим риелтора возвращён',
+        state.clientSafe ? 'Режим клиента включён — приватные данные скрыты' : 'Режим риелтора возвращён',
         state.clientSafe ? 'success' : 'info'
       );
     },
-    toggleRightDock: function () {
-      state.rightDockOpen = !state.rightDockOpen;
-      emit();
-    },
+    toggleRightDock: function () { state.rightDockOpen = !state.rightDockOpen; emit(); },
     toggleMenu: function (menuKey) {
       var cur = !!state[menuKey];
       closeMenus();
@@ -800,12 +927,24 @@
     },
     toggleInfoModal: function (force) {
       state.infoModalOpen = typeof force === 'boolean' ? force : !state.infoModalOpen;
+      if (state.infoModalOpen) { state.allProtosOpen = false; state.cmdPaletteOpen = false; }
       emit();
     },
-    selectPoi: function (poiId) {
-      state.selectedPoiId = poiId;
+    toggleAllProtos: function (force) {
+      state.allProtosOpen = typeof force === 'boolean' ? force : !state.allProtosOpen;
+      if (state.allProtosOpen) { state.infoModalOpen = false; state.cmdPaletteOpen = false; }
       emit();
     },
+    toggleCmdPalette: function (force) {
+      state.cmdPaletteOpen = typeof force === 'boolean' ? force : !state.cmdPaletteOpen;
+      if (state.cmdPaletteOpen) {
+        state.infoModalOpen = false;
+        state.allProtosOpen = false;
+        state.cmdQuery = '';
+      }
+      emit();
+    },
+    selectPoi: function (poiId) { state.selectedPoiId = poiId; emit(); },
     recordCall: function (outcome) {
       var agent = this.getAgent();
       var stamp = nowLabel();
@@ -817,12 +956,13 @@
         state.call.lastReachedAt = stamp;
         state.feed.unshift({
           id: 'ev_' + Date.now(),
+          dayGroup: 'Сегодня',
           type: 'CALL',
           tone: 'emerald',
           title: 'Прозвон: дозвонились до владельца',
           desc: 'Статус актуальности подтверждён в 1 клик.',
           author: agent.name,
-          time: stamp
+          time: nowTime()
         });
         showToast('Звонок зафиксирован: дозвонились', 'success');
       } else {
@@ -830,6 +970,7 @@
         var count = state.call.consecutiveMissed;
         state.feed.unshift({
           id: 'ev_' + Date.now(),
+          dayGroup: 'Сегодня',
           type: 'CALL',
           tone: count >= 3 ? 'rose' : 'amber',
           title: 'Прозвон: недозвон (' + count + '/5)',
@@ -837,12 +978,10 @@
             ? 'Достигнут порог предупреждения. Рекомендуется перенос в архив или повторный звонок завтра.'
             : 'Абонент не отвечает. Повторить попытку позже.',
           author: agent.name,
-          time: stamp
+          time: nowTime()
         });
         showToast(
-          count >= 3
-            ? 'Недозвон ' + count + '/5 — проверьте предупреждение'
-            : 'Зафиксирован недозвон (' + count + '/5)',
+          count >= 3 ? 'Недозвон ' + count + '/5 — проверьте предупреждение' : 'Зафиксирован недозвон (' + count + '/5)',
           count >= 3 ? 'danger' : 'warning'
         );
       }
@@ -852,12 +991,14 @@
       state.actionsMenuOpen = false;
       state.feed.unshift({
         id: 'ev_' + Date.now(),
+        dayGroup: 'Сегодня',
         type: 'CHANGE',
         tone: 'rose',
         title: 'Объект перенесён в архив (демо)',
         desc: 'Причина: серия недозвонов или закрытие по решению агента.',
+        stageDiff: { from: this.getStage().label, to: 'Архив' },
         author: this.getAgent().name,
-        time: nowLabel()
+        time: nowTime()
       });
       showToast('Объект перенесён в архив (демо)', 'warning');
     },
@@ -866,63 +1007,189 @@
       state.call.consecutiveMissed = 0;
       state.feed.unshift({
         id: 'ev_' + Date.now(),
+        dayGroup: 'Сегодня',
         type: 'CHANGE',
         tone: 'emerald',
         title: 'Объект восстановлен из архива (демо)',
         desc: 'Счётчик недозвонов сброшен до 0.',
         author: this.getAgent().name,
-        time: nowLabel()
+        time: nowTime()
       });
       showToast('Объект восстановлен из архива', 'success');
     },
     transferAgent: function (agentId) {
       if (state.agentId === agentId) { state.transferOpen = false; emit(); return; }
+      var prevAg = this.getAgent();
       state.agentId = agentId;
       state.transferOpen = false;
       var ag = this.getAgent();
       state.feed.unshift({
         id: 'ev_' + Date.now(),
+        dayGroup: 'Сегодня',
         type: 'CHANGE',
         tone: 'indigo',
         title: 'Передача объекта агенту',
-        desc: 'Новый ответственный: ' + ag.name + ' (' + ag.shortRole + ').',
+        desc: 'Ответственный обновлён.',
+        stageDiff: { from: prevAg.name, to: ag.name },
         author: 'Администратор (демо)',
-        time: nowLabel()
+        time: nowTime()
       });
       showToast('Объект передан: ' + ag.name, 'success');
     },
-    setFeedFilter: function (filterId) {
-      state.feedFilter = filterId;
-      emit();
-    },
+    setFeedFilter: function (filterId) { state.feedFilter = filterId; emit(); },
     addComment: function (text, type) {
       var trimmed = String(text || '').trim();
-      if (!trimmed) {
-        showToast('Введите текст заметки', 'warning');
-        return false;
-      }
+      if (!trimmed) { showToast('Введите текст заметки', 'warning'); return false; }
       var kind = type || state.commentType || 'COMMENT';
+      var titleMap = {
+        CALL: 'Итог звонка',
+        SHOWING: 'Отчёт о показе',
+        OFFER: 'Фиксация офера',
+        COMMENT: 'Заметка агента'
+      };
+      var toneMap = { CALL: 'emerald', SHOWING: 'violet', OFFER: 'amber', COMMENT: 'blue' };
       state.feed.unshift({
         id: 'ev_' + Date.now(),
+        dayGroup: 'Сегодня',
         type: kind,
-        tone: kind === 'CALL' ? 'emerald' : 'blue',
-        title: kind === 'CALL' ? 'Итог звонка' : 'Заметка агента',
+        tone: toneMap[kind] || 'blue',
+        title: titleMap[kind] || 'Заметка агента',
         desc: trimmed,
         author: this.getAgent().name,
-        time: nowLabel()
+        time: nowTime()
       });
       state.commentDraft = '';
       showToast('Запись добавлена в ленту', 'success');
       return true;
     },
-    markInquiryReplied: function (eventId) {
+    replyToInquiry: function (eventId, text) {
+      var msg = String(text || '').trim() || 'Добрый день! Да, в пятницу в 18:30 свободно — с питомцем можно. Подтверждаете?';
       for (var i = 0; i < state.feed.length; i++) {
         if (state.feed[i].id === eventId) {
           state.feed[i].replied = true;
+          state.feed[i].replyText = msg;
           break;
         }
       }
+      state.replyDrafts[eventId] = '';
       showToast('Ответ клиенту отправлен (демо)', 'success');
+    },
+    sendLeadPresentation: function (leadId) {
+      var lead = null;
+      for (var i = 0; i < state.leads.length; i++) {
+        if (state.leads[i].id === leadId) { lead = state.leads[i]; break; }
+      }
+      if (!lead) return;
+      lead.sentPres = true;
+      if (lead.status === 'Новый подбор') {
+        lead.status = 'Презентация отправлена';
+        lead.statusTone = 'blue';
+      }
+      state.proposals.unshift({
+        id: 'pr_' + Date.now(),
+        lead: lead.name,
+        channel: 'PDF · Telegram',
+        status: 'Отправлено',
+        tone: 'blue',
+        time: 'Только что'
+      });
+      state.feed.unshift({
+        id: 'ev_' + Date.now(),
+        dayGroup: 'Сегодня',
+        type: 'SHOWING',
+        tone: 'blue',
+        title: 'Отправлена PDF-презентация',
+        desc: 'Клиент: ' + lead.name + ' (совпадение ' + lead.match + '%).',
+        author: this.getAgent().name,
+        time: nowTime()
+      });
+      showToast('Презентация отправлена: ' + lead.name, 'success');
+    },
+    scheduleLeadShowing: function (leadId) {
+      var lead = null;
+      for (var i = 0; i < state.leads.length; i++) {
+        if (state.leads[i].id === leadId) { lead = state.leads[i]; break; }
+      }
+      if (!lead) return;
+      lead.showingScheduled = true;
+      lead.status = 'Показ назначен';
+      lead.statusTone = 'emerald';
+      state.tasks.unshift({
+        id: 'tk_' + Date.now(),
+        title: 'Показ с ' + lead.name,
+        due: 'Послезавтра, 16:00',
+        assignee: this.getAgent().name,
+        priority: 'high',
+        done: false
+      });
+      state.feed.unshift({
+        id: 'ev_' + Date.now(),
+        dayGroup: 'Сегодня',
+        type: 'SHOWING',
+        tone: 'violet',
+        title: 'Назначен показ: ' + lead.name,
+        desc: 'Создана задача в календаре на послезавтра в 16:00.',
+        author: this.getAgent().name,
+        time: nowTime()
+      });
+      showToast('Показ назначен: ' + lead.name, 'success');
+    },
+    advanceDealStage: function (dealId) {
+      for (var i = 0; i < state.deals.length; i++) {
+        var d = state.deals[i];
+        if (d.id === dealId) {
+          var prev = d.pipelineSteps[d.stepIndex];
+          d.stepIndex = (d.stepIndex + 1) % d.pipelineSteps.length;
+          var next = d.pipelineSteps[d.stepIndex];
+          state.feed.unshift({
+            id: 'ev_' + Date.now(),
+            dayGroup: 'Сегодня',
+            type: 'CHANGE',
+            tone: 'emerald',
+            title: 'Прогресс сделки #' + d.id,
+            desc: 'Обновлён этап воронки по сделке.',
+            stageDiff: { from: prev, to: next },
+            author: this.getAgent().name,
+            time: nowTime()
+          });
+          showToast('Сделка #' + d.id + ' → ' + next, 'success');
+          return;
+        }
+      }
+    },
+    setProposalStatus: function (propId, status, tone) {
+      for (var i = 0; i < state.proposals.length; i++) {
+        if (state.proposals[i].id === propId) {
+          state.proposals[i].status = status;
+          state.proposals[i].tone = tone;
+          showToast('Статус предложения: ' + status, 'info');
+          return;
+        }
+      }
+    },
+    addTask: function (title, due) {
+      var trimmed = String(title || '').trim();
+      if (!trimmed) { showToast('Введите название задачи', 'warning'); return; }
+      state.tasks.unshift({
+        id: 'tk_' + Date.now(),
+        title: trimmed,
+        due: due || 'Завтра, 12:00',
+        assignee: this.getAgent().name,
+        priority: 'normal',
+        done: false
+      });
+      state.taskDraft = '';
+      state.feed.unshift({
+        id: 'ev_' + Date.now(),
+        dayGroup: 'Сегодня',
+        type: 'COMMENT',
+        tone: 'indigo',
+        title: 'Создана задача по объекту',
+        desc: trimmed,
+        author: this.getAgent().name,
+        time: nowTime()
+      });
+      showToast('Задача добавлена', 'success');
     },
     toggleTask: function (taskId) {
       for (var i = 0; i < state.tasks.length; i++) {
@@ -937,17 +1204,24 @@
       for (var i = 0; i < state.ads.length; i++) {
         if (state.ads[i].id === adId) {
           state.ads[i].enabled = !state.ads[i].enabled;
-          showToast(
-            state.ads[i].name + ': ' + (state.ads[i].enabled ? 'включено' : 'выключено'),
-            state.ads[i].enabled ? 'success' : 'info'
-          );
+          showToast(state.ads[i].name + ': ' + (state.ads[i].enabled ? 'включено' : 'выключено'), state.ads[i].enabled ? 'success' : 'info');
           return;
         }
       }
     },
-    updatePresField: function (field, value) {
-      state.pres[field] = value;
+    setPresTheme: function (theme) { state.pres.theme = theme; emit(); },
+    togglePresPhoto: function (photoId) {
+      var arr = state.pres.photoIds;
+      var idx = arr.indexOf(photoId);
+      if (idx !== -1) {
+        if (arr.length <= 1) { showToast('Нужно оставить хотя бы 1 фото', 'warning'); return; }
+        arr.splice(idx, 1);
+      } else {
+        arr.push(photoId);
+      }
+      emit();
     },
+    updatePresField: function (field, value) { state.pres[field] = value; },
     toggleAccess: function (field) {
       state.access[field] = !state.access[field];
       showToast('Настройка доступа обновлена (демо)', 'info');
