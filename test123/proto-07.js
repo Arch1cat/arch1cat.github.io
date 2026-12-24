@@ -4,7 +4,7 @@
   var S = window.CRM_SHARED;
   window.CRM_PROTOS = window.CRM_PROTOS || {};
 
-  // 07 · Focus Passport-Banner (Ultra-Compact Top Banner 104px + 100% Width Workspace Below)
+  // 07 · Slim Icon-Rail (64px Icon-Only Left Rail + 4 Top Macro Tabs + 104px Passport Banner)
   window.CRM_PROTOS.p7 = function renderProto07(store) {
     var st = store.getState();
     var data = store.getData();
@@ -13,16 +13,60 @@
     var photos = data.photos;
     var cover = photos[st.coverPhotoIdx || 0] || photos[0];
     var activePhoto = photos[st.activePhotoIdx] || photos[0];
-    var stageIdx = store.getStageIndex();
+    var counts = S.getNavCounts(store);
+    var curGroup = st.p5Group || 'overview';
     var opts = { dark: false, accent: 'terracotta', radius: 'rounded-xl' };
     var secondary = S.renderSecondaryTab(store, opts);
     var activeDeal = st.deals[0];
 
+    var activeGroupObj = data.navGroups[0];
+    for (var i = 0; i < data.navGroups.length; i++) {
+      if (data.navGroups[i].id === curGroup) { activeGroupObj = data.navGroups[i]; break; }
+    }
+
+    var allFlat = [];
+    data.navGroups.forEach(function (g) { g.items.forEach(function (it) { allFlat.push(it); }); });
+
+    var iconRail =
+      '<aside class="hidden lg:flex w-16 shrink-0 bg-white border-r border-stone-200 sticky top-12 h-[calc(100vh-48px)] flex-col items-center justify-between py-3">' +
+      '  <div class="flex flex-col items-center gap-1.5">' +
+      '    <div class="w-9 h-9 rounded-xl bg-[#c2410c] text-white font-mono-num font-black text-[11px] flex items-center justify-center mb-1">904</div>' +
+      allFlat.map(function (it) {
+        var on = st.activeTab === it.id;
+        return '<button type="button" data-action="set-tab" data-tab="' + it.id + '" title="' + S.esc(it.label) + '" aria-label="' + S.esc(it.label) + '" class="w-10 h-9 rounded-xl flex items-center justify-center transition cursor-pointer ' +
+          (on ? 'bg-orange-50 text-[#c2410c] border border-orange-200 shadow-sm' : 'text-stone-500 hover:bg-stone-100 hover:text-stone-900') + '"><i data-lucide="' + it.icon + '" class="w-4 h-4"></i></button>';
+      }).join('') +
+      '  </div>' +
+      '  <button type="button" data-action="toggle-cmd-palette" title="Команды ⌘K" class="w-10 h-9 rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-100 flex items-center justify-center cursor-pointer"><i data-lucide="command" class="w-4 h-4"></i></button>' +
+      '</aside>';
+
+    var macroTopBar =
+      '<div class="flex flex-wrap items-center justify-between gap-2.5">' +
+      '  <div class="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-stone-200/70">' +
+      data.navGroups.map(function (g) {
+        var on = curGroup === g.id;
+        var label = g.title || 'Сводка';
+        return '<button type="button" data-action="set-p5-group" data-group="' + g.id + '" class="px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition cursor-pointer ' +
+          (on ? 'bg-[#c2410c] text-white shadow-sm' : 'text-stone-700 hover:bg-white/70') + '">' + S.esc(label) + (g.items.length > 1 ? ' <span class="opacity-75 font-mono-num text-[10.5px]">' + g.items.length + '</span>' : '') + '</button>';
+      }).join('') +
+      '  </div>' +
+      (activeGroupObj.items.length > 1
+        ? '<div class="flex flex-wrap gap-1.5">' +
+          activeGroupObj.items.map(function (it) {
+            var on = st.activeTab === it.id;
+            var cnt = it.countKey ? counts[it.countKey] : null;
+            return '<button type="button" data-action="set-tab" data-tab="' + it.id + '" class="h-8 px-3 rounded-lg border text-xs font-bold whitespace-nowrap transition cursor-pointer ' +
+              (on ? 'bg-orange-50 border-orange-300 text-[#c2410c]' : 'bg-white border-stone-200 text-stone-600 hover:bg-stone-50') + '">' + S.esc(it.label) + (cnt != null ? ' (' + cnt + ')' : '') + '</button>';
+          }).join('') +
+          '</div>'
+        : '<div class="text-xs font-semibold text-stone-500">Узкий 64px Icon-Rail освобождает 180px ширины</div>') +
+      '</div>';
+
     var passportBanner =
       '<section class="surface-card p-3 flex flex-col md:flex-row md:items-center justify-between gap-3">' +
       '  <div class="flex items-center gap-3 min-w-0 flex-1">' +
-      '    <button type="button" data-action="open-lightbox" data-idx="' + (st.coverPhotoIdx || 0) + '" class="relative w-24 sm:w-28 h-[72px] rounded-xl overflow-hidden bg-stone-200 shrink-0 cursor-zoom-in group">' +
-      '      <img src="' + S.esc(cover.url) + '" alt="" class="w-full h-full object-cover transition group-hover:scale-[1.04]" />' +
+      '    <button type="button" data-action="open-lightbox" data-idx="' + (st.coverPhotoIdx || 0) + '" class="relative w-24 sm:w-28 h-[72px] rounded-xl overflow-hidden bg-stone-200 shrink-0 cursor-zoom-in">' +
+      '      <img src="' + S.esc(cover.url) + '" alt="" class="w-full h-full object-cover" />' +
       '      <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-stone-950/75 text-white font-mono-num text-[10px] font-bold">' + photos.length + '</span>' +
       '    </button>' +
       '    <div class="min-w-0 space-y-1">' +
@@ -33,8 +77,8 @@
       '  </div>' +
       '  <div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
       S.renderStageDropdown(store, { dark: false, align: 'right', compact: true }) +
-      '    <button type="button" data-action="call-reached" class="tap-btn h-8 px-2.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"><i data-lucide="phone-call" class="w-3.5 h-3.5"></i><span>Дозвон</span></button>' +
-      '    <button type="button" data-action="call-missed" class="tap-btn h-8 px-2.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"><i data-lucide="phone-missed" class="w-3.5 h-3.5"></i><span>Недозвон</span></button>' +
+      '    <button type="button" data-action="call-reached" class="tap-btn h-8 px-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold cursor-pointer">Дозвон</button>' +
+      '    <button type="button" data-action="call-missed" class="tap-btn h-8 px-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold cursor-pointer">Недозвон</button>' +
       S.renderActionsMenu(store, { dark: false }) +
       '  </div>' +
       '</section>';
@@ -46,14 +90,12 @@
       '    <div class="p-2 flex gap-1.5 overflow-x-auto no-scrollbar border-t border-stone-100">' + photos.map(function (p, i) { return '<button type="button" data-action="set-photo" data-idx="' + i + '" class="shrink-0 w-12 h-8 rounded-lg overflow-hidden border-2 cursor-pointer ' + (i === st.activePhotoIdx ? 'border-[#c2410c]' : 'border-transparent opacity-60 hover:opacity-100') + '"><img src="' + S.esc(p.url) + '" alt="" class="w-full h-full object-cover" /></button>'; }).join('') + '</div>' +
       '    <div class="px-3 py-2.5 border-t border-stone-100">' + S.renderMarketBar(store, opts) + '</div>' +
       '  </div>' +
-
       '  <div class="xl:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">' +
       '    <div class="surface-card p-4">' + S.renderOwnerBlock(store, opts) + '</div>' +
       '    <div class="surface-card p-4">' + S.renderAgentBlock(store, opts) + '</div>' +
       '    <div class="surface-card p-4 space-y-2.5">' +
-      '      <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase tracking-wider text-[#c2410c]">Сделка #' + S.esc(activeDeal.id) + '</span><button type="button" data-action="set-tab" data-tab="relations" class="text-[11px] font-bold text-stone-600 hover:underline cursor-pointer">Связи →</button></div>' +
+      '      <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase tracking-wider text-[#c2410c]">Сделка #' + S.esc(activeDeal.id) + '</span><button type="button" data-action="set-tab" data-tab="relations" class="text-[11px] font-bold text-stone-600 cursor-pointer">Связи →</button></div>' +
       '      <div class="text-sm font-extrabold text-stone-900">' + S.esc(activeDeal.title) + '</div>' +
-      '      <div class="text-xs text-stone-500">' + S.esc(activeDeal.nextStep) + '</div>' +
       '      <div class="flex gap-1">' + activeDeal.pipelineSteps.map(function (_, i) { return '<span class="h-1.5 flex-1 rounded-full ' + (i <= activeDeal.stepIndex ? 'bg-[#c2410c]' : 'bg-stone-200') + '"></span>'; }).join('') + '</div>' +
       '    </div>' +
       '    <div class="surface-card p-4 space-y-2">' +
@@ -63,28 +105,20 @@
       }).join('') +
       '    </div>' +
       '  </div>' +
-      '  <div class="xl:col-span-12 surface-card p-4 space-y-2.5">' +
-      '    <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-extrabold text-stone-800">Локация · м. ' + S.esc(loc.metro) + '</span><div class="flex gap-2 text-[11px] font-bold text-[#c2410c]"><button type="button" data-action="set-tab" data-tab="info" class="hover:underline cursor-pointer">Об объекте</button><span>·</span><button type="button" data-action="set-tab" data-tab="media" class="hover:underline cursor-pointer">Медиа</button><span>·</span><button type="button" data-action="set-tab" data-tab="location" class="hover:underline cursor-pointer">Карта и аналоги →</button></div></div>' +
+      '  <div class="xl:col-span-12 surface-card p-4 space-y-2">' +
+      '    <div class="flex items-center justify-between text-xs"><span class="font-bold text-stone-800">Локация · м. ' + S.esc(loc.metro) + '</span><button type="button" data-action="set-tab" data-tab="location" class="text-[11px] font-bold text-[#c2410c] cursor-pointer">Карта и аналоги →</button></div>' +
       S.renderInteractiveMap(store, Object.assign({}, opts, { heightClass: 'h-44' })) +
       '  </div>' +
       '</div>';
 
     return (
-      '<div class="font-golos theme-terracotta bg-[#f5f5f4] text-stone-900 min-h-[calc(100vh-48px)] flex flex-col lg:flex-row">' +
-      '  <aside class="lg:w-[232px] shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-stone-200/90 lg:sticky lg:top-12 lg:h-[calc(100vh-48px)] flex lg:flex-col justify-between p-3 gap-2 overflow-y-auto slim-scroll">' +
-      '    <div class="flex lg:flex-col gap-2 w-full">' +
-      '      <div class="hidden lg:block p-2.5 rounded-xl bg-stone-50 border border-stone-200 space-y-2">' +
-      '        <div class="flex items-end justify-between"><span class="font-outfit text-xl font-extrabold text-[#c2410c] leading-none">' + S.esc(data.objectNumber) + '</span><span class="text-[10.5px] font-mono-num text-stone-500">' + (stageIdx + 1) + '/10</span></div>' +
-      '        <div class="flex gap-1">' + data.stages.map(function (s, i) { return '<button type="button" data-action="set-stage" data-stage="' + S.esc(s.id) + '" title="' + S.esc(s.label) + '" class="h-1.5 flex-1 rounded-full cursor-pointer" style="background:' + (i <= stageIdx ? '#c2410c' : '#e7e5e4') + '"></button>'; }).join('') + '</div>' +
-      '      </div>' +
-      S.renderGroupedNav(store, { accent: 'terracotta', navStyle: 'soft' }) +
-      '    </div>' +
-      '    <div class="hidden lg:block pt-2.5 border-t border-stone-100"><button type="button" data-action="demo-toast" data-msg="Редактор #904 (демо)" class="tap-btn w-full h-9 rounded-lg bg-[#c2410c] hover:bg-[#9a3412] text-white text-xs font-bold cursor-pointer">Редактировать</button></div>' +
-      '  </aside>' +
+      '<div class="font-golos theme-terracotta bg-[#f5f5f4] text-stone-900 min-h-[calc(100vh-48px)] flex flex-row">' +
+      iconRail +
       '  <main class="flex-1 min-w-0 p-4 sm:p-5">' +
-      '    <div class="max-w-[1380px] mx-auto space-y-4">' +
+      '    <div class="max-w-[1400px] mx-auto space-y-3.5">' +
+      macroTopBar +
       passportBanner +
-      (secondary !== null ? '<div class="surface-card p-5">' + secondary + '</div>' : summaryHtml) +
+      (secondary !== null ? '<div class="surface-card p-5 sm:p-6">' + secondary + '</div>' : summaryHtml) +
       '    </div>' +
       '  </main>' +
       '</div>'

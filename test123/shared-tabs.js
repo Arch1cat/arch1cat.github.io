@@ -1498,11 +1498,11 @@
       '<div class="fixed inset-0 z-[96] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4" data-action="close-all-protos-backdrop">' +
       '  <div role="dialog" aria-modal="true" aria-label="Выбор прототипа" class="bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-2xl max-w-5xl w-full p-5 sm:p-6 space-y-5 max-h-[88vh] overflow-y-auto slim-scroll">' +
       '    <div class="flex items-center justify-between gap-3">' +
-      '      <div><h3 class="text-base font-extrabold">10 светлых App-Shell прототипов (v4 · модульная архитектура)</h3><p class="text-xs text-slate-500 mt-0.5">Единая структура 1+3+3+3 · разные схемы навигации, инспекторов и расположения кнопок</p></div>' +
+      '      <div><h3 class="text-base font-extrabold">10 разных светлых архитектур карточки (v5)</h3><p class="text-xs text-slate-500 mt-0.5">10 принципиально разных светлых схем расположения меню, кнопок и разделов</p></div>' +
       '      <button type="button" data-action="close-all-protos" aria-label="Закрыть" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>' +
       '    </div>' +
-      groupGrid('cockpit', 'Командные кокпиты с боковыми панелями (01, 02, 05, 08, 09)') +
-      groupGrid('modular', 'Сфокусированные апп-оболочки (03, 04, 06, 07, 10)') +
+      groupGrid('side', 'Боковые панели и сплит-экраны (01, 02, 06, 07, 09)') +
+      groupGrid('open', 'Без левого сайдбара: верх, низ, плитки (03, 04, 05, 08, 10)') +
       '  </div></div>'
     );
   }

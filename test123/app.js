@@ -175,6 +175,8 @@
       case 'set-p5-group': store.setP5Group(actionEl.getAttribute('data-group')); break;
       case 'toggle-mobile-drawer': store.toggleMobileDrawer(); break;
       case 'close-mobile-drawer': store.toggleMobileDrawer(false); break;
+      case 'toggle-dock-more': store.toggleDockMore(); break;
+      case 'close-dock-more': store.toggleDockMore(false); break;
       case 'set-p2-dock-tab': store.setP2DockTab(actionEl.getAttribute('data-dock')); break;
       case 'set-p6-right-mode': store.setP6RightMode(actionEl.getAttribute('data-mode')); break;
       case 'set-p7-left-tab': store.setP7LeftTab(actionEl.getAttribute('data-tab')); break;
@@ -321,6 +323,7 @@
       if (st.allProtosOpen) { store.toggleAllProtos(false); return; }
       if (st.infoModalOpen) { store.toggleInfoModal(false); return; }
       if (st.mobileDrawerOpen) { store.toggleMobileDrawer(false); return; }
+      if (st.dockMoreOpen) { store.toggleDockMore(false); return; }
       store.closeMenus();
       return;
     }
