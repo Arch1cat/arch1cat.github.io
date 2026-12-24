@@ -130,7 +130,7 @@
       case 'go_pres': store.setTab('presentation'); break;
       case 'toggle_deal': store.setDealMode(store.getState().dealMode === 'rent' ? 'sale' : 'rent'); break;
       case 'toggle_safe':
-        if (store.getState().proto !== 'p5') store.setProto('p5');
+        if (store.getState().proto !== 'p6' && store.getState().proto !== 'p8') store.setProto('p6');
         store.toggleClientSafe();
         break;
       case 'copy_link': store.copyText(store.getData().shareUrl, 'Демо-ссылка скопирована'); break;
@@ -173,6 +173,7 @@
       case 'set-p6-right-mode': store.setP6RightMode(actionEl.getAttribute('data-mode')); break;
       case 'set-p7-left-tab': store.setP7LeftTab(actionEl.getAttribute('data-tab')); break;
       case 'set-p9-tab': store.setP9Tab(actionEl.getAttribute('data-tab')); break;
+      case 'set-p9-dock-tab': store.setP9DockTab(actionEl.getAttribute('data-dock')); break;
       case 'set-p10-tab': store.setP10Tab(actionEl.getAttribute('data-tab')); break;
       case 'set-photo': store.setPhoto(Number(actionEl.getAttribute('data-idx') || 0)); break;
       case 'photo-prev': store.setPhoto(store.getState().activePhotoIdx - 1); break;

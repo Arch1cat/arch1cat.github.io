@@ -4,7 +4,8 @@
   var S = window.CRM_SHARED;
   window.CRM_PROTOS = window.CRM_PROTOS || {};
 
-  window.CRM_PROTOS.p4 = function renderProto4(store) {
+  // 01 · Midnight Gold (Flagship #p4)
+  window.CRM_PROTOS.p1 = function renderProto01(store) {
     var st = store.getState();
     var data = store.getData();
     var deal = store.getDeal();
@@ -14,8 +15,8 @@
     var stage = store.getStage();
     var openTasks = st.tasks.filter(function (t) { return !t.done; }).length;
     var opts = { dark: true, accent: 'gold', radius: 'rounded-xl' };
-
     var relCount = st.leads.length + st.deals.length + openTasks;
+
     var navItems = [
       { id: 'detail', label: 'Обзор', icon: 'layout-dashboard' },
       { id: 'relations', label: 'Связи', icon: 'link-2', count: relCount },
@@ -38,7 +39,9 @@
       '        <div class="absolute top-3 right-3 flex items-center gap-1.5"><button type="button" data-action="photo-prev" aria-label="Назад" class="w-8 h-8 rounded-lg bg-[#070d18]/80 hover:bg-[#0d1728] border border-white/15 text-white flex items-center justify-center cursor-pointer"><i data-lucide="chevron-left" class="w-4 h-4"></i></button><button type="button" data-action="photo-next" aria-label="Вперёд" class="w-8 h-8 rounded-lg bg-[#070d18]/80 hover:bg-[#0d1728] border border-white/15 text-white flex items-center justify-center cursor-pointer"><i data-lucide="chevron-right" class="w-4 h-4"></i></button></div>' +
       '        <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2 text-white"><span class="text-xs font-medium text-slate-200 truncate">' + S.esc(activePhoto.caption) + '</span><button type="button" data-action="open-lightbox" data-idx="' + st.activePhotoIdx + '" class="px-2.5 py-1 rounded-lg bg-[#070d18]/80 border border-white/20 text-[11px] font-mono-num font-bold shrink-0 cursor-pointer hover:border-[#d4af7a]">' + (st.activePhotoIdx + 1) + ' / ' + photos.length + ' · Открыть</button></div>' +
       '      </div>' +
-      '      <div class="p-3 flex items-center gap-2 overflow-x-auto no-scrollbar bg-[#091221] border-t border-[#1e293b]">' + photos.map(function (p, i) { return '<button type="button" data-action="set-photo" data-idx="' + i + '" class="shrink-0 w-20 h-13 rounded-lg overflow-hidden border-2 transition cursor-pointer ' + (i === st.activePhotoIdx ? 'border-[#d4af7a]' : 'border-transparent opacity-55 hover:opacity-100') + '"><img src="' + S.esc(p.url) + '" alt="" class="w-full h-full object-cover" /></button>'; }).join('') + '</div>' +
+      '      <div class="p-3 flex items-center gap-2 overflow-x-auto no-scrollbar bg-[#091221] border-t border-[#1e293b]">' +
+      photos.map(function (p, i) { return '<button type="button" data-action="set-photo" data-idx="' + i + '" class="shrink-0 w-20 h-12 rounded-lg overflow-hidden border-2 transition cursor-pointer ' + (i === st.activePhotoIdx ? 'border-[#d4af7a]' : 'border-transparent opacity-60 hover:opacity-100') + '"><img src="' + S.esc(p.url) + '" alt="" class="w-full h-full object-cover" /></button>'; }).join('') +
+      '      </div>' +
       '    </div>' +
 
       '    <div class="xl:col-span-5 dark-cockpit-card p-5 flex flex-col justify-between gap-4">' +
@@ -56,8 +59,8 @@
       S.renderMarketBar(store, opts) +
       '        <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">' +
       '          <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#111d33] border border-[#24334d] text-[#38a8ff]"><i data-lucide="train-front" class="w-3 h-3"></i>м. ' + S.esc(loc.metro) + '</span>' +
-      '          <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#d4af7a]/10 border border-[#d4af7a]/30 text-[#e6c694]"><i data-lucide="zap" class="w-3 h-3"></i>Генератор</span>' +
-      '          <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300"><i data-lucide="shield-check" class="w-3 h-3"></i>Укрытие</span>' +
+      '          <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#d4af7a]/15 border border-[#d4af7a]/35 text-[#e6c694]"><i data-lucide="zap" class="w-3 h-3"></i>Генератор</span>' +
+      '          <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-300"><i data-lucide="shield-check" class="w-3 h-3"></i>Укрытие</span>' +
       '        </div>' +
       '      </div>' +
       '      <div class="space-y-3 pt-2 border-t border-[#1e293b]">' +
@@ -101,11 +104,10 @@
       '      <button type="button" data-action="demo-toast" data-msg="Открыт редактор #904 (демо)" class="tap-btn w-full h-9 rounded-lg bg-[#d4af7a] hover:bg-[#e0c08f] text-[#070d18] text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer"><i data-lucide="pencil" class="w-3.5 h-3.5"></i><span>Редактировать</span></button>' +
       '    </div>' +
       '  </aside>' +
-
       '  <div class="flex-1 min-w-0 p-4 sm:p-6 space-y-5">' +
       '    <header class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#1e293b]">' +
       '      <div class="min-w-0 flex-1"><h1 class="text-base sm:text-xl font-extrabold text-white tracking-tight truncate">' + S.esc(deal.title) + '</h1><p class="text-xs text-slate-400 mt-0.5 flex items-center gap-2 flex-wrap"><span>' + S.esc(loc.compactAddress) + '</span><span>·</span><span class="text-[#38a8ff]">м. ' + S.esc(loc.metro) + '</span></p></div>' +
-      '      <div class="flex items-center gap-2 shrink-0">' + S.renderActionsMenu(store, { dark: true }) + '</div>' +
+      '      <div class="flex items-center gap-2 shrink-0"><button type="button" data-action="toggle-favorite" class="h-8 w-8 rounded-lg border ' + (st.isFavorite ? 'border-[#d4af7a] bg-[#d4af7a]/15 text-[#d4af7a]' : 'border-[#263651] bg-[#111d33] text-slate-300') + ' flex items-center justify-center cursor-pointer"><i data-lucide="star" class="w-4 h-4 ' + (st.isFavorite ? 'fill-[#d4af7a]' : '') + '"></i></button>' + S.renderActionsMenu(store, { dark: true }) + '</div>' +
       '    </header>' +
       (secondary !== null ? '<div class="dark-cockpit-card p-5 sm:p-6">' + secondary + '</div>' : overviewHtml) +
       '  </div>' +

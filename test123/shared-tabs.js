@@ -12,11 +12,14 @@
 
   var ACCENTS = {
     blue: { btn: 'bg-[#043f88] hover:bg-[#03326c] text-white', text: 'text-[#043f88]', hex: '#043f88', soft: 'bg-blue-50 text-[#043f88] border-blue-200' },
-    cobalt: { btn: 'bg-[#1d4ed8] hover:bg-[#1e40af] text-white', text: 'text-[#1d4ed8]', hex: '#1d4ed8', soft: 'bg-blue-50 text-[#1d4ed8] border-blue-200' },
+    cobalt: { btn: 'bg-[#3b82f6] hover:bg-[#2563eb] text-white', text: 'text-[#3b82f6]', hex: '#3b82f6', soft: 'bg-blue-500/15 text-blue-300 border-blue-500/35' },
     gold: { btn: 'bg-[#d4af7a] hover:bg-[#e0c08f] text-[#070d18]', text: 'text-[#d4af7a]', hex: '#d4af7a', soft: 'bg-[#d4af7a]/15 text-[#e6c694] border-[#d4af7a]/35' },
+    jade: { btn: 'bg-[#10b981] hover:bg-[#059669] text-[#051b14]', text: 'text-[#10b981]', hex: '#10b981', soft: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35' },
+    orange: { btn: 'bg-[#ea580c] hover:bg-[#c2410c] text-white', text: 'text-[#fb923c]', hex: '#ea580c', soft: 'bg-orange-500/15 text-orange-300 border-orange-500/35' },
+    cyan: { btn: 'bg-[#06b6d4] hover:bg-[#0891b2] text-[#061820]', text: 'text-[#22d3ee]', hex: '#06b6d4', soft: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35' },
     teal: { btn: 'bg-[#0f766e] hover:bg-[#0d625b] text-white', text: 'text-[#0f766e]', hex: '#0f766e', soft: 'bg-teal-50 text-[#0f766e] border-teal-200' },
     terracotta: { btn: 'bg-[#c2410c] hover:bg-[#9a3412] text-white', text: 'text-[#c2410c]', hex: '#c2410c', soft: 'bg-orange-50 text-[#c2410c] border-orange-200' },
-    emerald: { btn: 'bg-[#047857] hover:bg-[#065f46] text-white', text: 'text-[#047857]', hex: '#047857', soft: 'bg-emerald-50 text-[#047857] border-emerald-200' },
+    emerald: { btn: 'bg-[#059669] hover:bg-[#047857] text-white', text: 'text-[#059669]', hex: '#059669', soft: 'bg-emerald-50 text-[#059669] border-emerald-200' },
     sapphire: { btn: 'bg-[#1e40af] hover:bg-[#1e3a8a] text-white', text: 'text-[#1e40af]', hex: '#1e40af', soft: 'bg-blue-50 text-[#1e40af] border-blue-200' },
     steel: { btn: 'bg-[#0369a1] hover:bg-[#075985] text-white', text: 'text-[#0369a1]', hex: '#0369a1', soft: 'bg-sky-50 text-[#0369a1] border-sky-200' }
   };
@@ -1109,7 +1112,7 @@
       '<div class="fixed inset-0 z-[95] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4" data-action="close-info-backdrop">' +
       '  <div class="bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-5 space-y-4">' +
       '    <div class="flex items-start justify-between gap-3">' +
-      '      <div><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono-num text-[11px] font-bold"><span class="w-2 h-2 rounded-full" style="background:' + meta.accentHex + '"></span>Прототип ' + esc(meta.num) + ' · ' + (meta.group === 'new' ? 'Новый' : 'v2') + '</span>' +
+      '      <div><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono-num text-[11px] font-bold"><span class="w-2 h-2 rounded-full" style="background:' + meta.accentHex + '"></span>Прототип ' + esc(meta.num) + ' · ' + esc(meta.themeTag || '') + '</span>' +
       '      <h3 class="text-base font-extrabold mt-1.5">' + esc(meta.title) + '</h3><p class="text-xs text-slate-500 mt-0.5">' + esc(meta.subtitle) + '</p></div>' +
       '      <button type="button" data-action="close-info" aria-label="Закрыть" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>' +
       '    </div>' +
@@ -1152,11 +1155,11 @@
       '<div class="fixed inset-0 z-[96] bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4" data-action="close-all-protos-backdrop">' +
       '  <div class="bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-2xl max-w-5xl w-full p-5 sm:p-6 space-y-5 max-h-[88vh] overflow-y-auto slim-scroll">' +
       '    <div class="flex items-center justify-between gap-3">' +
-      '      <div><h3 class="text-base font-extrabold">Каталог всех 10 прототипов карточки CRM</h3><p class="text-xs text-slate-500 mt-0.5">01–05 полностью переработаны · 06–10 абсолютно новые архитектуры</p></div>' +
+      '      <div><h3 class="text-base font-extrabold">10 App-Shell прототипов (семейство #p4)</h3><p class="text-xs text-slate-500 mt-0.5">Все с боковым меню-приложением, чётким разделением по разделам и кнопкам</p></div>' +
       '      <button type="button" data-action="close-all-protos" aria-label="Закрыть" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>' +
       '    </div>' +
-      groupGrid('upgraded', '01–05 · Переработанные концепты (v2)') +
-      groupGrid('new', '06–10 · Новые архитектуры') +
+      groupGrid('dark', 'Тёмные апп-интерфейсы (01, 04, 05, 07, 09)') +
+      groupGrid('light', 'Светлые и гибридные апп-интерфейсы (02, 03, 06, 08, 10)') +
       '  </div></div>'
     );
   }
@@ -1175,7 +1178,7 @@
     ];
     Object.keys(data.protoMeta).forEach(function (k) {
       var m = data.protoMeta[k];
-      items.push({ id: 'proto_' + k, label: 'Прототип ' + m.num + ' · ' + m.shortName, icon: 'layout', hint: m.group === 'new' ? 'Новый' : 'v2' });
+      items.push({ id: 'proto_' + k, label: 'Прототип ' + m.num + ' · ' + m.shortName, icon: 'layout', hint: m.themeTag || '' });
     });
     return items;
   }
