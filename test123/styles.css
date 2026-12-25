@@ -1,5 +1,8 @@
 :root {
   color-scheme: light;
+  --accent-hex: #043f88;
+  --card-shadow: 0 2px 12px -4px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --card-shadow-hover: 0 12px 28px -10px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.04);
 }
 
 * {
@@ -33,6 +36,48 @@ svg.lucide {
   stroke-width: 1.65;
 }
 
+/* Theme tokens & hue-tinted ambient shadows */
+.theme-blue {
+  --accent-hex: #043f88;
+  --card-shadow: 0 3px 14px -5px rgba(4, 63, 136, 0.08), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --card-shadow-hover: 0 14px 30px -12px rgba(4, 63, 136, 0.18), 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+.theme-cobalt {
+  --accent-hex: #1d4ed8;
+  --card-shadow: 0 3px 14px -5px rgba(29, 78, 216, 0.08), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --card-shadow-hover: 0 14px 30px -12px rgba(29, 78, 216, 0.18), 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+.theme-teal {
+  --accent-hex: #0f766e;
+  --card-shadow: 0 3px 14px -5px rgba(15, 118, 110, 0.09), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --card-shadow-hover: 0 14px 30px -12px rgba(15, 118, 110, 0.18), 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+.theme-indigo {
+  --accent-hex: #4338ca;
+  --card-shadow: 0 3px 14px -5px rgba(67, 56, 202, 0.09), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --card-shadow-hover: 0 14px 30px -12px rgba(67, 56, 202, 0.18), 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+.theme-emerald {
+  --accent-hex: #059669;
+  --card-shadow: 0 3px 14px -5px rgba(5, 150, 105, 0.09), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --card-shadow-hover: 0 14px 30px -12px rgba(5, 150, 105, 0.18), 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+.theme-sapphire {
+  --accent-hex: #1e40af;
+  --card-shadow: 0 3px 14px -5px rgba(30, 64, 175, 0.09), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --card-shadow-hover: 0 14px 30px -12px rgba(30, 64, 175, 0.18), 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+.theme-terracotta {
+  --accent-hex: #c2410c;
+  --card-shadow: 0 3px 14px -5px rgba(120, 53, 15, 0.08), 0 1px 2px rgba(28, 25, 23, 0.03);
+  --card-shadow-hover: 0 14px 30px -12px rgba(194, 65, 12, 0.16), 0 2px 6px rgba(28, 25, 23, 0.04);
+}
+.theme-cyan {
+  --accent-hex: #0284c7;
+  --card-shadow: 0 3px 14px -5px rgba(2, 132, 199, 0.09), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --card-shadow-hover: 0 14px 30px -12px rgba(2, 132, 199, 0.18), 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
 /* Scrollbars */
 .slim-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
 .slim-scroll::-webkit-scrollbar-track { background: transparent; }
@@ -45,7 +90,8 @@ svg.lucide {
 .proto-shell-bar {
   background: rgba(15, 23, 42, 0.96);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
 }
 
 /* Smooth stage enter transition (opacity-only so position:fixed docks never clip) */
@@ -57,12 +103,14 @@ svg.lucide {
 
 @media (prefers-reduced-motion: reduce) {
   .proto-enter { animation: none; }
+  .tile-hover:hover { transform: none; }
+  .tap-btn:active { transform: none; }
 }
 
 /* Architectural map */
 .arch-map-wrap { position: relative; overflow: hidden; border-radius: 14px; }
 .arch-map-pin { cursor: pointer; transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1); transform-box: fill-box; transform-origin: center; }
-.arch-map-pin:hover { transform: scale(1.18); }
+.arch-map-pin:hover { transform: scale(1.16); }
 
 /* Match Score SVG ring */
 .match-ring-progress {
@@ -73,9 +121,67 @@ svg.lucide {
 
 /* Tactile press */
 .tap-btn {
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.2s ease;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.2s ease;
 }
 .tap-btn:active { transform: scale(0.982); }
+
+/* Subtle interactive tile hover lift (#p5 App-Hub 3x3) */
+.tile-hover {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease;
+}
+.tile-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Single-container divided spec strip (replaces 4 boxed KPI cards) */
+.spec-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #ffffff;
+  border: 1px solid rgba(203, 213, 225, 0.72);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+@media (min-width: 640px) {
+  .spec-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.spec-strip > div {
+  padding: 12px 14px;
+  border-right: 1px solid rgba(226, 232, 240, 0.85);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+}
+@media (min-width: 640px) {
+  .spec-strip > div {
+    border-bottom: 0;
+  }
+  .spec-strip > div:last-child {
+    border-right: 0;
+  }
+}
+@media (max-width: 639px) {
+  .spec-strip > div:nth-child(2n) { border-right: 0; }
+  .spec-strip > div:nth-last-child(-n+2) { border-bottom: 0; }
+}
+
+/* 8-Stage lead funnel strip */
+.lead-funnel-scroll {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.lead-funnel-scroll::-webkit-scrollbar { display: none; }
+.funnel-pill {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+.funnel-pill:active { transform: scale(0.97); }
 
 /* Double-Bezel (Doppelrand) Light Surfaces */
 .bezel-shell {
@@ -88,15 +194,15 @@ svg.lucide {
   background: #ffffff;
   border: 1px solid rgba(203, 213, 225, 0.72);
   border-radius: 17px;
-  box-shadow: 0 4px 18px -8px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 /* Crisp light cards */
 .surface-card {
   background: #ffffff;
-  border: 1px solid rgba(203, 213, 225, 0.78);
+  border: 1px solid rgba(203, 213, 225, 0.72);
   border-radius: 16px;
-  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.05);
+  box-shadow: var(--card-shadow);
 }
 .linear-pane {
   background: #ffffff;
@@ -110,13 +216,13 @@ svg.lucide {
   box-shadow: 0 14px 34px -16px rgba(15, 23, 42, 0.14), inset 0 1px 0 #ffffff;
 }
 
-/* Frosted glass surface (Arctic Client-Glass) */
+/* Frosted glass surface (Split-50 Studio) */
 .glass-surface {
-  background: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 8px 28px -12px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 @supports not (backdrop-filter: blur(1px)) {
   .glass-surface { background: #ffffff; border-color: #dbe4ef; }
@@ -127,25 +233,18 @@ svg.lucide {
 
 /* Focus rings */
 button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid var(--accent-hex);
   outline-offset: 2px;
 }
-.theme-blue button:focus-visible, .theme-blue a:focus-visible, .theme-blue input:focus-visible, .theme-blue textarea:focus-visible, .theme-blue select:focus-visible { outline-color: #043f88; }
-.theme-emerald button:focus-visible, .theme-emerald a:focus-visible, .theme-emerald input:focus-visible, .theme-emerald textarea:focus-visible, .theme-emerald select:focus-visible { outline-color: #059669; }
-.theme-indigo button:focus-visible, .theme-indigo a:focus-visible, .theme-indigo input:focus-visible, .theme-indigo textarea:focus-visible, .theme-indigo select:focus-visible { outline-color: #4338ca; }
-.theme-sapphire button:focus-visible, .theme-sapphire a:focus-visible, .theme-sapphire input:focus-visible, .theme-sapphire textarea:focus-visible, .theme-sapphire select:focus-visible { outline-color: #1e40af; }
-.theme-terracotta button:focus-visible, .theme-terracotta a:focus-visible, .theme-terracotta input:focus-visible, .theme-terracotta textarea:focus-visible, .theme-terracotta select:focus-visible { outline-color: #c2410c; }
-.theme-teal button:focus-visible, .theme-teal a:focus-visible, .theme-teal input:focus-visible, .theme-teal textarea:focus-visible, .theme-teal select:focus-visible { outline-color: #0f766e; }
-.theme-cyan button:focus-visible, .theme-cyan a:focus-visible, .theme-cyan input:focus-visible, .theme-cyan textarea:focus-visible, .theme-cyan select:focus-visible { outline-color: #0284c7; }
 
 /* Field app dock spacing */
 .field-dock-pad { padding-bottom: 92px; }
 @media (min-width: 1024px) {
-  .field-dock-pad { padding-bottom: 16px; }
+  .field-dock-pad { padding-bottom: 20px; }
 }
 
-/* Floating bottom dock (v5 #p4) */
-.dock-bottom-pad { padding-bottom: 92px; }
+/* Floating bottom dock (#p4) */
+.dock-bottom-pad { padding-bottom: 94px; }
 .floating-dock {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(16px);

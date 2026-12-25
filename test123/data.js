@@ -823,6 +823,38 @@
       watermarkOnExport: true,
       hideFlatNumber: true
     },
+    entity: 'property',
+    leadTab: 'lead_summary',
+    leadGroup: 'overview',
+    leadStageId: 'SHOWING',
+    leadArchived: false,
+    leadCancelReason: '',
+    leadCancelModalOpen: false,
+    leadAutoMatchOpen: false,
+    leadNoteEditing: false,
+    leadShowCoClient: false,
+    leadMapPinId: 'mp_904',
+    leadMatchesFilter: 'ALL',
+    leadNote: 'Ищет светлую 2-комн. квартиру рядом с метро Дворец Спорта или Олимпийская. Критически важен генератор на лифт, воду и отопление, плюс закрытый двор. Проживать будет с супругом и воспитанным котом. Готова внести задаток в день показа.',
+    leadCall: {
+      lastOutcome: 'REACHED',
+      lastCalledAt: 'Сегодня, 11:05',
+      lastCalledBy: 'Дмитрий Соколов',
+      consecutiveMissed: 0
+    },
+    leadOfferDraft: { propId: 'mp_904', amount: '24 000 UAH', comment: '' },
+    leadFeedFilter: 'ALL',
+    leadCommentDraft: '',
+    leadCommentType: 'COMMENT',
+    leadTaskDraft: '',
+    leadDockTab: 'feed',
+    leadPres: {
+      propIds: ['mp_904', 'mp_912', 'mp_871'],
+      showPrices: true,
+      showAddress: false,
+      watermarks: true,
+      intro: 'Подобрали для вас 3 лучших варианта в Печерском районе с генератором, укрытием и закрытым двором.'
+    },
     toast: null
   };
 
@@ -887,10 +919,34 @@
       state.infoModalOpen = false;
       state.allProtosOpen = false;
       state.cmdPaletteOpen = false;
+      state.leadCancelModalOpen = false;
       if (protoId === 'p9' && state.activeTab === 'feed') state.activeTab = 'detail';
+      if (protoId === 'p9' && state.leadTab === 'lead_feed') state.leadTab = 'lead_summary';
       state.mobileDrawerOpen = false;
       if (typeof window !== 'undefined' && window.location) {
-        try { window.history.replaceState(null, '', '#' + protoId); } catch (e) {}
+        try {
+          var suffix = state.entity === 'lead' ? '/lead' : '';
+          window.history.replaceState(null, '', '#' + protoId + suffix);
+        } catch (e) {}
+      }
+      emit();
+      if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'instant' });
+    },
+    setEntity: function (entity) {
+      var next = entity === 'lead' ? 'lead' : 'property';
+      if (state.entity === next) { emit(); return; }
+      state.entity = next;
+      closeMenus();
+      state.mobileDrawerOpen = false;
+      state.infoModalOpen = false;
+      state.allProtosOpen = false;
+      state.cmdPaletteOpen = false;
+      state.leadCancelModalOpen = false;
+      state.leadAutoMatchOpen = false;
+      if (typeof window !== 'undefined' && window.location) {
+        try {
+          window.history.replaceState(null, '', '#' + state.proto + (next === 'lead' ? '/lead' : ''));
+        } catch (e) {}
       }
       emit();
       if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1322,7 +1378,11 @@
         showToast(successMsg || 'Скопировано (демо)', 'success');
       }
     },
-    showToast: showToast
+    showToast: showToast,
+    _emit: emit,
+    _closeMenus: closeMenus,
+    _nowTime: nowTime,
+    _nowLabel: nowLabel
   };
 
   window.CRM_PROTO_STORE = store;

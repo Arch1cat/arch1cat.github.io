@@ -143,7 +143,7 @@
     var compact = !!(opts && opts.compact);
     var triggerBg = dark
       ? 'bg-[#111d33] border-[#263651] text-slate-100 hover:border-[#d4af7a]/60'
-      : 'bg-white border-slate-200 text-slate-800 hover:border-slate-300 shadow-2xs';
+      : 'bg-white border-slate-200 text-slate-800 hover:border-slate-300 shadow-sm';
     var menuBg = dark
       ? 'bg-[#0d1728] border-[#24334d] text-slate-100 shadow-2xl'
       : 'bg-white border-slate-200 text-slate-800 shadow-xl';
@@ -313,7 +313,7 @@
     return (
       '<div class="relative space-y-2" data-menu-root="true">' +
       '  <div class="flex items-center justify-between gap-2">' +
-      '    <span class="text-[11px] font-bold uppercase tracking-wider ' + th.mutedText + '">Ответственный агент</span>' +
+      '    <span class="text-xs font-bold ' + th.mutedText + '">Ответственный агент</span>' +
       '    <button type="button" data-action="toggle-menu" data-menu="transferOpen" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold border transition cursor-pointer ' +
       (th.dark ? 'border-[#263651] bg-[#111d33] text-[#d4af7a] hover:border-[#d4af7a]/60' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50') + '">' +
       '    <i data-lucide="arrow-right-left" class="w-3 h-3"></i><span>Передать</span></button>' +
@@ -351,7 +351,7 @@
 
     return (
       '<div class="space-y-2.5">' +
-      '  <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold uppercase tracking-wider ' + th.mutedText + '">Контакт владельца</span><span class="text-[11px] font-semibold ' + th.mutedText + '">2 контакта</span></div>' +
+      '  <div class="flex items-center justify-between gap-2"><span class="text-xs font-bold ' + th.mutedText + '">Контакт владельца</span><span class="text-[11px] font-semibold ' + th.mutedText + '">2 контакта</span></div>' +
       listHtml +
       '  <button type="button" data-action="toggle-coowners" class="w-full py-1.5 rounded-lg border border-dashed text-[11px] font-semibold flex items-center justify-center gap-1 transition cursor-pointer ' +
       (th.dark ? 'border-[#263651] text-[#38a8ff] hover:bg-[#111d33]' : 'border-slate-300 text-slate-600 hover:bg-slate-50') + '">' +
@@ -692,7 +692,7 @@
 
       return (
         '<article class="relative pl-8 pb-4 border-l ' + th.divider + ' last:pb-1">' +
-        '  <span class="absolute -left-[13px] top-0.5 w-6 h-6 rounded-full border flex items-center justify-center ' + badgeCls + ' shadow-2xs">' +
+        '  <span class="absolute -left-[13px] top-0.5 w-6 h-6 rounded-full border flex items-center justify-center ' + badgeCls + ' shadow-sm">' +
         '    <i data-lucide="' + eventIcon(ev.type) + '" class="w-3.5 h-3.5"></i>' +
         '  </span>' +
         '  <div class="' + (compact ? 'pb-3 border-b ' + th.divider + ' space-y-1.5' : th.subCardCls + ' p-3.5 space-y-2') + '">' +
@@ -851,6 +851,9 @@
             '    </div>' +
             '  </div>' +
             '  <div class="flex flex-wrap sm:flex-col lg:flex-row gap-1.5 shrink-0">' +
+            (l.id === 'ld1'
+              ? '    <button type="button" data-action="open-lead-from-property" data-testid="jump-to-lead-312" class="tap-btn h-8 px-2.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[11px] font-bold inline-flex items-center justify-center gap-1 cursor-pointer"><i data-lucide="arrow-up-right" class="w-3 h-3"></i><span>Заявка #312</span></button>'
+              : '') +
             '    <button type="button" data-action="send-lead-pres" data-lead="' + esc(l.id) + '" class="tap-btn h-8 px-2.5 rounded-lg border text-[11px] font-bold inline-flex items-center justify-center gap-1 cursor-pointer ' +
             (th.dark ? 'border-[#263651] bg-[#09111f] text-slate-200 hover:border-[#d4af7a]' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100') + '"><i data-lucide="file-text" class="w-3 h-3"></i><span>' + (l.sentPres ? 'Ещё PDF' : 'Отпр. PDF') + '</span></button>' +
             '    <button type="button" data-action="schedule-lead-showing" data-lead="' + esc(l.id) + '" class="tap-btn h-8 px-2.5 rounded-lg text-[11px] font-bold inline-flex items-center justify-center gap-1 cursor-pointer ' + th.btnPrimary + '"><i data-lucide="calendar-plus" class="w-3 h-3"></i><span>' + (l.showingScheduled ? 'Показ ✓' : 'Показ') + '</span></button>' +
@@ -1452,7 +1455,7 @@
     if (!st.infoModalOpen) return '';
     var meta = store.getData().protoMeta[st.proto];
     return (
-      '<div class="fixed inset-0 z-[95] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4" data-action="close-info-backdrop">' +
+      '<div class="fixed inset-0 z-[95] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" data-action="close-info-backdrop">' +
       '  <div class="bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-5 space-y-4">' +
       '    <div class="flex items-start justify-between gap-3">' +
       '      <div><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono-num text-[11px] font-bold"><span class="w-2 h-2 rounded-full" style="background:' + meta.accentHex + '"></span>Прототип ' + esc(meta.num) + ' · ' + esc(meta.themeTag || '') + '</span>' +
@@ -1474,32 +1477,45 @@
     if (!st.allProtosOpen) return '';
     var meta = store.getData().protoMeta;
     var ids = Object.keys(meta);
+    var isLead = st.entity === 'lead';
     function groupGrid(groupKey, heading) {
       var list = ids.map(function (k) { return meta[k]; }).filter(function (m) { return m.group === groupKey; });
       return (
         '<div class="space-y-2.5">' +
-        '  <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">' + heading + '</div>' +
+        '  <div class="text-xs font-bold text-slate-500">' + heading + '</div>' +
         '  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">' +
         list.map(function (m) {
           var active = st.proto === m.id;
           return (
-            '<button type="button" data-action="set-proto" data-proto="' + m.id + '" class="p-3 rounded-xl border text-left transition cursor-pointer flex flex-col gap-1.5 ' +
-            (active ? 'bg-slate-900 border-slate-900 text-white shadow-md' : 'bg-slate-50 hover:bg-white border-slate-200 hover:border-slate-400 text-slate-900') + '">' +
-            '  <div class="flex items-center justify-between"><span class="font-mono-num text-[11px] font-bold opacity-75">' + m.num + '</span><span class="w-3 h-3 rounded-full border border-white/40" style="background:' + m.accentHex + '"></span></div>' +
-            '  <div class="text-xs font-extrabold leading-tight">' + esc(m.shortName) + '</div>' +
-            '  <div class="text-[10.5px] leading-snug opacity-70">' + esc(m.subtitle) + '</div>' +
-            '</button>'
+            '<div class="p-3 rounded-xl border transition flex flex-col justify-between gap-2.5 ' +
+            (active ? 'bg-slate-900 border-slate-900 text-white shadow-md' : 'bg-slate-50 hover:bg-white border-slate-200 text-slate-900') + '">' +
+            '  <button type="button" data-action="set-proto" data-proto="' + m.id + '" class="text-left cursor-pointer space-y-1">' +
+            '    <div class="flex items-center justify-between"><span class="font-mono-num text-[11px] font-bold opacity-75">' + m.num + '</span><span class="w-3 h-3 rounded-full border border-white/40" style="background:' + m.accentHex + '"></span></div>' +
+            '    <div class="text-xs font-extrabold leading-tight">' + esc(m.shortName) + '</div>' +
+            '    <div class="text-[10.5px] leading-snug opacity-70">' + esc(m.subtitle) + '</div>' +
+            '  </button>' +
+            '  <div class="grid grid-cols-2 gap-1 pt-2 border-t ' + (active ? 'border-white/15' : 'border-slate-200/80') + '">' +
+            '    <button type="button" data-action="jump-proto-entity" data-proto="' + m.id + '" data-entity="property" class="h-6 rounded-md text-[10px] font-bold cursor-pointer ' + (active && !isLead ? 'bg-white text-slate-900' : (active ? 'bg-white/15 text-slate-200 hover:bg-white/25' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100')) + '">Объект</button>' +
+            '    <button type="button" data-action="jump-proto-entity" data-proto="' + m.id + '" data-entity="lead" class="h-6 rounded-md text-[10px] font-bold cursor-pointer ' + (active && isLead ? 'bg-white text-slate-900' : (active ? 'bg-white/15 text-slate-200 hover:bg-white/25' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100')) + '">Заявка</button>' +
+            '  </div>' +
+            '</div>'
           );
         }).join('') +
         '  </div></div>'
       );
     }
     return (
-      '<div class="fixed inset-0 z-[96] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4" data-action="close-all-protos-backdrop">' +
+      '<div class="fixed inset-0 z-[96] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" data-action="close-all-protos-backdrop">' +
       '  <div role="dialog" aria-modal="true" aria-label="Выбор прототипа" class="bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-2xl max-w-5xl w-full p-5 sm:p-6 space-y-5 max-h-[88vh] overflow-y-auto slim-scroll">' +
-      '    <div class="flex items-center justify-between gap-3">' +
-      '      <div><h3 class="text-base font-extrabold">10 разных светлых архитектур карточки (v5)</h3><p class="text-xs text-slate-500 mt-0.5">10 принципиально разных светлых схем расположения меню, кнопок и разделов</p></div>' +
-      '      <button type="button" data-action="close-all-protos" aria-label="Закрыть" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>' +
+      '    <div class="flex flex-wrap items-center justify-between gap-3">' +
+      '      <div><h3 class="text-base font-extrabold">10 светлых архитектур (Объект + Заявка · v6)</h3><p class="text-xs text-slate-500 mt-0.5">Единая система для карточки объекта #904 и заявки клиента #L-312</p></div>' +
+      '      <div class="flex items-center gap-2">' +
+      '        <div class="inline-flex p-0.5 rounded-lg bg-slate-100 border border-slate-200">' +
+      '          <button type="button" data-action="set-entity" data-entity="property" class="h-7 px-2.5 rounded-md text-[11px] font-bold cursor-pointer ' + (!isLead ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600') + '">Объект #904</button>' +
+      '          <button type="button" data-action="set-entity" data-entity="lead" class="h-7 px-2.5 rounded-md text-[11px] font-bold cursor-pointer ' + (isLead ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600') + '">Заявка #312</button>' +
+      '        </div>' +
+      '        <button type="button" data-action="close-all-protos" aria-label="Закрыть" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>' +
+      '      </div>' +
       '    </div>' +
       groupGrid('side', 'Боковые панели и сплит-экраны (01, 02, 06, 07, 09)') +
       groupGrid('open', 'Без левого сайдбара: верх, низ, плитки (03, 04, 05, 08, 10)') +
@@ -1509,22 +1525,40 @@
 
   function getCmdItems(store) {
     var data = store.getData();
-    var items = [
-      { id: 'go_detail', label: 'Перейти: Сводка объекта', icon: 'layout-dashboard', hint: 'Раздел' },
-      { id: 'go_info', label: 'Перейти: Об объекте (параметры и описание)', icon: 'file-sliders', hint: 'Объект' },
-      { id: 'go_media', label: 'Перейти: Медиа и файлы (фото, видео, БТИ)', icon: 'images', hint: 'Объект' },
-      { id: 'go_location', label: 'Перейти: Локация (карта, POI, аналоги в ЖК)', icon: 'map-pin', hint: 'Объект' },
-      { id: 'go_contacts', label: 'Перейти: Контакты, ключи и прозвон', icon: 'phone-call', hint: 'Работа' },
-      { id: 'go_rel', label: 'Перейти: Связи, сделка #D-418 и заявки', icon: 'link-2', hint: 'Работа' },
-      { id: 'go_feed', label: 'Перейти: Лента событий и чат OLX', icon: 'activity', hint: 'Работа' },
-      { id: 'go_pres', label: 'Перейти: Конструктор PDF-презентации', icon: 'presentation', hint: 'Продвижение' },
-      { id: 'go_ads', label: 'Перейти: Реклама и аналитика просмотров', icon: 'bar-chart-3', hint: 'Продвижение' },
-      { id: 'go_access', label: 'Перейти: Доступ и история', icon: 'shield', hint: 'Продвижение' },
-      { id: 'call_ok', label: 'Зафиксировать: Дозвонился', icon: 'phone-call', hint: 'Прозвон' },
-      { id: 'call_miss', label: 'Зафиксировать: Недозвон', icon: 'phone-missed', hint: 'Прозвон' },
-      { id: 'toggle_safe', label: 'Переключить «Режим клиента»', icon: 'eye-off', hint: 'Приватность' },
-      { id: 'copy_link', label: 'Скопировать демо-ссылку объекта', icon: 'copy', hint: 'Действие' }
-    ];
+    var isLead = store.getState().entity === 'lead';
+    var items = isLead
+      ? [
+          { id: 'switch_property', label: 'Переключить на Объект #904', icon: 'building-2', hint: 'Сущность' },
+          { id: 'lead_summary', label: 'Заявка: Сводка', icon: 'layout-dashboard', hint: 'Заявка' },
+          { id: 'lead_brief', label: 'Заявка: Параметры и бриф', icon: 'clipboard-list', hint: 'Запрос' },
+          { id: 'lead_location', label: 'Заявка: Локация поиска', icon: 'map-pin', hint: 'Запрос' },
+          { id: 'lead_client', label: 'Заявка: Клиент и прозвон', icon: 'phone-call', hint: 'Запрос' },
+          { id: 'lead_matches', label: 'Заявка: Подборка объектов', icon: 'building-2', hint: 'Работа' },
+          { id: 'lead_relations', label: 'Заявка: Сделки, оферы и задачи', icon: 'handshake', hint: 'Работа' },
+          { id: 'lead_feed', label: 'Заявка: Лента событий', icon: 'activity', hint: 'Работа' },
+          { id: 'lead_presentation', label: 'Заявка: Подборка клиенту', icon: 'presentation', hint: 'Клиенту' },
+          { id: 'lead_access', label: 'Заявка: Доступ и история', icon: 'shield', hint: 'Клиенту' },
+          { id: 'lead_call_ok', label: 'Клиент: Дозвонился', icon: 'phone-call', hint: 'Прозвон' },
+          { id: 'lead_call_miss', label: 'Клиент: Недозвон', icon: 'phone-missed', hint: 'Прозвон' },
+          { id: 'toggle_safe', label: 'Переключить «Режим клиента»', icon: 'eye-off', hint: 'Приватность' }
+        ]
+      : [
+          { id: 'switch_lead', label: 'Переключить на Заявку #L-312 (Ирина Мельник)', icon: 'user-search', hint: 'Сущность' },
+          { id: 'go_detail', label: 'Перейти: Сводка объекта', icon: 'layout-dashboard', hint: 'Раздел' },
+          { id: 'go_info', label: 'Перейти: Об объекте (параметры и описание)', icon: 'file-sliders', hint: 'Объект' },
+          { id: 'go_media', label: 'Перейти: Медиа и файлы (фото, видео, БТИ)', icon: 'images', hint: 'Объект' },
+          { id: 'go_location', label: 'Перейти: Локация (карта, POI, аналоги в ЖК)', icon: 'map-pin', hint: 'Объект' },
+          { id: 'go_contacts', label: 'Перейти: Контакты, ключи и прозвон', icon: 'phone-call', hint: 'Работа' },
+          { id: 'go_rel', label: 'Перейти: Связи, сделка #D-418 и заявки', icon: 'link-2', hint: 'Работа' },
+          { id: 'go_feed', label: 'Перейти: Лента событий и чат OLX', icon: 'activity', hint: 'Работа' },
+          { id: 'go_pres', label: 'Перейти: Конструктор PDF-презентации', icon: 'presentation', hint: 'Продвижение' },
+          { id: 'go_ads', label: 'Перейти: Реклама и аналитика просмотров', icon: 'bar-chart-3', hint: 'Продвижение' },
+          { id: 'go_access', label: 'Перейти: Доступ и история', icon: 'shield', hint: 'Продвижение' },
+          { id: 'call_ok', label: 'Зафиксировать: Дозвонился', icon: 'phone-call', hint: 'Прозвон' },
+          { id: 'call_miss', label: 'Зафиксировать: Недозвон', icon: 'phone-missed', hint: 'Прозвон' },
+          { id: 'toggle_safe', label: 'Переключить «Режим клиента»', icon: 'eye-off', hint: 'Приватность' },
+          { id: 'copy_link', label: 'Скопировать демо-ссылку объекта', icon: 'copy', hint: 'Действие' }
+        ];
     Object.keys(data.protoMeta).forEach(function (k) {
       var m = data.protoMeta[k];
       items.push({ id: 'proto_' + k, label: 'Прототип ' + m.num + ' · ' + m.shortName, icon: 'layout', hint: m.themeTag || '' });
@@ -1540,7 +1574,7 @@
       return !q || it.label.toLowerCase().indexOf(q) !== -1 || it.hint.toLowerCase().indexOf(q) !== -1;
     });
     return (
-      '<div class="fixed inset-0 z-[98] bg-slate-950/60 backdrop-blur-xs flex items-start justify-center pt-[12vh] p-4" data-action="close-cmd-backdrop">' +
+      '<div class="fixed inset-0 z-[98] bg-slate-950/60 backdrop-blur-sm flex items-start justify-center pt-[12vh] p-4" data-action="close-cmd-backdrop">' +
       '  <div class="bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full overflow-hidden">' +
       '    <div class="flex items-center gap-2.5 px-4 border-b border-slate-200">' +
       '      <i data-lucide="search" class="w-4 h-4 text-slate-400 shrink-0"></i>' +
